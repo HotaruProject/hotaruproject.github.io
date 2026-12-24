@@ -2,18 +2,62 @@
 name: hotaru-modules
 description: >-
   Разработка, редактирование, исправление и ревью модулей Telegram-userbot Hotaru
-  (.hmod): манифест HOTARU, SandboxContext, команды и алиасы, MTProto/GoyGram,
+  (.hmod), Hotaru SDK, многофайловые TAR.ZST-пакеты, Cog-классы, CLI,
+  сменные ядра .hkernel, Kernel API 1, манифесты hotaru.toml и HOTARU, SandboxContext, команды и алиасы, MTProto/GoyGram,
   сообщения и медиа, inline/rich UI, callbacks и ввод, конфиги, состояние и миграции,
   watchers, lifecycle, фоновые задачи, capabilities, сеть, зависимости и тесты;
   справочник контекстных методов без raw mt, ctx.tools, regdate и search.
-  Использовать при создании нового модуля Hotaru, добавлении функций, исправлении
+  Использовать для написания ядер и модулей Hotaru, добавлении функций, исправлении
   ошибок и адаптации существующего .hmod. Проверять фактический API целевой версии,
   сохранять поведение и пользовательские данные, не путать sandbox и ядро.
 ---
 
 # Разработка и редактирование модулей Hotaru
 
-## 1. Назначение и контракт
+## Выбор формата для develop
+
+Уточни версию Hotaru по коду целевой ветки. В develop начиная с 15420dc6 есть Hotaru SDK 1.0. Для небольшой команды или доработки существующего текстового файла сохраняй Classic. Для проекта с Cog-классами, несколькими файлами, ресурсами или автономной установкой используй SDK. Для расширения планировщика, регистрации формата или общей службы выбирай .hkernel. Требования к первому присваиванию HOTARU и однофайловому исходнику в следующих главах относятся к Classic. Итоговый устанавливаемый модуль всегда один файл .hmod.
+
+### Многофайловый Hotaru SDK
+
+Для отдельного CLI достаточно Python 3.11+. До релиза используй wheel sdk-dist из CI или исходники develop. После публикации на PyPI ставь hotaru-sdk, на Linux доступен hotaru-sdk[fast], для подписи есть hotaru-sdk[signing]. В Termux установи python, python-pip и zstd. Без uv резолвер использует pip и записывает хеши для текущей платформы. Для run и dev нужна полная Hotaru на Linux с Python 3.13+. Не создавай тег релиза SDK при сборке пользовательского модуля.
+
+1. Используй исходники hotaru_sdk в HotaruProject/Hotaru на develop, контракт hotaru_sdk/bundle.py и загрузчик hotaru/modules.py. Не предполагай совместимость пакета с ранними ветками. Полный набор инструментов устанавливается командой `uv sync --locked` в корне проекта. Активируй .venv и запусти `hotaru-sdk doctor`. Для отдельного сборщика используй `uv tool install ./sdk` из корня клона. Полная Hotaru нужна для run и dev.
+2. Создавай проект через `hotaru-sdk new orbit`. В hotaru.toml укажи package.id, version и entrypoint вида orbit.main:App. Код размещай внутри src/orbit, ресурсы в assets, переводы в locales, миграции в migrations. Допустимы относительные импорты. Используй `hotaru-sdk cog tools` для добавления класса Tools и регистрации в стандартной точке входа.
+3. Наследуй App от Module и добавляй Cog через `await self.add_cog(Tools())` в setup. Не запускай Telegram-клиент. Все Cogs пакета работают в одном процессе песочницы. Для загрузки и выгрузки ресурсов используй cog_load, cog_unload и teardown.
+4. Объявляй обработчики через async def. Используй обычные имена декораторов и литералы для метаданных. Сборщик анализирует AST без исполнения пользовательского кода. Доступны command, group, subcommand, listener, watcher, inline, bot_command, task, schedule, subscribe, service, check, owner_only, private_only, group_only, cooldown, concurrency, before_invoke, after_invoke и error. Прикрепляй только реально зарегистрированные Cogs.
+5. В SDK метод ctx.reply отправляет ответ. Для исходного SandboxContext используй ctx.raw, для входных данных ctx.invocation. Не переноси одноимённые методы Classic без сверки сигнатур. Ресурсы читай через ctx.asset, переводы через ctx.t, настройки через Config и field. Интерфейс создавай через ui.View и ui.button, передавай view в ctx.respond. Состояние объекта View ограничено временем жизни процесса.
+6. Явно запрашивай минимальные права в permissions. Объявляй расширения в extensions с версией api. Опциональные службы сначала проверяй через ctx.ext.has. Для событий нужны разрешение events и список publish или subscribe в секции службы. Укажите resources.concurrency от 1 до 32, не обещай поддержку произвольных настроек хоста.
+7. Зависимости задавай в dependencies или через `hotaru-sdk add`. Обычные импорты определяются автоматически. Для динамических импортов перечисляй пакеты явно, несовпадающие имена сопоставляй в imports. Выполни lock, check, lint и build --frozen. Проверяй исходники перед разрешением внешних зависимостей. Для установки без сети на целевой системе подготовь build --offline под нужную платформу с доступом к индексу при сборке.
+8. Проверь dist/orbit.hmod через inspect и unpack в новый каталог, затем проверь обработчики через run или dev в отдельном окружении. В симуляторе есть :message, :press, :task, :bot, :inline и :quit. Не заявляй о реальной отправке в Telegram по результатам симулятора. Не добавляй tests и examples в Git проекта.
+9. Формат SDK — обычные файлы POSIX USTAR в одном кадре Zstandard. Другие виды архивов не поддерживаются. Пределы составляют 512 МиБ сжатых данных, 2 ГиБ распакованных, 10 000 файлов, 256 МиБ на файл и 64 МиБ исходников с миграциями. Отдавай итоговый .hmod. Установка через .ld с согласия владельца, перезагрузка через .rl, экспорт через .ex, выгрузка через .ul. Для ручной проверки отдельной подписи используй verify с доверенным публичным ключом.
+
+Минимальный Cog для src/orbit/cogs/tools.py после генерации класса Tools
+
+```python
+from hotaru_sdk import Cog, Context, command
+
+
+class Tools(Cog):
+    @command(aliases=["twice"])
+    async def double(self, ctx: Context, number: int):
+        await ctx.reply(str(number * 2))
+```
+
+### Сменные ядра Kernel API 1
+
+Проверяй hotaru/microkernel.py, kernel_python.py, kernel_dispatch.py, kernel_formats.py, kernel_events.py и kernel_panel.py. Установочный файл ядра имеет расширение .hkernel. Используй JSON или Python с первым литеральным присваиванием KERNEL. Обязательны id, version и kernel_api со значением 1. Не занимай имена photo, xray, router и управляющие команды.
+
+Для исполнителя выбери order из parallel, serial, per_chat, per_module, per_command, per_chat_module. Для контроллера укажи children и default. Сначала устанавливай дочерние ядра. Маршруты поддерживают фильтрацию по module, command, event, format, scope и service. Балансировка поддерживает round_robin, least_busy и sticky_chat. Для программируемого решения используй decide с именем функции Python либо поддерживаемый экспорт WebAssembly. Предусмотри корректный ответ на пробный вызов и fallback. Пределы очередей задавай в limits.
+
+Службы описывай в provides с версией, полями, методами, событиями и pipelines. Методы py: получают словарь value и config и возвращают строку. Для цепочки через другое ядро объяви поставщика в needs и все необходимые службы в extensions модуля. Для собственного формата опиши suffix, decode и идентификатор с версией. Проверяй полученный документ на совместимость с обычным загрузчиком. Для Python используй requires, imports, timeout_ms и checks. Учитывай размер пакета 192 КиБ, до 20 зависимостей и 12 проверок.
+
+Направляй владельца к .kernel check для статической проверки и .ldk для установки. Установка и выгрузка через .ulk требуют отдельного подтверждения в личной панели с отсчётом 15 секунд. Не автоматизируй это подтверждение. Проверяй версии и нагрузку через .kernel deps и .kernel stats. Маршрут можно изучить через .kernel explain, возврат версии выполняется через .kernel rollback. Не выдавай локальную проверку структуры за успешную активацию.
+
+Руководства на русском и английском доступны по адресам https://hotaruproject.github.io/#docs/sdk-start и https://hotaruproject.github.io/#docs/kernel-start.
+
+
+## 1. Назначение и контракт Classic
 
 Ты разрабатываешь настоящий устанавливаемый модуль Hotaru, а не приблизительный
 Python-пример. Выполняй пользовательскую задачу в её границах: создание, точечная

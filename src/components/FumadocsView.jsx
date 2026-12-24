@@ -16,6 +16,10 @@ import { LangSwitch } from './Navbar';
 import { CATALOG_METHODS } from '../data/catalog.jsx';
 import { DOCS_EN, DOCS_RU } from '../data/docs.jsx';
 import { codeText } from '../lib/codeText.jsx';
+import { SdkLab } from './SdkLab';
+import { SDK_EN, SDK_RU } from '../data/sdk';
+import { KernelLab } from './KernelLab';
+import { KERNELS_EN, KERNELS_RU } from '../data/kernels';
 import { useCopy } from '../lib/useCopy.jsx';
 
 function DocState({ state, copiedLabel, failedLabel }) {
@@ -286,7 +290,10 @@ function FormattedContent({ rawContent, copyLabel, copiedLabel, failedLabel }) {
 
 export function FumadocsView({ content, lang, setLang, onBackToHome, initialTab = 'chapters' }) {
   const [activeTab, setActiveTab] = useState(initialTab);
-  const [activeSection, setActiveSection] = useState(0);
+  const [activeSection, setActiveSection] = useState(() => {
+    const id = window.location.hash.slice(6);
+    return Math.max(0, [...DOCS_EN, ...SDK_EN, ...KERNELS_EN].findIndex(section => section.id === id));
+  });
   const [chapterDropdownOpen, setChapterDropdownOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedNamespace, setSelectedNamespace] = useState('all');
@@ -294,7 +301,7 @@ export function FumadocsView({ content, lang, setLang, onBackToHome, initialTab 
   const searchRef = useRef(null);
 
   const t = content.docs;
-  const sections = lang === 'ru' ? DOCS_RU : DOCS_EN;
+  const sections = useMemo(() => lang === 'ru' ? [...DOCS_RU, ...SDK_RU, ...KERNELS_RU] : [...DOCS_EN, ...SDK_EN, ...KERNELS_EN], [lang]);
 
   const L = lang === 'ru'
     ? {
@@ -379,6 +386,12 @@ export function FumadocsView({ content, lang, setLang, onBackToHome, initialTab 
   const currentSection =
     filteredSections[activeSection] || filteredSections[0] || sections[0];
 
+  useEffect(() => {
+    if (searchQuery || !currentSection) return;
+    const hash = activeTab === 'catalog' ? '#docs/catalog' : '#docs/' + currentSection.id;
+    window.history.replaceState(null, '', hash);
+  }, [currentSection, activeTab, searchQuery]);
+
   const searchResults = useMemo(() => {
     const q = searchQuery.trim().toLowerCase();
     if (!q) {
@@ -391,7 +404,7 @@ export function FumadocsView({ content, lang, setLang, onBackToHome, initialTab 
     }
     const chapters = sections
       .filter((s) =>
-        s.title.toLowerCase().includes(q) || s.summary.toLowerCase().includes(q)
+        s.title.toLowerCase().includes(q) || s.summary.toLowerCase().includes(q) || s.content.toLowerCase().includes(q)
       )
       .slice(0, 4)
       .map((s) => ({ kind: 'chapter', id: s.id, title: s.title, summary: s.summary }));
@@ -713,9 +726,13 @@ export function FumadocsView({ content, lang, setLang, onBackToHome, initialTab 
           {activeTab === 'chapters' ? (
             currentSection ? (
               <article className="doc-article">
+                {currentSection.id.startsWith('sdk-') && <div className="doc-kernel-label">HOTARU SDK 1.0　/　DEVELOP</div>}
+                {currentSection.id.startsWith('kernel-') && <div className="doc-kernel-label">KERNEL API 01　/　DEVELOP</div>}
                 <h1 className="doc-title">{currentSection.title}</h1>
                 <p className="doc-lead">{currentSection.summary}</p>
 
+                {currentSection.id === 'sdk-start' && <SdkLab lang={lang} />}
+                {currentSection.id === 'kernel-start' && <KernelLab lang={lang} />}
                 <div className="doc-rule" />
 
                 <FormattedContent
