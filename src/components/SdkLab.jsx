@@ -7,12 +7,11 @@ export function SdkLab({ lang }) {
   const [name, setName] = useState('orbit');
   const [mode, setMode] = useState('online');
   const [copied, copy] = useCopy();
-  const valid = /^[a-z][a-z0-9_]{0,47}$/.test(name) && !['hotaru','hotaru_sdk','relay','goygram'].includes(name);
+  const valid = /^[a-z][a-z0-9_]{0,47}$/.test(name) && !['hotaru','hotaru_sdk','relay','goygram','sitecustomize','usercustomize'].includes(name);
   const path = valid ? name : 'orbit';
   const commands = [
     'hotaru-sdk new ' + path,
     'cd ' + path,
-    'hotaru-sdk cog tools',
     'hotaru-sdk check',
     'hotaru-sdk build' + (mode === 'offline' ? ' --offline' : ' --frozen'),
     'hotaru-sdk inspect dist/' + path + '.hmod',
@@ -32,7 +31,7 @@ export function SdkLab({ lang }) {
             <button aria-pressed={mode === 'offline'} onClick={() => setMode('offline')}>{ru ? 'Из пакета' : 'Bundled'}</button>
           </div>
         </fieldset>
-        <p aria-live="polite">{!valid ? (ru ? 'Начни с латинской буквы. Используй a–z, 0–9 и _.' : 'Start with a letter. Use a–z, 0–9 and _.') : mode === 'offline' ? (ru ? 'Сборщику нужен интернет. Собирай под ту же версию Python и платформу, что у получателя.' : 'Building requires internet. Match the target Python version and platform.') : (ru ? 'Сборка проверит hotaru.lock. Библиотеки загрузятся при установке модуля.' : 'The build checks hotaru.lock. Libraries download at install time.')}</p>
+        <p aria-live="polite">{!valid ? (ru ? 'Выбери свободное имя. Начни с буквы a–z, затем допустимы цифры и _.' : 'Choose an available name starting with a–z. Digits and _ can follow.') : mode === 'offline' ? (ru ? 'Сборщику нужен интернет. Собирай под ту же версию Python и платформу, что у получателя.' : 'Building requires internet. Match the target Python version and platform.') : (ru ? 'Сборка проверит hotaru.lock. Библиотеки загрузятся при установке модуля.' : 'The build checks hotaru.lock. Libraries download at install time.')}</p>
       </div>
       <div className="kernel-lab__output">
         <pre><code>{valid ? commands : ''}</code></pre>

@@ -3,6 +3,7 @@ import {
   Search,
   ChevronDown,
   Check,
+  Copy,
   TriangleAlert,
   ArrowLeft,
   Download,
@@ -48,7 +49,10 @@ function CodeBlock({ code, lang = 'python', copyLabel, copiedLabel, failedLabel 
     <figure className="doc-code-block">
       <div className="doc-code-block__head">
         <figcaption className="doc-code-block__lang">{lang}</figcaption>
-        <DocState state={state} copiedLabel={copiedLabel} failedLabel={failedLabel} />
+        <button className="doc-copy-action" type="button" onClick={() => copy(code)} aria-label={copyLabel}>
+          {state === 'idle' && <><Copy size={14} aria-hidden="true" />{copyLabel}</>}
+          <DocState state={state} copiedLabel={copiedLabel} failedLabel={failedLabel} />
+        </button>
       </div>
       <pre
         className={`doc-code ${state === 'copied' ? 'doc-code--done' : ''}`}
@@ -63,7 +67,7 @@ function CodeBlock({ code, lang = 'python', copyLabel, copiedLabel, failedLabel 
           copy(code);
         }}
       >
-        <code>{codeText(code)}</code>
+        <code className={lang === 'python' ? 'doc-python' : undefined}>{lang === 'python' ? code : codeText(code)}</code>
       </pre>
       <span id={hintId} className="visually-hidden">{copyLabel}</span>
     </figure>
@@ -115,8 +119,10 @@ function MethodCard({ method, lang }) {
 }
 
 function Inline({ text }) {
-  const parts = text.split(/(`[^`]+`|\*\*[^*]+\*\*)/g);
+  const parts = text.split(/(\[[^\]\n]+\]\(#docs\/[\w-]+\)|`[^`]+`|\*\*[^*]+\*\*)/g);
   return parts.map((chunk, i) => {
+    const link = chunk.match(/^\[([^\]]+)\]\((#docs\/[\w-]+)\)$/);
+    if (link) return <a key={i} className="doc-crosslink" href={link[2]}>{link[1]}</a>;
     if (chunk.startsWith('`') && chunk.endsWith('`') && chunk.length > 2) {
       return <code key={i} className="code-inline">{chunk.slice(1, -1)}</code>;
     }
@@ -152,7 +158,31 @@ function Figure({ src, alt, first }) {
   );
 }
 
-function FormattedContent({ rawContent, copyLabel, copiedLabel, failedLabel }) {
+function ChapterOutline({ content, lang }) {
+  const headings = content.split(/^### /m).slice(1).map(part => part.split('\n')[0]);
+  if (headings.length < 3) return null;
+
+  const scroll = (event, index) => {
+    const list = event.currentTarget.closest('details');
+    const heading = list.closest('article').querySelectorAll('.doc-h3')[index];
+    list.open = false;
+    heading?.focus({ preventScroll: true });
+    heading?.scrollIntoView({ block: 'start' });
+  };
+
+  return (
+    <details className="doc-outline">
+      <summary>{lang === 'ru' ? 'В этой главе' : 'On this page'} <ChevronDown size={16} aria-hidden="true" /></summary>
+      <ol>
+        {headings.map((title, i) => (
+          <li key={i}><button type="button" onClick={event => scroll(event, i)}>{title}</button></li>
+        ))}
+      </ol>
+    </details>
+  );
+}
+
+function FormattedContent({ rawContent, language, copyLabel, copiedLabel, failedLabel }) {
   const elements = useMemo(() => {
     if (!rawContent) return null;
     const parts = [];
@@ -201,10 +231,19 @@ function FormattedContent({ rawContent, copyLabel, copiedLabel, failedLabel }) {
             {blocks.map((raw, bIdx) => {
               const trimmed = raw.trim();
               if (!trimmed) return null;
+              if (trimmed === '[[sdk-download]]') {
+                return (
+                  <a key={bIdx} className="doc-crosslink" href="https://github.com/HotaruProject/Hotaru/actions/workflows/sdk-publish.yml?query=branch%3Adevelop">
+                    {language === 'ru' ? 'Открыть сборки SDK на GitHub' : 'View SDK builds on GitHub'}
+                  </a>
+                );
+              }
+              if (trimmed === '[[sdk-builder]]') return <SdkLab key={bIdx} lang={language} />;
+              if (trimmed === '[[kernel-builder]]') return <KernelLab key={bIdx} lang={language} />;
 
               if (trimmed.startsWith('### ')) {
                 return (
-                  <h3 key={bIdx} className="doc-h3">{trimmed.replace('### ', '')}</h3>
+                  <h3 key={bIdx} className="doc-h3" tabIndex={-1}>{trimmed.replace('### ', '')}</h3>
                 );
               }
 
@@ -402,10 +441,11 @@ export function FumadocsView({ content, lang, setLang, onBackToHome, initialTab 
         summary: s.summary,
       }));
     }
+    const rank = section => section.title.toLowerCase().includes(q) ? 0
+      : section.summary.toLowerCase().includes(q) ? 1 : 2;
     const chapters = sections
-      .filter((s) =>
-        s.title.toLowerCase().includes(q) || s.summary.toLowerCase().includes(q) || s.content.toLowerCase().includes(q)
-      )
+      .filter(section => rank(section) < 2 || section.content.toLowerCase().includes(q))
+      .sort((a, b) => rank(a) - rank(b))
       .slice(0, 4)
       .map((s) => ({ kind: 'chapter', id: s.id, title: s.title, summary: s.summary }));
     const methods = CATALOG_METHODS.filter(
@@ -473,6 +513,33 @@ export function FumadocsView({ content, lang, setLang, onBackToHome, initialTab 
     if (index >= 0) setActiveSection(index);
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
+
+  useEffect(() => {
+    const navigate = () => {
+      const id = window.location.hash.slice(6);
+      if (id === 'catalog') setActiveTab('catalog');
+      else if (sections.some(section => section.id === id)) {
+        setActiveTab('chapters');
+        setActiveSection(sections.findIndex(section => section.id === id));
+        setChapterDropdownOpen(false);
+        closeSearch();
+        window.scrollTo(0, 0);
+      }
+    };
+    window.addEventListener('hashchange', navigate);
+    return () => window.removeEventListener('hashchange', navigate);
+  }, [sections, closeSearch]);
+
+  useEffect(() => {
+    const sidebar = document.querySelector('.doc-sidebar');
+    const current = sidebar?.querySelector('[aria-current="true"]');
+    if (!current || !sidebar.clientHeight) return;
+    const item = current.getBoundingClientRect();
+    const bounds = sidebar.getBoundingClientRect();
+    if (item.bottom > bounds.bottom || item.top < bounds.top) {
+      sidebar.scrollTop += item.top - bounds.top - 80;
+    }
+  }, [activeSection, activeTab, lang]);
 
   const shortTitle = (title) => title.split(':')[0];
 
@@ -638,6 +705,8 @@ export function FumadocsView({ content, lang, setLang, onBackToHome, initialTab 
             <ol className="doc-nav">
               {filteredSections.map((sec, idx) => (
                 <li key={sec.id}>
+                  {sec.id === 'sdk-start' && <div className="doc-group">Hotaru SDK</div>}
+                  {sec.id === 'kernel-start' && <div className="doc-group">{lang === 'ru' ? 'Сменные ядра' : 'Kernels'}</div>}
                   <button
                     type="button"
                     onClick={() => {
@@ -701,6 +770,8 @@ export function FumadocsView({ content, lang, setLang, onBackToHome, initialTab 
                     <ol className="doc-menu doc-menu--drop">
                       {filteredSections.map((sec, idx) => (
                         <li key={sec.id}>
+                          {sec.id === 'sdk-start' && <div className="doc-group">Hotaru SDK</div>}
+                          {sec.id === 'kernel-start' && <div className="doc-group">{lang === 'ru' ? 'Сменные ядра' : 'Kernels'}</div>}
                           <button
                             type="button"
                             onClick={() => {
@@ -731,11 +802,14 @@ export function FumadocsView({ content, lang, setLang, onBackToHome, initialTab 
                 <h1 className="doc-title">{currentSection.title}</h1>
                 <p className="doc-lead">{currentSection.summary}</p>
 
-                {currentSection.id === 'sdk-start' && <SdkLab lang={lang} />}
-                {currentSection.id === 'kernel-start' && <KernelLab lang={lang} />}
+                {/^(sdk|kernel)-/.test(currentSection.id) && (
+                  <ChapterOutline key={'outline-' + currentSection.id} content={currentSection.content} lang={lang} />
+                )}
                 <div className="doc-rule" />
 
                 <FormattedContent
+                  key={currentSection.id}
+                  language={lang}
                   rawContent={currentSection.content}
                   copyLabel={L.copyCode}
                   copiedLabel={L.copied}

@@ -9,7 +9,7 @@ Hotaru is a Telegram userbot built on GoyGram, an asynchronous Python MTProto cl
 
 ### Choose a format
 
-Classic keeps a small module in one source file. Open Hotaru SDK for multi-file Python modules and Cogs. Open Your first kernel to build a controller or a service. SDK and kernel chapters target develop.
+For one short command, Classic puts the code in a single file. For a project with several commands, translations and buttons, read [What is the Hotaru SDK?](#docs/sdk-start) or [build your first module](#docs/sdk-quickstart). To control the order in which modules run, start with [kernels](#docs/kernel-start). These tutorials use the develop branch.
 
 ### What the runtime provides
 
@@ -423,7 +423,7 @@ Hotaru — Telegram-юзербот на базе GoyGram, асинхронног
 
 ### Выбери формат
 
-Classic подходит для одного файла. В разделе Hotaru SDK собери многофайловый модуль с Cog-классами. В главе «Первое ядро» создай собственный планировщик или службу. Для SDK и сменных ядер используй ветку develop.
+Для короткой команды подойдёт Classic в одном файле. Если хочешь собрать модуль с несколькими командами, переводами и кнопками, узнай [что такое Hotaru SDK](#docs/sdk-start) или сразу [создай первый модуль](#docs/sdk-quickstart). Чтобы задать порядок работы модулей, начни с [раздела о ядрах](#docs/kernel-start). Уроки рассчитаны на ветку develop.
 
 ### Что даёт среда выполнения
 
