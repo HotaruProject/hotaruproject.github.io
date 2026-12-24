@@ -20,12 +20,6 @@ export function App() {
   }, [lang]);
 
   useEffect(() => {
-    if (window.location.hash.startsWith('#docs')) {
-      window.history.replaceState(null, '', window.location.pathname + window.location.search);
-    }
-  }, []);
-
-  useEffect(() => {
     if (view !== 'home') return undefined;
     const idle = window.requestIdleCallback || ((fn) => window.setTimeout(fn, 2500));
     const cancel = window.cancelIdleCallback || window.clearTimeout;
@@ -40,6 +34,7 @@ export function App() {
   };
 
   const backHome = () => {
+    window.history.replaceState(null, '', window.location.pathname + window.location.search);
     setView('home');
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };

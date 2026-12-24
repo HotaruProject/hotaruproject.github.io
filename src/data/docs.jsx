@@ -7,6 +7,10 @@ export const DOCS_EN = [
 
 Hotaru is a Telegram userbot built on GoyGram, an asynchronous Python MTProto client with native Rust cryptography. The runtime owns the account session; modules are third-party code that the runtime loads, supervises and confines.
 
+### Choose a format
+
+Classic keeps a small module in one source file. Open Hotaru SDK for multi-file Python modules and Cogs. Open Your first kernel to build a controller or a service. SDK and kernel chapters target develop.
+
 ### What the runtime provides
 
 - **Namespace isolation.** Every module runs in its own Linux namespaces (\`CLONE_NEWNS\`, \`CLONE_NEWIPC\`, \`CLONE_NEWUTS\`, \`CLONE_NEWNET\`), on a private tmpfs, as uid 65534 (\`nobody\`). Modules talk to the kernel over a UNIX pipe, never over a socket.
@@ -80,9 +84,9 @@ Keep \`sanctuary/\` and the \`hotaru.vault\` key private. They hold your active 
   },
   {
     id: 'manifest',
-    title: 'Module manifest',
+    title: 'Classic manifest',
     summary: 'The HOTARU dictionary, the first-statement rule, and every supported field.',
-    content: `A module is a Python file with the \`.hmod\` extension. The loader parses it with \`ast\` before any bytecode runs, so the manifest is read without executing the module.
+    content: `Classic modules use a Python file with the \`.hmod\` extension. The loader parses it with \`ast\` before any bytecode runs, so the manifest is read without executing the module.
 
 ### The first-statement rule
 
@@ -417,6 +421,10 @@ export const DOCS_RU = [
 
 Hotaru — Telegram-юзербот на базе GoyGram, асинхронного Python-клиента MTProto с нативной криптографией на Rust. Среда выполнения владеет сессией аккаунта; модули — это сторонний код, который среда загружает, контролирует и изолирует.
 
+### Выбери формат
+
+Classic подходит для одного файла. В разделе Hotaru SDK собери многофайловый модуль с Cog-классами. В главе «Первое ядро» создай собственный планировщик или службу. Для SDK и сменных ядер используй ветку develop.
+
 ### Что даёт среда выполнения
 
 - **Изоляция namespaces.** Каждый модуль работает в собственных namespaces Linux (\`CLONE_NEWNS\`, \`CLONE_NEWIPC\`, \`CLONE_NEWUTS\`, \`CLONE_NEWNET\`), на личной tmpfs, под uid 65534 (\`nobody\`). С ядром модуль говорит через UNIX pipe, а не через сокет.
@@ -490,9 +498,9 @@ uv run python -m hotaru
   },
   {
     id: 'manifest',
-    title: 'Манифест модуля',
+    title: 'Манифест Classic',
     summary: 'Словарь HOTARU, правило первого оператора и все поддерживаемые поля.',
-    content: `Модуль — это Python-файл с расширением \`.hmod\`. Загрузчик разбирает его через \`ast\` до запуска байткода, поэтому манифест читается без исполнения модуля.
+    content: `Модуль Classic — это Python-файл с расширением \`.hmod\`. Загрузчик разбирает его через \`ast\` до запуска байткода, поэтому манифест читается без исполнения модуля.
 
 ### Правило первого оператора
 
