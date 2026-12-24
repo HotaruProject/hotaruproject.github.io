@@ -709,3 +709,23 @@
 .sdk-copy:active { transform:scale(.985); }
 .kernel-lab button:focus-visible { outline:2px solid #aaa; outline-offset:2px; }
 @media (prefers-reduced-motion:reduce) { .kernel-lab button:active { transform:none; } }
+
+.doc-crosslink { color: var(--color-ink); text-decoration: underline; text-underline-offset: .22em; text-decoration-color: var(--color-rule-3); }
+.doc-crosslink:hover, .doc-crosslink:focus-visible { text-decoration-color: currentColor; }
+.doc-shell .doc-h3 { scroll-margin-top: 10rem; }
+.doc-h3:focus { outline: none; }
+.doc-group { margin: 1.25rem var(--space-sm) .4rem; font-weight: 600; font-size: var(--text-sm); color: var(--color-ink); }
+.doc-outline { margin-top: 1.25rem; color: var(--color-ink-2); font-size: var(--text-sm); }
+.doc-outline summary { display: flex; align-items: center; gap: .45rem; width: fit-content; min-height: 40px; cursor: pointer; list-style: none; }
+.doc-outline summary::-webkit-details-marker { display: none; }
+.doc-outline[open] summary svg { transform: rotate(180deg); }
+.doc-outline ol { padding-left: 1rem; border-left: 1px solid var(--color-rule-2); }
+.doc-outline button { padding: .5rem 0; text-align: left; color: inherit; cursor: pointer; }
+.doc-outline summary:hover, .doc-outline button:hover { color: var(--color-ink); }
+.doc-prose .kernel-lab { margin: .5rem 0; }
+.doc-prose p, .doc-prose li { overflow-wrap: anywhere; line-height: 1.7; }
+.doc-prose .doc-h3:first-child { margin-top: 0; }
+.doc-code code.doc-python { white-space: pre; overflow-wrap: normal; }
+.doc-copy-action { display: inline-flex; gap: .4rem; align-items: center; min-height: 32px; font-size: var(--text-xs); color: var(--color-ink-2); cursor: pointer; }
+.doc-copy-action:hover { color: var(--color-ink); }
+.doc-copy-action .doc-state:empty { display: none; }

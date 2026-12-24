@@ -8,7 +8,7 @@ const loadDocs = () => import('./components/FumadocsView');
 const FumadocsView = lazy(() => loadDocs().then((m) => ({ default: m.FumadocsView })));
 
 export function App() {
-  const [lang, setLang] = useState('en');
+  const [lang, setLang] = useState(() => new URLSearchParams(window.location.search).get('lang') === 'ru' ? 'ru' : 'en');
   const [view, setView] = useState(() => (window.location.hash.startsWith('#docs') ? 'docs' : 'home'));
   const [docsInitialTab, setDocsInitialTab] = useState(() =>
     window.location.hash.includes('catalog') ? 'catalog' : 'chapters'
@@ -17,6 +17,10 @@ export function App() {
 
   useEffect(() => {
     document.documentElement.lang = lang;
+    const url = new URL(window.location.href);
+    if (lang === 'ru') url.searchParams.set('lang', lang);
+    else url.searchParams.delete('lang');
+    window.history.replaceState(null, '', url);
   }, [lang]);
 
   useEffect(() => {
