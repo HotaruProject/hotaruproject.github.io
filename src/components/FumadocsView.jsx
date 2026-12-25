@@ -113,7 +113,7 @@ function OrbitSource({ language, copyLabel, copiedLabel, failedLabel }) {
       {code ? (
         <CodeBlock key={path} lang={type} code={code} copyLabel={copyLabel} copiedLabel={copiedLabel} failedLabel={failedLabel} />
       ) : (
-        <p className="doc-p">{ru ? 'Пустой __init__.py обозначает каталог как пакет Python. Здесь не требуется код.' : 'This empty __init__.py marks a Python package. No initialization code is needed here.'}</p>
+        <p className="doc-p">{ru ? 'Пустой __init__.py помечает директорию как пакет Python. Здесь не требуется код.' : 'This empty __init__.py marks a Python package. No initialization code is needed here.'}</p>
       )}
     </section>
   );
@@ -394,7 +394,7 @@ export function FumadocsView({ content, lang, setLang, onBackToHome, initialTab 
         filter: 'Фильтр по разделам и методам',
         current: 'Текущий раздел',
         pick: 'Выберите раздел',
-        catalogTitle: 'Каталог контекстных методов',
+        catalogTitle: 'Справочник контекстных методов',
         catalogLead: 'Описания приведены по официальному справочнику методов Telegram.',
         showing: (n, total) => `Показано ${n} из ${total}`,
         prev: 'Назад',

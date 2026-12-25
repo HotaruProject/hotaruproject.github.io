@@ -7,9 +7,13 @@ export const DOCS_EN = [
 
 Hotaru is a Telegram userbot built on GoyGram, an asynchronous Python MTProto client with native Rust cryptography. The runtime owns the account session; modules are third-party code that the runtime loads, supervises and confines.
 
-### Choose a format
+### Two ways to write a module
 
-For one short command, Classic puts the code in a single file. For a project with several commands, translations and buttons, read [What is the Hotaru SDK?](#docs/sdk-start) or [build your first module](#docs/sdk-quickstart). To control the order in which modules run, start with [kernels](#docs/kernel-start). Browse [the Orbit tutorial source](#docs/sdk-orbit) for seven working commands. Running them requires an SDK-compatible Hotaru installation.
+Start with [a single Classic file](#docs/manifest). It can contain commands, translations and buttons. As long as you can find and change things easily, keep using that file. You can work entirely without the SDK.
+
+When different parts of the module develop their own logic, try the [Hotaru SDK](#docs/sdk-start). You can split the code across files and build one \`.hmod\`. Either way, the person using your module installs it with \`.ld\`.
+
+To coordinate startup across modules or provide a shared service, see the [chapter on kernels](#docs/kernel-start).
 
 ### What the runtime provides
 
@@ -84,22 +88,35 @@ Keep \`sanctuary/\` and the \`hotaru.vault\` key private. They hold your active 
   },
   {
     id: 'manifest',
-    title: 'Classic manifest',
-    summary: 'The HOTARU dictionary, the first-statement rule, and every supported field.',
-    content: `Classic modules use a Python file with the \`.hmod\` extension. The loader parses it with \`ast\` before any bytecode runs, so the manifest is read without executing the module.
-
-### The first-statement rule
-
-The file must begin with an assignment to \`HOTARU\` holding a literal mapping. Any statement before it, a non-literal value, or a mapping that is not a dictionary is a \`ModuleValidationError\`.
+    title: 'Classic and the HOTARU manifest',
+    summary: 'Write a .greet command in one file using a text editor and Hotaru.',
+    content: `A Classic module is a single text file with the \`.hmod\` extension. Save this example as \`welcome.hmod\` in UTF-8. You can install it as written.
 
 \`\`\`python
 HOTARU = {
-    "id": "clock",
+    "id": "welcome",
     "version": "1.0.0",
-    "commands": ["utc"],
+    "commands": ["greet"],
     "capabilities": [],
 }
+
+
+async def command_greet(ctx, invocation):
+    name = invocation.raw_args.strip() or "Hotaru"
+    await ctx.respond(f"Hello, {name}!", parse_mode=None)
 \`\`\`
+
+Send the file to Saved Messages and reply to it with \`.ld\`. After installation, send \`.greet Sam\`. You should see \`Hello, Sam!\`. Send \`.greet\` on its own to greet Hotaru.
+
+### How the manifest connects to the code
+
+The \`HOTARU\` dictionary at the top is the **manifest**. Listing \`greet\` in \`commands\` tells Hotaru to call \`command_greet\`. The text after the command arrives in \`invocation.raw_args\`. The [context](#docs/context) object \`ctx\` lets the handler reply.
+
+The loader reads the manifest with \`ast\` before running the module. The first statement must assign a dictionary of literal values to \`HOTARU\`. Put imports below it. An earlier import or a function call that computes the dictionary causes a \`ModuleValidationError\`.
+
+### As the module grows
+
+To add a second command, list its name in \`commands\` and define another handler next to \`command_greet\`. You can keep extending the same file. The [SDK chapter](#docs/sdk-start) revisits this greeting and shows how to move commands and translations into separate files.
 
 ### Required fields
 
@@ -321,7 +338,7 @@ The full list, with signatures, parameter types and required flags, is in the Me
     id: 'modules',
     title: 'The shipped modules',
     summary: 'The fifteen modules in the constellations directory, with their commands and capabilities.',
-    content: `Each module is a manifest in \`constellations/\`. The commands and capability lists below are read from those manifests.
+    content: `The built-in modules live in \`constellations/\`. The commands and capability lists below are read from those manifests.
 
 | Module | Version | Commands | Capabilities |
 | --- | --- | --- | --- |
@@ -408,7 +425,11 @@ The method cards are generated from the upstream sources rather than written by 
 
 ### Language
 
-The guide is written in Russian, the language of the upstream project.`,
+The guide is written in Russian, the language of the upstream project.
+
+### Where to go next
+
+You now have what you need to keep developing a [Classic module](#docs/manifest). The next chapter shows another way to organize the same work. If a single file is getting hard to navigate, try a [multi-file project with the SDK](#docs/sdk-start).`,
   },
 ];
 
@@ -421,9 +442,13 @@ export const DOCS_RU = [
 
 Hotaru — Telegram-юзербот на базе GoyGram, асинхронного Python-клиента MTProto с нативной криптографией на Rust. Среда выполнения владеет сессией аккаунта; модули — это сторонний код, который среда загружает, контролирует и изолирует.
 
-### Выбери формат
+### Как написать модуль
 
-Для короткой команды подойдёт Classic в одном файле. Если хочешь собрать модуль с несколькими командами, переводами и кнопками, узнай [что такое Hotaru SDK](#docs/sdk-start) или сразу [создай первый модуль](#docs/sdk-quickstart). Чтобы задать порядок работы модулей, начни с [раздела о ядрах](#docs/kernel-start). В [учебном модуле Orbit](#docs/sdk-orbit) можно посмотреть исходники семи команд. Для запуска нужна Hotaru с поддержкой SDK.
+Начни с [одного файла Classic](#docs/manifest). В нём можно описать команды, добавить переводы и показать кнопки. Если тебе удобно читать и менять такой файл, продолжай в нём. Устанавливать SDK для этого не нужно.
+
+Когда у разных частей модуля появляется своя логика, попробуй [Hotaru SDK](#docs/sdk-start). В нём можно разделить код на несколько файлов и собрать их в один \`.hmod\`. В обоих случаях пользователь устанавливает модуль командой \`.ld\`.
+
+Если тебе нужно управлять порядком запуска нескольких модулей или предоставить им общую службу, загляни в [главу о ядрах](#docs/kernel-start).
 
 ### Что даёт среда выполнения
 
@@ -436,7 +461,7 @@ Hotaru — Telegram-юзербот на базе GoyGram, асинхронног
 
 ### Устройство среды
 
-Ядро стартует, активирует модули из каталога \`constellations/\` и передаёт каждому объект контекста. Контекст — единственная поверхность, которую видит модуль: помощники для сообщений, хранилище состояния, экраны и контекстные операции Telegram.
+Ядро стартует, активирует модули из директории \`constellations/\` и передаёт каждому объект контекста. Контекст — единственная поверхность, которую видит модуль: помощники для сообщений, хранилище состояния, экраны и контекстные операции Telegram.
 
 ### Основа
 
@@ -498,22 +523,35 @@ uv run python -m hotaru
   },
   {
     id: 'manifest',
-    title: 'Манифест Classic',
-    summary: 'Словарь HOTARU, правило первого оператора и все поддерживаемые поля.',
-    content: `Модуль Classic — это Python-файл с расширением \`.hmod\`. Загрузчик разбирает его через \`ast\` до запуска байткода, поэтому манифест читается без исполнения модуля.
-
-### Правило первого оператора
-
-Файл должен начинаться с присваивания \`HOTARU\`, которому задаётся литеральный словарь. Любой оператор до него, нелитеральное значение или не словарь приводят к \`ModuleValidationError\`.
+    title: 'Classic и манифест HOTARU',
+    summary: 'Напишем команду .greet в одном файле. Для этого хватит текстового редактора и Hotaru.',
+    content: `В Classic весь модуль хранится в одном текстовом файле с расширением \`.hmod\`. Сохрани этот пример как \`welcome.hmod\` в кодировке UTF-8. Он уже готов к установке.
 
 \`\`\`python
 HOTARU = {
-    "id": "clock",
+    "id": "welcome",
     "version": "1.0.0",
-    "commands": ["utc"],
+    "commands": ["greet"],
     "capabilities": [],
 }
+
+
+async def command_greet(ctx, invocation):
+    name = invocation.raw_args.strip() or "Hotaru"
+    await ctx.respond(f"Привет, {name}!", parse_mode=None)
 \`\`\`
+
+Отправь файл в Избранное и ответь на него командой \`.ld\`. После установки напиши \`.greet Sam\`. В ответ получишь \`Привет, Sam!\`. Если отправить \`.greet\` без имени, команда поприветствует Hotaru.
+
+### Как связаны манифест и код
+
+Словарь \`HOTARU\` в начале файла называется **манифестом**. В списке \`commands\` мы объявили \`greet\`, поэтому Hotaru вызывает функцию \`command_greet\`. Текст после команды лежит в \`invocation.raw_args\`, а [контекст](#docs/context) \`ctx\` позволяет отправить ответ.
+
+Загрузчик читает манифест через \`ast\` до запуска модуля. Поэтому первым оператором должно быть присваивание \`HOTARU\` со словарём из литералов. Импорты размести после него. Если поставить импорт выше или вычислять словарь вызовом функции, загрузчик вернёт \`ModuleValidationError\`.
+
+### Если модуль вырастет
+
+Чтобы добавить вторую команду, впиши её имя в \`commands\` и рядом с \`command_greet\` определи ещё один обработчик. Можно развивать модуль так и дальше. В [главе про SDK](#docs/sdk-start) мы вернёмся к приветствию и посмотрим, как вынести команды и переводы в отдельные файлы.
 
 ### Обязательные поля
 
@@ -560,8 +598,8 @@ HOTARU = {
 | \`mt\` | Прямые вызовы MTProto через \`ctx.tg.call\`. |
 | \`state\` | Постоянное хранилище «ключ — значение» в пространстве модуля. |
 | \`net\` | Исходящая сеть по http, https, ws, wss, tcp, tls и udp. |
-| \`files\` | Чтение и запись внутри рабочего каталога модуля. |
-| \`shell\` | Выполнение команд в рабочем каталоге. |
+| \`files\` | Чтение и запись внутри рабочей директории модуля. |
+| \`shell\` | Выполнение команд в рабочей директории. |
 | \`inline\` | Запрос и управление inline-ботами. |
 | \`modules\` | Загрузка, выгрузка, перезагрузка и просмотр модулей. |
 | \`assets\` | Скрытое хранилище ресурсов. |
@@ -734,8 +772,8 @@ await ctx.set_checklist_completed(completed=[1], incompleted=[])
   {
     id: 'modules',
     title: 'Штатные модули',
-    summary: 'Пятнадцать модулей каталога constellations с их командами и владениями.',
-    content: `Каждый модуль — это манифест в каталоге \`constellations/\`. Команды и списки владений ниже прочитаны прямо из этих манифестов.
+    summary: 'Пятнадцать модулей из директории constellations с их командами и владениями.',
+    content: `Штатные модули хранятся в директории \`constellations/\`. Команды и владения в таблице взяты из их манифестов.
 
 | Модуль | Версия | Команды | Владения |
 | --- | --- | --- | --- |
@@ -768,7 +806,7 @@ await ctx.set_checklist_completed(completed=[1], incompleted=[])
 
 | Команда | Действие |
 | --- | --- |
-| \`.help\` | Открыть интерактивный каталог модулей и карточки помощи. |
+| \`.help\` | Открыть интерактивный список модулей и карточки помощи. |
 | \`.ping\` | Проверить задержку шлюза MTProto и состояние соединения. |
 | \`.dash\` | Получить ссылку на панель Singularity и открыть Mini App. |
 | \`.addaccount\` | Добавить ещё один аккаунт в пул супервизора. |
@@ -811,7 +849,7 @@ Hotaru может поднять туннель Cloudflare Horizon и зарег
 
 - Контракт модуля и граница между внешним модулем и встроенным.
 - Манифест и точки входа с точной картой исходников.
-- Каталог 292 контекстных операций с сигнатурами, порядком позиционных аргументов, типами параметров и отметками обязательности.
+- Справочник по 292 контекстным операциям с сигнатурами, порядком позиционных аргументов, типами параметров и отметками обязательности.
 - 76 экспортов помощника tools, сгруппированных по назначению.
 - Модель безопасности, правила делегирования владений и проверки, которые модуль обязан пройти.
 - Минимальный шаблон внешнего модуля и финальный список приёмки.
@@ -822,6 +860,10 @@ Hotaru может поднять туннель Cloudflare Horizon и зарег
 
 ### Язык
 
-Руководство написано по-русски, как и сам проект.`,
+Руководство написано по-русски, как и сам проект.
+
+### Куда дальше
+
+Теперь у тебя есть всё, чтобы развивать [обычный модуль Classic](#docs/manifest). В следующей главе мы покажем другой способ организовать тот же код. Если тебе уже тесно в одном файле, переходи к [многофайловому проекту с SDK](#docs/sdk-start).`,
   },
 ];
