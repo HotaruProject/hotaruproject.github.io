@@ -9,7 +9,7 @@ Hotaru is a Telegram userbot built on GoyGram, an asynchronous Python MTProto cl
 
 ### Choose a format
 
-For one short command, Classic puts the code in a single file. For a project with several commands, translations and buttons, read [What is the Hotaru SDK?](#docs/sdk-start) or [build your first module](#docs/sdk-quickstart). To control the order in which modules run, start with [kernels](#docs/kernel-start). These tutorials use the develop branch.
+For one short command, Classic puts the code in a single file. For a project with several commands, translations and buttons, read [What is the Hotaru SDK?](#docs/sdk-start) or [build your first module](#docs/sdk-quickstart). To control the order in which modules run, start with [kernels](#docs/kernel-start). Browse [the Orbit tutorial source](#docs/sdk-orbit) for seven working commands. Running them requires an SDK-compatible Hotaru installation.
 
 ### What the runtime provides
 
@@ -423,7 +423,7 @@ Hotaru — Telegram-юзербот на базе GoyGram, асинхронног
 
 ### Выбери формат
 
-Для короткой команды подойдёт Classic в одном файле. Если хочешь собрать модуль с несколькими командами, переводами и кнопками, узнай [что такое Hotaru SDK](#docs/sdk-start) или сразу [создай первый модуль](#docs/sdk-quickstart). Чтобы задать порядок работы модулей, начни с [раздела о ядрах](#docs/kernel-start). Уроки рассчитаны на ветку develop.
+Для короткой команды подойдёт Classic в одном файле. Если хочешь собрать модуль с несколькими командами, переводами и кнопками, узнай [что такое Hotaru SDK](#docs/sdk-start) или сразу [создай первый модуль](#docs/sdk-quickstart). Чтобы задать порядок работы модулей, начни с [раздела о ядрах](#docs/kernel-start). В [учебном модуле Orbit](#docs/sdk-orbit) можно посмотреть исходники семи команд. Для запуска нужна Hotaru с поддержкой SDK.
 
 ### Что даёт среда выполнения
 

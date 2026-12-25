@@ -1,0 +1,21 @@
+[package]
+id = "orbit"
+name = "Orbit"
+version = "1.0.0"
+entrypoint = "orbit.main:App"
+
+[runtime]
+sdk = "^1.0.0"
+python = ">=3.11"
+
+[dependencies]
+
+[permissions]
+state = true
+
+[resources]
+concurrency = 8
+
+[extensions."lab.pretty"]
+api = "^1.0.0"
+required = false
