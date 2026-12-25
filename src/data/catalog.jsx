@@ -4445,7 +4445,7 @@ export const CATALOG_METHODS = [
       }
     ],
     "desc_en": "Edit peers in peer folder",
-    "desc_ru": "Изменить папку, в которой лежат собеседники."
+    "desc_ru": "Изменить директорию для выбранных чатов."
   },
   {
     "name": "chat_folders",
@@ -4455,7 +4455,7 @@ export const CATALOG_METHODS = [
     "params": [
     ],
     "desc_en": "Get folders",
-    "desc_ru": "Получить папки."
+    "desc_ru": "Получить директории."
   },
   {
     "name": "suggested_chat_folders",
@@ -4465,7 +4465,7 @@ export const CATALOG_METHODS = [
     "params": [
     ],
     "desc_en": "Get suggested folders",
-    "desc_ru": "Получить рекомендуемые папки."
+    "desc_ru": "Получить рекомендуемые директории."
   },
   {
     "name": "save_chat_folder",
@@ -4487,7 +4487,7 @@ export const CATALOG_METHODS = [
       }
     ],
     "desc_en": "Update folder",
-    "desc_ru": "Обновить папку."
+    "desc_ru": "Обновить директорию."
   },
   {
     "name": "reorder_chat_folders",
@@ -4503,7 +4503,7 @@ export const CATALOG_METHODS = [
       }
     ],
     "desc_en": "Reorder folders",
-    "desc_ru": "Изменить порядок папок."
+    "desc_ru": "Изменить порядок директорий."
   },
   {
     "name": "set_folder_tags_visible",
@@ -4519,7 +4519,7 @@ export const CATALOG_METHODS = [
       }
     ],
     "desc_en": "Enable or disable folder tags.",
-    "desc_ru": "Показать или скрыть теги папок."
+    "desc_ru": "Показать или скрыть теги директорий."
   },
   {
     "name": "share_chat_folder",
@@ -4547,7 +4547,7 @@ export const CATALOG_METHODS = [
       }
     ],
     "desc_en": "Export a folder, creating a chat folder deep link.",
-    "desc_ru": "Экспортировать папку, создав ссылку на папку чатов."
+    "desc_ru": "Создать ссылку на директорию чатов."
   },
   {
     "name": "remove_folder_invite",
@@ -4569,7 +4569,7 @@ export const CATALOG_METHODS = [
       }
     ],
     "desc_en": "Delete a previously created chat folder deep link.",
-    "desc_ru": "Удалить ранее созданную ссылку на папку чатов."
+    "desc_ru": "Удалить ранее созданную ссылку на директорию чатов."
   },
   {
     "name": "edit_folder_invite",
@@ -4603,7 +4603,7 @@ export const CATALOG_METHODS = [
       }
     ],
     "desc_en": "Edit a chat folder deep link.",
-    "desc_ru": "Изменить ссылку на папку чатов."
+    "desc_ru": "Изменить ссылку на директорию чатов."
   },
   {
     "name": "folder_invites",
@@ -4619,7 +4619,7 @@ export const CATALOG_METHODS = [
       }
     ],
     "desc_en": "List all chat folder deep links associated to a folder",
-    "desc_ru": "Получить все ссылки на папку чатов, связанные с папкой."
+    "desc_ru": "Получить все ссылки на выбранную директорию чатов."
   },
   {
     "name": "inspect_folder_invite",
@@ -4635,7 +4635,7 @@ export const CATALOG_METHODS = [
       }
     ],
     "desc_en": "Obtain information about a chat folder deep link.",
-    "desc_ru": "Получить сведения о ссылке на папку чатов."
+    "desc_ru": "Получить сведения о ссылке на директорию чатов."
   },
   {
     "name": "join_folder_invite",
@@ -4657,7 +4657,7 @@ export const CATALOG_METHODS = [
       }
     ],
     "desc_en": "Import a chat folder deep link, joining some or all the chats in the folder.",
-    "desc_ru": "Импортировать ссылку на папку чатов, присоединившись к некоторым или всем чатам в ней."
+    "desc_ru": "Импортировать ссылку на директорию чатов, присоединившись к некоторым или всем чатам в ней."
   },
   {
     "name": "folder_updates",
@@ -4673,7 +4673,7 @@ export const CATALOG_METHODS = [
       }
     ],
     "desc_en": "Fetch new chats associated with an imported chat folder deep link. Must be invoked at most every chatlist_update_period seconds (as per the related client configuration parameter ).",
-    "desc_ru": "Получить новые чаты, связанные с импортированной ссылкой на папку чатов. Метод следует вызывать не чаще, чем раз в chatlist_update_period секунд."
+    "desc_ru": "Получить новые чаты, связанные с импортированной ссылкой на директорию чатов. Метод следует вызывать не чаще, чем раз в chatlist_update_period секунд."
   },
   {
     "name": "accept_folder_updates",
@@ -4695,7 +4695,7 @@ export const CATALOG_METHODS = [
       }
     ],
     "desc_en": "Join channels and supergroups recently added to a chat folder deep link.",
-    "desc_ru": "Присоединиться к каналам и супергруппам, недавно добавленным по ссылке на папку чатов."
+    "desc_ru": "Присоединиться к каналам и супергруппам, недавно добавленным по ссылке на директорию чатов."
   },
   {
     "name": "dismiss_folder_updates",
@@ -4711,7 +4711,7 @@ export const CATALOG_METHODS = [
       }
     ],
     "desc_en": "Dismiss new pending peers recently added to a chat folder deep link.",
-    "desc_ru": "Отклонить новых ожидающих собеседников, добавленных по ссылке на папку чатов."
+    "desc_ru": "Отклонить новых ожидающих собеседников, добавленных по ссылке на директорию чатов."
   },
   {
     "name": "folder_leave_suggestions",
@@ -4727,7 +4727,7 @@ export const CATALOG_METHODS = [
       }
     ],
     "desc_en": "Returns identifiers of pinned or always included chats from a chat folder imported using a chat folder deep link, which are suggested to be left when the chat folder is deleted.",
-    "desc_ru": "Вернуть идентификаторы закреплённых или всегда включаемых чатов из импортированной папки, которые предлагается покинуть при её удалении."
+    "desc_ru": "Вернуть идентификаторы закреплённых или всегда включаемых чатов из импортированной директории, которые предлагается покинуть при её удалении."
   },
   {
     "name": "leave_shared_folder",
@@ -4749,7 +4749,7 @@ export const CATALOG_METHODS = [
       }
     ],
     "desc_en": "Delete a folder imported using a chat folder deep link",
-    "desc_ru": "Удалить папку, импортированную по ссылке на папку чатов."
+    "desc_ru": "Удалить директорию чатов, импортированную по ссылке."
   },
   {
     "name": "edit_profile",

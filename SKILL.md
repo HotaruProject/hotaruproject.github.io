@@ -16,7 +16,7 @@ description: >-
 
 ## Выбор формата для develop
 
-Уточни версию Hotaru по коду целевой ветки. В develop начиная с 15420dc6 есть Hotaru SDK 1.0. Для небольшой команды или доработки существующего текстового файла сохраняй Classic. Для проекта с Cog-классами, несколькими файлами, ресурсами или автономной установкой используй SDK. Для расширения планировщика, регистрации формата или общей службы выбирай .hkernel. Требования к первому присваиванию HOTARU и однофайловому исходнику в следующих главах относятся к Classic. Итоговый устанавливаемый модуль всегда один файл .hmod.
+Уточни версию Hotaru по коду целевой ветки. В develop начиная с 15420dc6 есть Hotaru SDK 1.0. Classic и SDK — два способа разработки модулей. Сохраняй Classic при доработках однофайлового модуля. Несколько команд, кнопки и переводы доступны и в Classic. Если логику разных частей проекта удобнее разнести по файлам, предложи SDK. Переноси существующий модуль только по запросу. Для расширения планировщика, регистрации формата или общей службы выбирай .hkernel. Требования к первому присваиванию HOTARU и однофайловому исходнику в следующих главах относятся к Classic. Итоговый устанавливаемый модуль всегда один файл .hmod.
 
 ### Многофайловый Hotaru SDK
 
@@ -29,7 +29,7 @@ description: >-
 5. В SDK метод ctx.reply отправляет ответ. Для исходного SandboxContext используй ctx.raw, для входных данных ctx.invocation. Не переноси одноимённые методы Classic без сверки сигнатур. Ресурсы читай через ctx.asset, переводы через ctx.t, настройки через Config и field. Интерфейс создавай через ui.View и ui.button, передавай view в ctx.respond. Состояние объекта View ограничено временем жизни процесса.
 6. Явно запрашивай минимальные права в permissions. Объявляй расширения в extensions с версией api. Опциональные службы сначала проверяй через ctx.ext.has. Для событий нужны разрешение events и список publish или subscribe в секции службы. Укажите resources.concurrency от 1 до 32, не обещай поддержку произвольных настроек хоста.
 7. Зависимости задавай в dependencies или через `hotaru-sdk add`. Обычные импорты определяются автоматически. Для динамических импортов перечисляй пакеты явно, несовпадающие имена сопоставляй в imports. Выполни lock, check, lint и build --frozen. Проверяй исходники перед разрешением внешних зависимостей. Для установки без сети на целевой системе подготовь build --offline под нужную платформу с доступом к индексу при сборке.
-8. Проверь dist/orbit.hmod через inspect и unpack в новый каталог, затем проверь обработчики через run или dev в отдельном окружении. В симуляторе есть :message, :press, :task, :bot, :inline и :quit. Не заявляй о реальной отправке в Telegram по результатам симулятора. Не добавляй tests и examples в Git проекта.
+8. Проверь dist/orbit.hmod через inspect и unpack в новую директорию, затем проверь обработчики через run или dev в отдельном окружении. В симуляторе есть :message, :press, :task, :bot, :inline и :quit. Не заявляй о реальной отправке в Telegram по результатам симулятора. Не добавляй tests и examples в Git проекта.
 9. Формат SDK — обычные файлы POSIX USTAR в одном кадре Zstandard. Другие виды архивов не поддерживаются. Пределы составляют 512 МиБ сжатых данных, 2 ГиБ распакованных, 10 000 файлов, 256 МиБ на файл и 64 МиБ исходников с миграциями. Отдавай итоговый .hmod. Установка через .ld с согласия владельца, перезагрузка через .rl, экспорт через .ex, выгрузка через .ul. Для ручной проверки отдельной подписи используй verify с доверенным публичным ключом.
 
 Минимальный Cog для src/orbit/cogs/tools.py после генерации класса Tools
@@ -91,10 +91,10 @@ Python-пример. Выполняй пользовательскую зада�
 
 **Этот SKILL.md самодостаточен:** инструкции, все справочники и проверочный код
 включены ниже. Для установки достаточно только этого файла; соседние `.md`, `.py`,
-дополнительные каталоги и ZIP не требуются. Дополнительный скилл переноса, если
+дополнительные директории и ZIP не требуются. Дополнительный скилл переноса, если
 он установлен, — необязательное дополнение, не зависимость этого документа.
 
-- [Приложение A — контекстный API и компактный каталог 292 операций](#context-contract).
+- [Приложение A — контекстный API и компактный справочник 292 операций](#context-contract).
 - [Приложение B — все 76 tools, regdate, search и примеры](#tools-reference).
 - [Приложение C — полные карточки всех 292 методов](#method-cards): RPC,
   namespace, сигнатуры, описания RU/EN и таблицы параметров.
@@ -102,7 +102,7 @@ Python-пример. Выполняй пользовательскую зада�
   AST-инвентаризация API и генерация карточек без импорта Hotaru.
 
 Сначала читай основные правила. В приложениях ищи конкретный `ctx.<name>` или
-`ctx.tools.<name>` средствами поиска по этому файлу; не перечитывай весь каталог
+`ctx.tools.<name>` средствами поиска по этому файлу; не перечитывай весь справочник
 для каждой небольшой правки. Указанные пути `hotaru/` и `relay/` относятся к
 исходникам целевого Hotaru, не к обязательным файлам рядом со скиллом.
 
@@ -458,7 +458,7 @@ sandbox и тестовый чат/аккаунт. Без явного разр�
 другой CWD; команды, aliases, edit/reply/topic; медиа; callbacks/input; рестарт;
 unload/reload; восстановление state; совместимость со старыми данными.
 Не проверяй обработку критических сессионных ошибок на рабочем аккаунте: в
-некоторых версиях обработчик Hotaru удаляет каталог проблемного аккаунта.
+некоторых версиях обработчик Hotaru удаляет директорию проблемного аккаунта.
 
 Не утверждай «работает в Hotaru», если выполнены только compile или mocks.
 Чётко разделяй: статически проверено / mock tests / IPC contract / live integration.
@@ -526,7 +526,7 @@ async def command_example(ctx, invocation):
 проверку без запуска в целевой среде и не проси рабочие ключи/сессию для тестов.
 
 <a id="context-contract"></a>
-## Приложение A. Контекстный API и компактный каталог
+## Приложение A. Контекстный API и компактный справочник
 
 ## Контекстные операции Hotaru без raw capability `mt`
 
@@ -549,14 +549,14 @@ async def command_example(ctx, invocation):
 - Telegram-права администратора, доступность RPC в слое, Premium, FloodWait,
   denylist, read-only peers и запрет оплачиваемых операций продолжают действовать.
 - `set_profile_username` → `account.updateUsername` и `search_all_messages` →
-  `messages.searchGlobal` присутствуют в каталоге, но запрещены `MT_BLOCKED`.
+  `messages.searchGlobal` присутствуют в справочнике, но запрещены `MT_BLOCKED`.
   Добавление `mt` их не разблокирует. Это отмеченные исключения, не рабочие примеры.
 - Загрузка медиа с локального диска в проверенном worker использует `assets`.
   Наличие `send_photo` без raw `mt` не делает локальный upload permissionless.
 - Внешний перевод требует `net`; персистентность — `state`; доступ к файлам и
   inline gateway также проверяется отдельно. Выбирай capabilities по всей цепочке.
 
-### 2. Как читать каталог
+### 2. Как читать справочник
 
 Ниже **контрактные обозначения**, не объявления Python-функций:
 
@@ -565,11 +565,11 @@ async def command_example(ctx, invocation):
   адресате; `$random` — генерируемый `random_id`. В task/source-less ctx их может
   не быть: тогда передавай адресата и ID явно.
 - `=?` — необязательное TL-поле; обычно лучше не передавать, чем передавать `None`.
-- До `*` указан порядок positional аргументов из каталога. Defaults подставляются
+- До `*` указан порядок positional аргументов из справочника. Defaults подставляются
   отдельно, поэтому **используй keywords**, если пропускаешь peer/message/defaults.
   Например `await ctx.chat_history(limit=10)`, не `ctx.chat_history(10)`.
 - После `*` — дополнительные keyword-поля. Неизвестные, повторные аргументы и
-  запрещённые поля отвергаются до RPC. `timeout` не является общим keyword каталога.
+  запрещённые поля отвергаются до RPC. `timeout` не является общим keyword справочника.
 - `chat_id` может быть alias для `peer`/`channel`, но если RPC имеет настоящий
   `chat_id: long`, это raw ID basic group, не произвольный InputPeer.
 - `message_id` заменяет `msg_id` либо скалярный `id: int`; `topic_id` заменяет
@@ -587,7 +587,7 @@ async def command_example(ctx, invocation):
 `allow_paid_floodskip`, `stars`, `subscription_pricing`, а также `reactionPaid`.
 У `create_chat_invite` `subscription_pricing` явно запрещён и не указан ниже.
 
-### 3. Каталог: все 292 записи
+### 3. Справочник: все 292 записи
 
 Развёрнутые карточки с RPC, TL-типами и таблицами параметров:
 [приложение C](#method-cards). Здесь сохранён компактный индекс,
@@ -914,7 +914,7 @@ async def command_example(ctx, invocation):
 
 ### 4. Дополнительные message helpers и overrides
 
-Это отдельный API поверх каталога. Учитывай методы, переопределённые SandboxContext:
+Это отдельный API поверх справочника. Учитывай методы, переопределённые SandboxContext:
 
 | Внешний вызов | Контракт |
 | --- | --- |
@@ -1004,7 +1004,7 @@ RPC-объект; для raw API предпочитай явно подтвер�
 
 ### 6. Что нельзя считать доказанным тестом
 
-Каталог проверен статически и contract-mocks; реальные Telegram RPC, namespace jail,
+Справочник проверен статически и contract-mocks; реальные Telegram RPC, namespace jail,
 права аккаунта и все 292 операции не запускались. Добавление списка в скилл не
 является обещанием, что каждый серверный метод доступен конкретной установке.
 
@@ -1124,7 +1124,7 @@ async def command_find(ctx, invocation):
     await ctx.respond(text or "Нет совпадений.", rich=False)
 ```
 
-### 4. Полный каталог tools: 76 экспортов
+### 4. Полный справочник tools: 76 экспортов
 
 В следующих строках вызов без префикса означает `ctx.tools.<name>(...)`.
 Возвращаемые типы взяты из определения функции. `Any` не означает сериализацию
@@ -1354,7 +1354,7 @@ tools. При обновлении исходника сравни состав,
 
 - **MTProto RPC:** `messages.toggleTodoCompleted`
 - **Namespace:** `messages`
-- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим каталогом.
+- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим справочником.
 - **Описание (RU):** Вызывает `messages.toggleTodoCompleted`, преобразует контекстные параметры и возвращает обработанное ядром тело ответа.
 - **Description (EN):** Calls `messages.toggleTodoCompleted`, converts contextual parameters and returns the host-processed RPC response body.
 - **Capabilities:** контекстный маршрут не требует raw `mt`; дополнительные права/ограничения см. выше.
@@ -1379,7 +1379,7 @@ ctx.set_checklist_completed(*, peer=CURRENT_PEER, msg_id=CURRENT_MESSAGE, comple
 
 - **MTProto RPC:** `messages.addPollAnswer`
 - **Namespace:** `messages`
-- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим каталогом.
+- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим справочником.
 - **Описание (RU):** Вызывает `messages.addPollAnswer`, преобразует контекстные параметры и возвращает обработанное ядром тело ответа.
 - **Description (EN):** Calls `messages.addPollAnswer`, converts contextual parameters and returns the host-processed RPC response body.
 - **Capabilities:** контекстный маршрут не требует raw `mt`; дополнительные права/ограничения см. выше.
@@ -1403,7 +1403,7 @@ ctx.add_poll_answer(*, peer=CURRENT_PEER, msg_id=CURRENT_MESSAGE, answer)
 
 - **MTProto RPC:** `messages.deletePollAnswer`
 - **Namespace:** `messages`
-- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим каталогом.
+- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим справочником.
 - **Описание (RU):** Вызывает `messages.deletePollAnswer`, преобразует контекстные параметры и возвращает обработанное ядром тело ответа.
 - **Description (EN):** Calls `messages.deletePollAnswer`, converts contextual parameters and returns the host-processed RPC response body.
 - **Capabilities:** контекстный маршрут не требует raw `mt`; дополнительные права/ограничения см. выше.
@@ -1427,7 +1427,7 @@ ctx.remove_poll_answer(*, peer=CURRENT_PEER, msg_id=CURRENT_MESSAGE, option)
 
 - **MTProto RPC:** `messages.getUnreadPollVotes`
 - **Namespace:** `messages`
-- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим каталогом.
+- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим справочником.
 - **Описание (RU):** Вызывает `messages.getUnreadPollVotes`, преобразует контекстные параметры и возвращает обработанное ядром тело ответа.
 - **Description (EN):** Calls `messages.getUnreadPollVotes`, converts contextual parameters and returns the host-processed RPC response body.
 - **Capabilities:** контекстный маршрут не требует raw `mt`; дополнительные права/ограничения см. выше.
@@ -1455,7 +1455,7 @@ ctx.unread_poll_votes(*, peer=CURRENT_PEER, top_msg_id=None, offset_id=0, add_of
 
 - **MTProto RPC:** `messages.readPollVotes`
 - **Namespace:** `messages`
-- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим каталогом.
+- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим справочником.
 - **Описание (RU):** Вызывает `messages.readPollVotes`, преобразует контекстные параметры и возвращает обработанное ядром тело ответа.
 - **Description (EN):** Calls `messages.readPollVotes`, converts contextual parameters and returns the host-processed RPC response body.
 - **Capabilities:** контекстный маршрут не требует raw `mt`; дополнительные права/ограничения см. выше.
@@ -1478,7 +1478,7 @@ ctx.mark_poll_votes_read(*, peer=CURRENT_PEER, top_msg_id=None)
 
 - **MTProto RPC:** `stats.getPollStats`
 - **Namespace:** `stats`
-- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим каталогом.
+- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим справочником.
 - **Описание (RU):** Вызывает `stats.getPollStats`, преобразует контекстные параметры и возвращает обработанное ядром тело ответа.
 - **Description (EN):** Calls `stats.getPollStats`, converts contextual parameters and returns the host-processed RPC response body.
 - **Capabilities:** контекстный маршрут не требует raw `mt`; дополнительные права/ограничения см. выше.
@@ -1502,7 +1502,7 @@ ctx.poll_statistics(*, dark=None, peer=CURRENT_PEER, msg_id=CURRENT_MESSAGE)
 
 - **MTProto RPC:** `messages.getScheduledHistory`
 - **Namespace:** `messages`
-- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим каталогом.
+- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим справочником.
 - **Описание (RU):** Вызывает `messages.getScheduledHistory`, преобразует контекстные параметры и возвращает обработанное ядром тело ответа.
 - **Description (EN):** Calls `messages.getScheduledHistory`, converts contextual parameters and returns the host-processed RPC response body.
 - **Capabilities:** контекстный маршрут не требует raw `mt`; дополнительные права/ограничения см. выше.
@@ -1525,7 +1525,7 @@ ctx.scheduled_messages(*, peer=CURRENT_PEER, hash=0)
 
 - **MTProto RPC:** `messages.getScheduledMessages`
 - **Namespace:** `messages`
-- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим каталогом.
+- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим справочником.
 - **Описание (RU):** Вызывает `messages.getScheduledMessages`, преобразует контекстные параметры и возвращает обработанное ядром тело ответа.
 - **Description (EN):** Calls `messages.getScheduledMessages`, converts contextual parameters and returns the host-processed RPC response body.
 - **Capabilities:** контекстный маршрут не требует raw `mt`; дополнительные права/ограничения см. выше.
@@ -1548,7 +1548,7 @@ ctx.scheduled_by_ids(*, peer=CURRENT_PEER, id)
 
 - **MTProto RPC:** `messages.sendScheduledMessages`
 - **Namespace:** `messages`
-- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим каталогом.
+- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим справочником.
 - **Описание (RU):** Вызывает `messages.sendScheduledMessages`, преобразует контекстные параметры и возвращает обработанное ядром тело ответа.
 - **Description (EN):** Calls `messages.sendScheduledMessages`, converts contextual parameters and returns the host-processed RPC response body.
 - **Capabilities:** контекстный маршрут не требует raw `mt`; дополнительные права/ограничения см. выше.
@@ -1571,7 +1571,7 @@ ctx.publish_scheduled(*, peer=CURRENT_PEER, id)
 
 - **MTProto RPC:** `messages.deleteScheduledMessages`
 - **Namespace:** `messages`
-- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим каталогом.
+- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим справочником.
 - **Описание (RU):** Вызывает `messages.deleteScheduledMessages`, преобразует контекстные параметры и возвращает обработанное ядром тело ответа.
 - **Description (EN):** Calls `messages.deleteScheduledMessages`, converts contextual parameters and returns the host-processed RPC response body.
 - **Capabilities:** контекстный маршрут не требует raw `mt`; дополнительные права/ограничения см. выше.
@@ -1594,7 +1594,7 @@ ctx.cancel_scheduled(*, peer=CURRENT_PEER, id)
 
 - **MTProto RPC:** `messages.setChatAvailableReactions`
 - **Namespace:** `messages`
-- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим каталогом.
+- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим справочником.
 - **Описание (RU):** Вызывает `messages.setChatAvailableReactions`, преобразует контекстные параметры и возвращает обработанное ядром тело ответа.
 - **Description (EN):** Calls `messages.setChatAvailableReactions`, converts contextual parameters and returns the host-processed RPC response body.
 - **Capabilities:** контекстный маршрут не требует raw `mt`; дополнительные права/ограничения см. выше.
@@ -1619,7 +1619,7 @@ ctx.configure_chat_reactions(*, peer=CURRENT_PEER, available_reactions, reaction
 
 - **MTProto RPC:** `messages.getAvailableReactions`
 - **Namespace:** `messages`
-- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим каталогом.
+- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим справочником.
 - **Описание (RU):** Вызывает `messages.getAvailableReactions`, преобразует контекстные параметры и возвращает обработанное ядром тело ответа.
 - **Description (EN):** Calls `messages.getAvailableReactions`, converts contextual parameters and returns the host-processed RPC response body.
 - **Capabilities:** контекстный маршрут не требует raw `mt`; дополнительные права/ограничения см. выше.
@@ -1641,7 +1641,7 @@ ctx.available_reactions(*, hash=0)
 
 - **MTProto RPC:** `messages.setDefaultReaction`
 - **Namespace:** `messages`
-- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим каталогом.
+- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим справочником.
 - **Описание (RU):** Вызывает `messages.setDefaultReaction`, преобразует контекстные параметры и возвращает обработанное ядром тело ответа.
 - **Description (EN):** Calls `messages.setDefaultReaction`, converts contextual parameters and returns the host-processed RPC response body.
 - **Capabilities:** контекстный маршрут не требует raw `mt`; дополнительные права/ограничения см. выше.
@@ -1663,7 +1663,7 @@ ctx.set_default_reaction(*, reaction)
 
 - **MTProto RPC:** `messages.getUnreadReactions`
 - **Namespace:** `messages`
-- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим каталогом.
+- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим справочником.
 - **Описание (RU):** Вызывает `messages.getUnreadReactions`, преобразует контекстные параметры и возвращает обработанное ядром тело ответа.
 - **Description (EN):** Calls `messages.getUnreadReactions`, converts contextual parameters and returns the host-processed RPC response body.
 - **Capabilities:** контекстный маршрут не требует raw `mt`; дополнительные права/ограничения см. выше.
@@ -1692,7 +1692,7 @@ ctx.unread_reactions(*, peer=CURRENT_PEER, top_msg_id=None, saved_peer_id=None, 
 
 - **MTProto RPC:** `messages.readReactions`
 - **Namespace:** `messages`
-- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим каталогом.
+- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим справочником.
 - **Описание (RU):** Вызывает `messages.readReactions`, преобразует контекстные параметры и возвращает обработанное ядром тело ответа.
 - **Description (EN):** Calls `messages.readReactions`, converts contextual parameters and returns the host-processed RPC response body.
 - **Capabilities:** контекстный маршрут не требует raw `mt`; дополнительные права/ограничения см. выше.
@@ -1716,7 +1716,7 @@ ctx.mark_reactions_read(*, peer=CURRENT_PEER, top_msg_id=None, saved_peer_id=Non
 
 - **MTProto RPC:** `messages.getTopReactions`
 - **Namespace:** `messages`
-- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим каталогом.
+- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим справочником.
 - **Описание (RU):** Вызывает `messages.getTopReactions`, преобразует контекстные параметры и возвращает обработанное ядром тело ответа.
 - **Description (EN):** Calls `messages.getTopReactions`, converts contextual parameters and returns the host-processed RPC response body.
 - **Capabilities:** контекстный маршрут не требует raw `mt`; дополнительные права/ограничения см. выше.
@@ -1739,7 +1739,7 @@ ctx.popular_reactions(*, limit=50, hash=0)
 
 - **MTProto RPC:** `messages.getRecentReactions`
 - **Namespace:** `messages`
-- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим каталогом.
+- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим справочником.
 - **Описание (RU):** Вызывает `messages.getRecentReactions`, преобразует контекстные параметры и возвращает обработанное ядром тело ответа.
 - **Description (EN):** Calls `messages.getRecentReactions`, converts contextual parameters and returns the host-processed RPC response body.
 - **Capabilities:** контекстный маршрут не требует raw `mt`; дополнительные права/ограничения см. выше.
@@ -1762,7 +1762,7 @@ ctx.recent_reactions(*, limit=50, hash=0)
 
 - **MTProto RPC:** `messages.clearRecentReactions`
 - **Namespace:** `messages`
-- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим каталогом.
+- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим справочником.
 - **Описание (RU):** Вызывает `messages.clearRecentReactions`, преобразует контекстные параметры и возвращает обработанное ядром тело ответа.
 - **Description (EN):** Calls `messages.clearRecentReactions`, converts contextual parameters and returns the host-processed RPC response body.
 - **Capabilities:** контекстный маршрут не требует raw `mt`; дополнительные права/ограничения см. выше.
@@ -1784,7 +1784,7 @@ ctx.clear_recent_reactions()
 
 - **MTProto RPC:** `messages.deleteParticipantReactions`
 - **Namespace:** `messages`
-- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим каталогом.
+- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим справочником.
 - **Описание (RU):** Вызывает `messages.deleteParticipantReactions`, преобразует контекстные параметры и возвращает обработанное ядром тело ответа.
 - **Description (EN):** Calls `messages.deleteParticipantReactions`, converts contextual parameters and returns the host-processed RPC response body.
 - **Capabilities:** контекстный маршрут не требует raw `mt`; дополнительные права/ограничения см. выше.
@@ -1807,7 +1807,7 @@ ctx.remove_member_reactions(*, peer=CURRENT_PEER, participant)
 
 - **MTProto RPC:** `messages.deleteParticipantReaction`
 - **Namespace:** `messages`
-- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим каталогом.
+- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим справочником.
 - **Описание (RU):** Вызывает `messages.deleteParticipantReaction`, преобразует контекстные параметры и возвращает обработанное ядром тело ответа.
 - **Description (EN):** Calls `messages.deleteParticipantReaction`, converts contextual parameters and returns the host-processed RPC response body.
 - **Capabilities:** контекстный маршрут не требует raw `mt`; дополнительные права/ограничения см. выше.
@@ -1831,7 +1831,7 @@ ctx.remove_member_message_reaction(*, peer=CURRENT_PEER, msg_id=CURRENT_MESSAGE,
 
 - **MTProto RPC:** `messages.getSavedDialogs`
 - **Namespace:** `messages`
-- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим каталогом.
+- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим справочником.
 - **Описание (RU):** Вызывает `messages.getSavedDialogs`, преобразует контекстные параметры и возвращает обработанное ядром тело ответа.
 - **Description (EN):** Calls `messages.getSavedDialogs`, converts contextual parameters and returns the host-processed RPC response body.
 - **Capabilities:** контекстный маршрут не требует raw `mt`; дополнительные права/ограничения см. выше.
@@ -1859,7 +1859,7 @@ ctx.saved_dialogs(*, exclude_pinned=None, parent_peer=None, offset_date=0, offse
 
 - **MTProto RPC:** `messages.getSavedHistory`
 - **Namespace:** `messages`
-- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим каталогом.
+- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим справочником.
 - **Описание (RU):** Вызывает `messages.getSavedHistory`, преобразует контекстные параметры и возвращает обработанное ядром тело ответа.
 - **Description (EN):** Calls `messages.getSavedHistory`, converts contextual parameters and returns the host-processed RPC response body.
 - **Capabilities:** контекстный маршрут не требует raw `mt`; дополнительные права/ограничения см. выше.
@@ -1889,7 +1889,7 @@ ctx.saved_history(*, parent_peer=None, peer, offset_id=0, offset_date=0, add_off
 
 - **MTProto RPC:** `messages.deleteSavedHistory`
 - **Namespace:** `messages`
-- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим каталогом.
+- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим справочником.
 - **Описание (RU):** Вызывает `messages.deleteSavedHistory`, преобразует контекстные параметры и возвращает обработанное ядром тело ответа.
 - **Description (EN):** Calls `messages.deleteSavedHistory`, converts contextual parameters and returns the host-processed RPC response body.
 - **Capabilities:** контекстный маршрут не требует raw `mt`; дополнительные права/ограничения см. выше.
@@ -1915,7 +1915,7 @@ ctx.clear_saved_history(*, parent_peer=None, peer, max_id, min_date=None, max_da
 
 - **MTProto RPC:** `messages.getPinnedSavedDialogs`
 - **Namespace:** `messages`
-- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим каталогом.
+- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим справочником.
 - **Описание (RU):** Вызывает `messages.getPinnedSavedDialogs`, преобразует контекстные параметры и возвращает обработанное ядром тело ответа.
 - **Description (EN):** Calls `messages.getPinnedSavedDialogs`, converts contextual parameters and returns the host-processed RPC response body.
 - **Capabilities:** контекстный маршрут не требует raw `mt`; дополнительные права/ограничения см. выше.
@@ -1937,7 +1937,7 @@ ctx.pinned_saved_dialogs()
 
 - **MTProto RPC:** `messages.toggleSavedDialogPin`
 - **Namespace:** `messages`
-- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим каталогом.
+- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим справочником.
 - **Описание (RU):** Вызывает `messages.toggleSavedDialogPin`, преобразует контекстные параметры и возвращает обработанное ядром тело ответа.
 - **Description (EN):** Calls `messages.toggleSavedDialogPin`, converts contextual parameters and returns the host-processed RPC response body.
 - **Capabilities:** контекстный маршрут не требует raw `mt`; дополнительные права/ограничения см. выше.
@@ -1960,7 +1960,7 @@ ctx.set_saved_dialog_pinned(*, pinned=None, peer)
 
 - **MTProto RPC:** `messages.reorderPinnedSavedDialogs`
 - **Namespace:** `messages`
-- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим каталогом.
+- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим справочником.
 - **Описание (RU):** Вызывает `messages.reorderPinnedSavedDialogs`, преобразует контекстные параметры и возвращает обработанное ядром тело ответа.
 - **Description (EN):** Calls `messages.reorderPinnedSavedDialogs`, converts contextual parameters and returns the host-processed RPC response body.
 - **Capabilities:** контекстный маршрут не требует raw `mt`; дополнительные права/ограничения см. выше.
@@ -1983,7 +1983,7 @@ ctx.reorder_saved_pins(*, force=None, order)
 
 - **MTProto RPC:** `messages.getSavedReactionTags`
 - **Namespace:** `messages`
-- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим каталогом.
+- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим справочником.
 - **Описание (RU):** Вызывает `messages.getSavedReactionTags`, преобразует контекстные параметры и возвращает обработанное ядром тело ответа.
 - **Description (EN):** Calls `messages.getSavedReactionTags`, converts contextual parameters and returns the host-processed RPC response body.
 - **Capabilities:** контекстный маршрут не требует raw `mt`; дополнительные права/ограничения см. выше.
@@ -2006,7 +2006,7 @@ ctx.saved_reaction_tags(*, peer=None, hash=0)
 
 - **MTProto RPC:** `messages.updateSavedReactionTag`
 - **Namespace:** `messages`
-- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим каталогом.
+- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим справочником.
 - **Описание (RU):** Вызывает `messages.updateSavedReactionTag`, преобразует контекстные параметры и возвращает обработанное ядром тело ответа.
 - **Description (EN):** Calls `messages.updateSavedReactionTag`, converts contextual parameters and returns the host-processed RPC response body.
 - **Capabilities:** контекстный маршрут не требует raw `mt`; дополнительные права/ограничения см. выше.
@@ -2029,7 +2029,7 @@ ctx.rename_saved_tag(*, reaction, title=None)
 
 - **MTProto RPC:** `messages.getDefaultTagReactions`
 - **Namespace:** `messages`
-- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим каталогом.
+- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим справочником.
 - **Описание (RU):** Вызывает `messages.getDefaultTagReactions`, преобразует контекстные параметры и возвращает обработанное ядром тело ответа.
 - **Description (EN):** Calls `messages.getDefaultTagReactions`, converts contextual parameters and returns the host-processed RPC response body.
 - **Capabilities:** контекстный маршрут не требует raw `mt`; дополнительные права/ограничения см. выше.
@@ -2051,7 +2051,7 @@ ctx.suggested_saved_tags(*, hash=0)
 
 - **MTProto RPC:** `messages.getSavedDialogsByID`
 - **Namespace:** `messages`
-- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим каталогом.
+- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим справочником.
 - **Описание (RU):** Вызывает `messages.getSavedDialogsByID`, преобразует контекстные параметры и возвращает обработанное ядром тело ответа.
 - **Description (EN):** Calls `messages.getSavedDialogsByID`, converts contextual parameters and returns the host-processed RPC response body.
 - **Capabilities:** контекстный маршрут не требует raw `mt`; дополнительные права/ограничения см. выше.
@@ -2074,7 +2074,7 @@ ctx.saved_dialogs_by_peers(*, parent_peer=None, ids)
 
 - **MTProto RPC:** `messages.readSavedHistory`
 - **Namespace:** `messages`
-- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим каталогом.
+- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим справочником.
 - **Описание (RU):** Вызывает `messages.readSavedHistory`, преобразует контекстные параметры и возвращает обработанное ядром тело ответа.
 - **Description (EN):** Calls `messages.readSavedHistory`, converts contextual parameters and returns the host-processed RPC response body.
 - **Capabilities:** контекстный маршрут не требует raw `mt`; дополнительные права/ограничения см. выше.
@@ -2098,7 +2098,7 @@ ctx.mark_saved_history_read(*, parent_peer, peer, max_id)
 
 - **MTProto RPC:** `messages.getForumTopics`
 - **Namespace:** `messages`
-- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим каталогом.
+- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим справочником.
 - **Описание (RU):** Вызывает `messages.getForumTopics`, преобразует контекстные параметры и возвращает обработанное ядром тело ответа.
 - **Description (EN):** Calls `messages.getForumTopics`, converts contextual parameters and returns the host-processed RPC response body.
 - **Capabilities:** контекстный маршрут не требует raw `mt`; дополнительные права/ограничения см. выше.
@@ -2125,7 +2125,7 @@ ctx.forum_topics(*, peer=CURRENT_PEER, q=None, offset_date=0, offset_id=0, offse
 
 - **MTProto RPC:** `messages.getForumTopicsByID`
 - **Namespace:** `messages`
-- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим каталогом.
+- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим справочником.
 - **Описание (RU):** Вызывает `messages.getForumTopicsByID`, преобразует контекстные параметры и возвращает обработанное ядром тело ответа.
 - **Description (EN):** Calls `messages.getForumTopicsByID`, converts contextual parameters and returns the host-processed RPC response body.
 - **Capabilities:** контекстный маршрут не требует raw `mt`; дополнительные права/ограничения см. выше.
@@ -2148,7 +2148,7 @@ ctx.forum_topics_by_ids(*, peer=CURRENT_PEER, topics)
 
 - **MTProto RPC:** `messages.editForumTopic`
 - **Namespace:** `messages`
-- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим каталогом.
+- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим справочником.
 - **Описание (RU):** Вызывает `messages.editForumTopic`, преобразует контекстные параметры и возвращает обработанное ядром тело ответа.
 - **Description (EN):** Calls `messages.editForumTopic`, converts contextual parameters and returns the host-processed RPC response body.
 - **Capabilities:** контекстный маршрут не требует raw `mt`; дополнительные права/ограничения см. выше.
@@ -2175,7 +2175,7 @@ ctx.edit_forum_topic(*, peer=CURRENT_PEER, topic_id, title=None, icon_emoji_id=N
 
 - **MTProto RPC:** `messages.updatePinnedForumTopic`
 - **Namespace:** `messages`
-- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим каталогом.
+- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим справочником.
 - **Описание (RU):** Вызывает `messages.updatePinnedForumTopic`, преобразует контекстные параметры и возвращает обработанное ядром тело ответа.
 - **Description (EN):** Calls `messages.updatePinnedForumTopic`, converts contextual parameters and returns the host-processed RPC response body.
 - **Capabilities:** контекстный маршрут не требует raw `mt`; дополнительные права/ограничения см. выше.
@@ -2199,7 +2199,7 @@ ctx.set_forum_topic_pinned(*, peer=CURRENT_PEER, topic_id, pinned)
 
 - **MTProto RPC:** `messages.reorderPinnedForumTopics`
 - **Namespace:** `messages`
-- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим каталогом.
+- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим справочником.
 - **Описание (RU):** Вызывает `messages.reorderPinnedForumTopics`, преобразует контекстные параметры и возвращает обработанное ядром тело ответа.
 - **Description (EN):** Calls `messages.reorderPinnedForumTopics`, converts contextual parameters and returns the host-processed RPC response body.
 - **Capabilities:** контекстный маршрут не требует raw `mt`; дополнительные права/ограничения см. выше.
@@ -2223,7 +2223,7 @@ ctx.reorder_forum_pins(*, force=None, peer=CURRENT_PEER, order)
 
 - **MTProto RPC:** `messages.createForumTopic`
 - **Namespace:** `messages`
-- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим каталогом.
+- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим справочником.
 - **Описание (RU):** Вызывает `messages.createForumTopic`, преобразует контекстные параметры и возвращает обработанное ядром тело ответа.
 - **Description (EN):** Calls `messages.createForumTopic`, converts contextual parameters and returns the host-processed RPC response body.
 - **Capabilities:** контекстный маршрут не требует raw `mt`; дополнительные права/ограничения см. выше.
@@ -2251,7 +2251,7 @@ ctx.create_forum_topic(*, title_missing=None, peer=CURRENT_PEER, title, icon_col
 
 - **MTProto RPC:** `messages.deleteTopicHistory`
 - **Namespace:** `messages`
-- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим каталогом.
+- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим справочником.
 - **Описание (RU):** Вызывает `messages.deleteTopicHistory`, преобразует контекстные параметры и возвращает обработанное ядром тело ответа.
 - **Description (EN):** Calls `messages.deleteTopicHistory`, converts contextual parameters and returns the host-processed RPC response body.
 - **Capabilities:** контекстный маршрут не требует raw `mt`; дополнительные права/ограничения см. выше.
@@ -2274,7 +2274,7 @@ ctx.remove_forum_topic(*, peer=CURRENT_PEER, top_msg_id)
 
 - **MTProto RPC:** `channels.toggleForum`
 - **Namespace:** `channels`
-- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим каталогом.
+- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим справочником.
 - **Описание (RU):** Вызывает `channels.toggleForum`, преобразует контекстные параметры и возвращает обработанное ядром тело ответа.
 - **Description (EN):** Calls `channels.toggleForum`, converts contextual parameters and returns the host-processed RPC response body.
 - **Capabilities:** контекстный маршрут не требует raw `mt`; дополнительные права/ограничения см. выше.
@@ -2298,7 +2298,7 @@ ctx.set_forum_enabled(*, channel=CURRENT_PEER, enabled, tabs)
 
 - **MTProto RPC:** `channels.toggleViewForumAsMessages`
 - **Namespace:** `channels`
-- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим каталогом.
+- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим справочником.
 - **Описание (RU):** Вызывает `channels.toggleViewForumAsMessages`, преобразует контекстные параметры и возвращает обработанное ядром тело ответа.
 - **Description (EN):** Calls `channels.toggleViewForumAsMessages`, converts contextual parameters and returns the host-processed RPC response body.
 - **Capabilities:** контекстный маршрут не требует raw `mt`; дополнительные права/ограничения см. выше.
@@ -2321,7 +2321,7 @@ ctx.set_forum_message_view(*, channel=CURRENT_PEER, enabled)
 
 - **MTProto RPC:** `stories.canSendStory`
 - **Namespace:** `stories`
-- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим каталогом.
+- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим справочником.
 - **Описание (RU):** Вызывает `stories.canSendStory`, преобразует контекстные параметры и возвращает обработанное ядром тело ответа.
 - **Description (EN):** Calls `stories.canSendStory`, converts contextual parameters and returns the host-processed RPC response body.
 - **Capabilities:** контекстный маршрут не требует raw `mt`; дополнительные права/ограничения см. выше.
@@ -2343,7 +2343,7 @@ ctx.story_posting_quota(*, peer)
 
 - **MTProto RPC:** `stories.sendStory`
 - **Namespace:** `stories`
-- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим каталогом.
+- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим справочником.
 - **Описание (RU):** Вызывает `stories.sendStory`, преобразует контекстные параметры и возвращает обработанное ядром тело ответа.
 - **Description (EN):** Calls `stories.sendStory`, converts contextual parameters and returns the host-processed RPC response body.
 - **Capabilities:** контекстный маршрут не требует raw `mt`; дополнительные права/ограничения см. выше.
@@ -2379,7 +2379,7 @@ ctx.post_story(*, pinned=None, noforwards=None, fwd_modified=None, peer, media, 
 
 - **MTProto RPC:** `stories.editStory`
 - **Namespace:** `stories`
-- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим каталогом.
+- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим справочником.
 - **Описание (RU):** Вызывает `stories.editStory`, преобразует контекстные параметры и возвращает обработанное ядром тело ответа.
 - **Description (EN):** Calls `stories.editStory`, converts contextual parameters and returns the host-processed RPC response body.
 - **Capabilities:** контекстный маршрут не требует raw `mt`; дополнительные права/ограничения см. выше.
@@ -2408,7 +2408,7 @@ ctx.edit_story(*, peer, id, media=None, media_areas=None, caption=None, entities
 
 - **MTProto RPC:** `stories.deleteStories`
 - **Namespace:** `stories`
-- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим каталогом.
+- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим справочником.
 - **Описание (RU):** Вызывает `stories.deleteStories`, преобразует контекстные параметры и возвращает обработанное ядром тело ответа.
 - **Description (EN):** Calls `stories.deleteStories`, converts contextual parameters and returns the host-processed RPC response body.
 - **Capabilities:** контекстный маршрут не требует raw `mt`; дополнительные права/ограничения см. выше.
@@ -2431,7 +2431,7 @@ ctx.delete_stories(*, peer, id)
 
 - **MTProto RPC:** `stories.togglePinned`
 - **Namespace:** `stories`
-- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим каталогом.
+- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим справочником.
 - **Описание (RU):** Вызывает `stories.togglePinned`, преобразует контекстные параметры и возвращает обработанное ядром тело ответа.
 - **Description (EN):** Calls `stories.togglePinned`, converts contextual parameters and returns the host-processed RPC response body.
 - **Capabilities:** контекстный маршрут не требует raw `mt`; дополнительные права/ограничения см. выше.
@@ -2455,7 +2455,7 @@ ctx.set_stories_on_profile(*, peer, id, pinned)
 
 - **MTProto RPC:** `stories.getAllStories`
 - **Namespace:** `stories`
-- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим каталогом.
+- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим справочником.
 - **Описание (RU):** Вызывает `stories.getAllStories`, преобразует контекстные параметры и возвращает обработанное ядром тело ответа.
 - **Description (EN):** Calls `stories.getAllStories`, converts contextual parameters and returns the host-processed RPC response body.
 - **Capabilities:** контекстный маршрут не требует raw `mt`; дополнительные права/ограничения см. выше.
@@ -2479,7 +2479,7 @@ ctx.story_feed(*, next=None, hidden=None, state=None)
 
 - **MTProto RPC:** `stories.getPinnedStories`
 - **Namespace:** `stories`
-- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим каталогом.
+- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим справочником.
 - **Описание (RU):** Вызывает `stories.getPinnedStories`, преобразует контекстные параметры и возвращает обработанное ядром тело ответа.
 - **Description (EN):** Calls `stories.getPinnedStories`, converts contextual parameters and returns the host-processed RPC response body.
 - **Capabilities:** контекстный маршрут не требует raw `mt`; дополнительные права/ограничения см. выше.
@@ -2503,7 +2503,7 @@ ctx.profile_stories(*, peer, offset_id=0, limit=50)
 
 - **MTProto RPC:** `stories.getStoriesArchive`
 - **Namespace:** `stories`
-- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим каталогом.
+- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим справочником.
 - **Описание (RU):** Вызывает `stories.getStoriesArchive`, преобразует контекстные параметры и возвращает обработанное ядром тело ответа.
 - **Description (EN):** Calls `stories.getStoriesArchive`, converts contextual parameters and returns the host-processed RPC response body.
 - **Capabilities:** контекстный маршрут не требует raw `mt`; дополнительные права/ограничения см. выше.
@@ -2527,7 +2527,7 @@ ctx.archived_stories(*, peer, offset_id=0, limit=50)
 
 - **MTProto RPC:** `stories.getStoriesByID`
 - **Namespace:** `stories`
-- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим каталогом.
+- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим справочником.
 - **Описание (RU):** Вызывает `stories.getStoriesByID`, преобразует контекстные параметры и возвращает обработанное ядром тело ответа.
 - **Description (EN):** Calls `stories.getStoriesByID`, converts contextual parameters and returns the host-processed RPC response body.
 - **Capabilities:** контекстный маршрут не требует raw `mt`; дополнительные права/ограничения см. выше.
@@ -2550,7 +2550,7 @@ ctx.stories_by_ids(*, peer, id)
 
 - **MTProto RPC:** `stories.readStories`
 - **Namespace:** `stories`
-- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим каталогом.
+- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим справочником.
 - **Описание (RU):** Вызывает `stories.readStories`, преобразует контекстные параметры и возвращает обработанное ядром тело ответа.
 - **Description (EN):** Calls `stories.readStories`, converts contextual parameters and returns the host-processed RPC response body.
 - **Capabilities:** контекстный маршрут не требует raw `mt`; дополнительные права/ограничения см. выше.
@@ -2573,7 +2573,7 @@ ctx.mark_stories_read(*, peer, max_id=0)
 
 - **MTProto RPC:** `stories.getStoryViewsList`
 - **Namespace:** `stories`
-- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим каталогом.
+- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим справочником.
 - **Описание (RU):** Вызывает `stories.getStoryViewsList`, преобразует контекстные параметры и возвращает обработанное ядром тело ответа.
 - **Description (EN):** Calls `stories.getStoryViewsList`, converts contextual parameters and returns the host-processed RPC response body.
 - **Capabilities:** контекстный маршрут не требует raw `mt`; дополнительные права/ограничения см. выше.
@@ -2602,7 +2602,7 @@ ctx.story_viewers(*, just_contacts=None, reactions_first=None, forwards_first=No
 
 - **MTProto RPC:** `stories.getStoriesViews`
 - **Namespace:** `stories`
-- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим каталогом.
+- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим справочником.
 - **Описание (RU):** Вызывает `stories.getStoriesViews`, преобразует контекстные параметры и возвращает обработанное ядром тело ответа.
 - **Description (EN):** Calls `stories.getStoriesViews`, converts contextual parameters and returns the host-processed RPC response body.
 - **Capabilities:** контекстный маршрут не требует raw `mt`; дополнительные права/ограничения см. выше.
@@ -2625,7 +2625,7 @@ ctx.story_view_counts(*, peer, id)
 
 - **MTProto RPC:** `stories.exportStoryLink`
 - **Namespace:** `stories`
-- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим каталогом.
+- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим справочником.
 - **Описание (RU):** Вызывает `stories.exportStoryLink`, преобразует контекстные параметры и возвращает обработанное ядром тело ответа.
 - **Description (EN):** Calls `stories.exportStoryLink`, converts contextual parameters and returns the host-processed RPC response body.
 - **Capabilities:** контекстный маршрут не требует raw `mt`; дополнительные права/ограничения см. выше.
@@ -2648,7 +2648,7 @@ ctx.story_link(*, peer, id)
 
 - **MTProto RPC:** `stories.activateStealthMode`
 - **Namespace:** `stories`
-- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим каталогом.
+- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим справочником.
 - **Описание (RU):** Вызывает `stories.activateStealthMode`, преобразует контекстные параметры и возвращает обработанное ядром тело ответа.
 - **Description (EN):** Calls `stories.activateStealthMode`, converts contextual parameters and returns the host-processed RPC response body.
 - **Capabilities:** контекстный маршрут не требует raw `mt`; дополнительные права/ограничения см. выше.
@@ -2671,7 +2671,7 @@ ctx.activate_story_stealth(*, past=None, future=None)
 
 - **MTProto RPC:** `stories.sendReaction`
 - **Namespace:** `stories`
-- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим каталогом.
+- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим справочником.
 - **Описание (RU):** Вызывает `stories.sendReaction`, преобразует контекстные параметры и возвращает обработанное ядром тело ответа.
 - **Description (EN):** Calls `stories.sendReaction`, converts contextual parameters and returns the host-processed RPC response body.
 - **Capabilities:** контекстный маршрут не требует raw `mt`; дополнительные права/ограничения см. выше.
@@ -2696,7 +2696,7 @@ ctx.react_to_story(*, add_to_recent=None, peer, story_id, reaction)
 
 - **MTProto RPC:** `stories.getPeerStories`
 - **Namespace:** `stories`
-- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим каталогом.
+- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим справочником.
 - **Описание (RU):** Вызывает `stories.getPeerStories`, преобразует контекстные параметры и возвращает обработанное ядром тело ответа.
 - **Description (EN):** Calls `stories.getPeerStories`, converts contextual parameters and returns the host-processed RPC response body.
 - **Capabilities:** контекстный маршрут не требует raw `mt`; дополнительные права/ограничения см. выше.
@@ -2718,7 +2718,7 @@ ctx.peer_stories(*, peer)
 
 - **MTProto RPC:** `stories.getAllReadPeerStories`
 - **Namespace:** `stories`
-- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим каталогом.
+- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим справочником.
 - **Описание (RU):** Вызывает `stories.getAllReadPeerStories`, преобразует контекстные параметры и возвращает обработанное ядром тело ответа.
 - **Description (EN):** Calls `stories.getAllReadPeerStories`, converts contextual parameters and returns the host-processed RPC response body.
 - **Capabilities:** контекстный маршрут не требует raw `mt`; дополнительные права/ограничения см. выше.
@@ -2740,7 +2740,7 @@ ctx.story_read_markers()
 
 - **MTProto RPC:** `stories.getPeerMaxIDs`
 - **Namespace:** `stories`
-- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим каталогом.
+- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим справочником.
 - **Описание (RU):** Вызывает `stories.getPeerMaxIDs`, преобразует контекстные параметры и возвращает обработанное ядром тело ответа.
 - **Description (EN):** Calls `stories.getPeerMaxIDs`, converts contextual parameters and returns the host-processed RPC response body.
 - **Capabilities:** контекстный маршрут не требует raw `mt`; дополнительные права/ограничения см. выше.
@@ -2762,7 +2762,7 @@ ctx.peer_latest_story_ids(*, id)
 
 - **MTProto RPC:** `stories.getChatsToSend`
 - **Namespace:** `stories`
-- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим каталогом.
+- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим справочником.
 - **Описание (RU):** Вызывает `stories.getChatsToSend`, преобразует контекстные параметры и возвращает обработанное ядром тело ответа.
 - **Description (EN):** Calls `stories.getChatsToSend`, converts contextual parameters and returns the host-processed RPC response body.
 - **Capabilities:** контекстный маршрут не требует raw `mt`; дополнительные права/ограничения см. выше.
@@ -2784,7 +2784,7 @@ ctx.story_posting_chats()
 
 - **MTProto RPC:** `stories.togglePeerStoriesHidden`
 - **Namespace:** `stories`
-- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим каталогом.
+- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим справочником.
 - **Описание (RU):** Вызывает `stories.togglePeerStoriesHidden`, преобразует контекстные параметры и возвращает обработанное ядром тело ответа.
 - **Description (EN):** Calls `stories.togglePeerStoriesHidden`, converts contextual parameters and returns the host-processed RPC response body.
 - **Capabilities:** контекстный маршрут не требует raw `mt`; дополнительные права/ограничения см. выше.
@@ -2807,7 +2807,7 @@ ctx.set_peer_stories_hidden(*, peer, hidden)
 
 - **MTProto RPC:** `stories.getStoryReactionsList`
 - **Namespace:** `stories`
-- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим каталогом.
+- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим справочником.
 - **Описание (RU):** Вызывает `stories.getStoryReactionsList`, преобразует контекстные параметры и возвращает обработанное ядром тело ответа.
 - **Description (EN):** Calls `stories.getStoryReactionsList`, converts contextual parameters and returns the host-processed RPC response body.
 - **Capabilities:** контекстный маршрут не требует raw `mt`; дополнительные права/ограничения см. выше.
@@ -2834,7 +2834,7 @@ ctx.story_reaction_senders(*, forwards_first=None, peer, id, reaction=None, offs
 
 - **MTProto RPC:** `stories.togglePinnedToTop`
 - **Namespace:** `stories`
-- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим каталогом.
+- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим справочником.
 - **Описание (RU):** Вызывает `stories.togglePinnedToTop`, преобразует контекстные параметры и возвращает обработанное ядром тело ответа.
 - **Description (EN):** Calls `stories.togglePinnedToTop`, converts contextual parameters and returns the host-processed RPC response body.
 - **Capabilities:** контекстный маршрут не требует raw `mt`; дополнительные права/ограничения см. выше.
@@ -2857,7 +2857,7 @@ ctx.reorder_profile_story_pins(*, peer, id)
 
 - **MTProto RPC:** `stories.searchPosts`
 - **Namespace:** `stories`
-- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим каталогом.
+- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим справочником.
 - **Описание (RU):** Вызывает `stories.searchPosts`, преобразует контекстные параметры и возвращает обработанное ядром тело ответа.
 - **Description (EN):** Calls `stories.searchPosts`, converts contextual parameters and returns the host-processed RPC response body.
 - **Capabilities:** контекстный маршрут не требует raw `mt`; дополнительные права/ограничения см. выше.
@@ -2883,7 +2883,7 @@ ctx.search_stories(*, hashtag=None, area=None, peer=None, offset='', limit=50)
 
 - **MTProto RPC:** `stories.createAlbum`
 - **Namespace:** `stories`
-- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим каталогом.
+- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим справочником.
 - **Описание (RU):** Вызывает `stories.createAlbum`, преобразует контекстные параметры и возвращает обработанное ядром тело ответа.
 - **Description (EN):** Calls `stories.createAlbum`, converts contextual parameters and returns the host-processed RPC response body.
 - **Capabilities:** контекстный маршрут не требует raw `mt`; дополнительные права/ограничения см. выше.
@@ -2907,7 +2907,7 @@ ctx.create_story_album(*, peer, title, stories)
 
 - **MTProto RPC:** `stories.updateAlbum`
 - **Namespace:** `stories`
-- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим каталогом.
+- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим справочником.
 - **Описание (RU):** Вызывает `stories.updateAlbum`, преобразует контекстные параметры и возвращает обработанное ядром тело ответа.
 - **Description (EN):** Calls `stories.updateAlbum`, converts contextual parameters and returns the host-processed RPC response body.
 - **Capabilities:** контекстный маршрут не требует raw `mt`; дополнительные права/ограничения см. выше.
@@ -2934,7 +2934,7 @@ ctx.edit_story_album(*, peer, album_id, title=None, delete_stories=None, add_sto
 
 - **MTProto RPC:** `stories.reorderAlbums`
 - **Namespace:** `stories`
-- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим каталогом.
+- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим справочником.
 - **Описание (RU):** Вызывает `stories.reorderAlbums`, преобразует контекстные параметры и возвращает обработанное ядром тело ответа.
 - **Description (EN):** Calls `stories.reorderAlbums`, converts contextual parameters and returns the host-processed RPC response body.
 - **Capabilities:** контекстный маршрут не требует raw `mt`; дополнительные права/ограничения см. выше.
@@ -2957,7 +2957,7 @@ ctx.reorder_story_albums(*, peer, order)
 
 - **MTProto RPC:** `stories.deleteAlbum`
 - **Namespace:** `stories`
-- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим каталогом.
+- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим справочником.
 - **Описание (RU):** Вызывает `stories.deleteAlbum`, преобразует контекстные параметры и возвращает обработанное ядром тело ответа.
 - **Description (EN):** Calls `stories.deleteAlbum`, converts contextual parameters and returns the host-processed RPC response body.
 - **Capabilities:** контекстный маршрут не требует raw `mt`; дополнительные права/ограничения см. выше.
@@ -2980,7 +2980,7 @@ ctx.remove_story_album(*, peer, album_id)
 
 - **MTProto RPC:** `stories.getAlbums`
 - **Namespace:** `stories`
-- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим каталогом.
+- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим справочником.
 - **Описание (RU):** Вызывает `stories.getAlbums`, преобразует контекстные параметры и возвращает обработанное ядром тело ответа.
 - **Description (EN):** Calls `stories.getAlbums`, converts contextual parameters and returns the host-processed RPC response body.
 - **Capabilities:** контекстный маршрут не требует raw `mt`; дополнительные права/ограничения см. выше.
@@ -3003,7 +3003,7 @@ ctx.story_albums(*, peer, hash=0)
 
 - **MTProto RPC:** `stories.getAlbumStories`
 - **Namespace:** `stories`
-- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим каталогом.
+- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим справочником.
 - **Описание (RU):** Вызывает `stories.getAlbumStories`, преобразует контекстные параметры и возвращает обработанное ядром тело ответа.
 - **Description (EN):** Calls `stories.getAlbumStories`, converts contextual parameters and returns the host-processed RPC response body.
 - **Capabilities:** контекстный маршрут не требует raw `mt`; дополнительные права/ограничения см. выше.
@@ -3028,7 +3028,7 @@ ctx.story_album_items(*, peer, album_id, offset=0, limit=50)
 
 - **MTProto RPC:** `messages.getStickers`
 - **Namespace:** `messages`
-- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим каталогом.
+- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим справочником.
 - **Описание (RU):** Вызывает `messages.getStickers`, преобразует контекстные параметры и возвращает обработанное ядром тело ответа.
 - **Description (EN):** Calls `messages.getStickers`, converts contextual parameters and returns the host-processed RPC response body.
 - **Capabilities:** контекстный маршрут не требует raw `mt`; дополнительные права/ограничения см. выше.
@@ -3051,7 +3051,7 @@ ctx.stickers_for_emoji(*, emoticon, hash=0)
 
 - **MTProto RPC:** `messages.getAllStickers`
 - **Namespace:** `messages`
-- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим каталогом.
+- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим справочником.
 - **Описание (RU):** Вызывает `messages.getAllStickers`, преобразует контекстные параметры и возвращает обработанное ядром тело ответа.
 - **Description (EN):** Calls `messages.getAllStickers`, converts contextual parameters and returns the host-processed RPC response body.
 - **Capabilities:** контекстный маршрут не требует raw `mt`; дополнительные права/ограничения см. выше.
@@ -3073,7 +3073,7 @@ ctx.installed_sticker_sets(*, hash=0)
 
 - **MTProto RPC:** `messages.getStickerSet`
 - **Namespace:** `messages`
-- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим каталогом.
+- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим справочником.
 - **Описание (RU):** Вызывает `messages.getStickerSet`, преобразует контекстные параметры и возвращает обработанное ядром тело ответа.
 - **Description (EN):** Calls `messages.getStickerSet`, converts contextual parameters and returns the host-processed RPC response body.
 - **Capabilities:** контекстный маршрут не требует raw `mt`; дополнительные права/ограничения см. выше.
@@ -3096,7 +3096,7 @@ ctx.sticker_set(*, stickerset, hash=0)
 
 - **MTProto RPC:** `messages.installStickerSet`
 - **Namespace:** `messages`
-- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим каталогом.
+- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим справочником.
 - **Описание (RU):** Вызывает `messages.installStickerSet`, преобразует контекстные параметры и возвращает обработанное ядром тело ответа.
 - **Description (EN):** Calls `messages.installStickerSet`, converts contextual parameters and returns the host-processed RPC response body.
 - **Capabilities:** контекстный маршрут не требует raw `mt`; дополнительные права/ограничения см. выше.
@@ -3119,7 +3119,7 @@ ctx.install_sticker_set(*, stickerset, archived=False)
 
 - **MTProto RPC:** `messages.uninstallStickerSet`
 - **Namespace:** `messages`
-- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим каталогом.
+- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим справочником.
 - **Описание (RU):** Вызывает `messages.uninstallStickerSet`, преобразует контекстные параметры и возвращает обработанное ядром тело ответа.
 - **Description (EN):** Calls `messages.uninstallStickerSet`, converts contextual parameters and returns the host-processed RPC response body.
 - **Capabilities:** контекстный маршрут не требует raw `mt`; дополнительные права/ограничения см. выше.
@@ -3141,7 +3141,7 @@ ctx.uninstall_sticker_set(*, stickerset)
 
 - **MTProto RPC:** `messages.reorderStickerSets`
 - **Namespace:** `messages`
-- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим каталогом.
+- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим справочником.
 - **Описание (RU):** Вызывает `messages.reorderStickerSets`, преобразует контекстные параметры и возвращает обработанное ядром тело ответа.
 - **Description (EN):** Calls `messages.reorderStickerSets`, converts contextual parameters and returns the host-processed RPC response body.
 - **Capabilities:** контекстный маршрут не требует raw `mt`; дополнительные права/ограничения см. выше.
@@ -3165,7 +3165,7 @@ ctx.reorder_sticker_sets(*, masks=None, emojis=None, order)
 
 - **MTProto RPC:** `messages.getSavedGifs`
 - **Namespace:** `messages`
-- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим каталогом.
+- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим справочником.
 - **Описание (RU):** Вызывает `messages.getSavedGifs`, преобразует контекстные параметры и возвращает обработанное ядром тело ответа.
 - **Description (EN):** Calls `messages.getSavedGifs`, converts contextual parameters and returns the host-processed RPC response body.
 - **Capabilities:** контекстный маршрут не требует raw `mt`; дополнительные права/ограничения см. выше.
@@ -3187,7 +3187,7 @@ ctx.saved_gifs(*, hash=0)
 
 - **MTProto RPC:** `messages.saveGif`
 - **Namespace:** `messages`
-- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим каталогом.
+- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим справочником.
 - **Описание (RU):** Вызывает `messages.saveGif`, преобразует контекстные параметры и возвращает обработанное ядром тело ответа.
 - **Description (EN):** Calls `messages.saveGif`, converts contextual parameters and returns the host-processed RPC response body.
 - **Capabilities:** контекстный маршрут не требует raw `mt`; дополнительные права/ограничения см. выше.
@@ -3210,7 +3210,7 @@ ctx.set_gif_saved(*, id, unsave)
 
 - **MTProto RPC:** `messages.getFeaturedStickers`
 - **Namespace:** `messages`
-- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим каталогом.
+- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим справочником.
 - **Описание (RU):** Вызывает `messages.getFeaturedStickers`, преобразует контекстные параметры и возвращает обработанное ядром тело ответа.
 - **Description (EN):** Calls `messages.getFeaturedStickers`, converts contextual parameters and returns the host-processed RPC response body.
 - **Capabilities:** контекстный маршрут не требует raw `mt`; дополнительные права/ограничения см. выше.
@@ -3232,7 +3232,7 @@ ctx.featured_sticker_sets(*, hash=0)
 
 - **MTProto RPC:** `messages.readFeaturedStickers`
 - **Namespace:** `messages`
-- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим каталогом.
+- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим справочником.
 - **Описание (RU):** Вызывает `messages.readFeaturedStickers`, преобразует контекстные параметры и возвращает обработанное ядром тело ответа.
 - **Description (EN):** Calls `messages.readFeaturedStickers`, converts contextual parameters and returns the host-processed RPC response body.
 - **Capabilities:** контекстный маршрут не требует raw `mt`; дополнительные права/ограничения см. выше.
@@ -3254,7 +3254,7 @@ ctx.mark_featured_stickers_seen(*, id)
 
 - **MTProto RPC:** `messages.getRecentStickers`
 - **Namespace:** `messages`
-- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим каталогом.
+- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим справочником.
 - **Описание (RU):** Вызывает `messages.getRecentStickers`, преобразует контекстные параметры и возвращает обработанное ядром тело ответа.
 - **Description (EN):** Calls `messages.getRecentStickers`, converts contextual parameters and returns the host-processed RPC response body.
 - **Capabilities:** контекстный маршрут не требует raw `mt`; дополнительные права/ограничения см. выше.
@@ -3277,7 +3277,7 @@ ctx.recent_stickers(*, attached=None, hash=0)
 
 - **MTProto RPC:** `messages.saveRecentSticker`
 - **Namespace:** `messages`
-- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим каталогом.
+- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим справочником.
 - **Описание (RU):** Вызывает `messages.saveRecentSticker`, преобразует контекстные параметры и возвращает обработанное ядром тело ответа.
 - **Description (EN):** Calls `messages.saveRecentSticker`, converts contextual parameters and returns the host-processed RPC response body.
 - **Capabilities:** контекстный маршрут не требует raw `mt`; дополнительные права/ограничения см. выше.
@@ -3301,7 +3301,7 @@ ctx.set_sticker_recent(*, attached=None, id, unsave)
 
 - **MTProto RPC:** `messages.clearRecentStickers`
 - **Namespace:** `messages`
-- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим каталогом.
+- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим справочником.
 - **Описание (RU):** Вызывает `messages.clearRecentStickers`, преобразует контекстные параметры и возвращает обработанное ядром тело ответа.
 - **Description (EN):** Calls `messages.clearRecentStickers`, converts contextual parameters and returns the host-processed RPC response body.
 - **Capabilities:** контекстный маршрут не требует raw `mt`; дополнительные права/ограничения см. выше.
@@ -3323,7 +3323,7 @@ ctx.clear_recent_stickers(*, attached=None)
 
 - **MTProto RPC:** `messages.getArchivedStickers`
 - **Namespace:** `messages`
-- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим каталогом.
+- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим справочником.
 - **Описание (RU):** Вызывает `messages.getArchivedStickers`, преобразует контекстные параметры и возвращает обработанное ядром тело ответа.
 - **Description (EN):** Calls `messages.getArchivedStickers`, converts contextual parameters and returns the host-processed RPC response body.
 - **Capabilities:** контекстный маршрут не требует raw `mt`; дополнительные права/ограничения см. выше.
@@ -3348,7 +3348,7 @@ ctx.archived_sticker_sets(*, masks=None, emojis=None, offset_id=0, limit=50)
 
 - **MTProto RPC:** `messages.getMaskStickers`
 - **Namespace:** `messages`
-- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим каталогом.
+- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим справочником.
 - **Описание (RU):** Вызывает `messages.getMaskStickers`, преобразует контекстные параметры и возвращает обработанное ядром тело ответа.
 - **Description (EN):** Calls `messages.getMaskStickers`, converts contextual parameters and returns the host-processed RPC response body.
 - **Capabilities:** контекстный маршрут не требует raw `mt`; дополнительные права/ограничения см. выше.
@@ -3370,7 +3370,7 @@ ctx.installed_masks(*, hash=0)
 
 - **MTProto RPC:** `messages.getAttachedStickers`
 - **Namespace:** `messages`
-- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим каталогом.
+- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим справочником.
 - **Описание (RU):** Вызывает `messages.getAttachedStickers`, преобразует контекстные параметры и возвращает обработанное ядром тело ответа.
 - **Description (EN):** Calls `messages.getAttachedStickers`, converts contextual parameters and returns the host-processed RPC response body.
 - **Capabilities:** контекстный маршрут не требует raw `mt`; дополнительные права/ограничения см. выше.
@@ -3392,7 +3392,7 @@ ctx.media_sticker_sets(*, media)
 
 - **MTProto RPC:** `messages.getFavedStickers`
 - **Namespace:** `messages`
-- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим каталогом.
+- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим справочником.
 - **Описание (RU):** Вызывает `messages.getFavedStickers`, преобразует контекстные параметры и возвращает обработанное ядром тело ответа.
 - **Description (EN):** Calls `messages.getFavedStickers`, converts contextual parameters and returns the host-processed RPC response body.
 - **Capabilities:** контекстный маршрут не требует raw `mt`; дополнительные права/ограничения см. выше.
@@ -3414,7 +3414,7 @@ ctx.favorite_stickers(*, hash=0)
 
 - **MTProto RPC:** `messages.faveSticker`
 - **Namespace:** `messages`
-- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим каталогом.
+- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим справочником.
 - **Описание (RU):** Вызывает `messages.faveSticker`, преобразует контекстные параметры и возвращает обработанное ядром тело ответа.
 - **Description (EN):** Calls `messages.faveSticker`, converts contextual parameters and returns the host-processed RPC response body.
 - **Capabilities:** контекстный маршрут не требует raw `mt`; дополнительные права/ограничения см. выше.
@@ -3437,7 +3437,7 @@ ctx.set_sticker_favorite(*, id, unfave)
 
 - **MTProto RPC:** `messages.searchStickerSets`
 - **Namespace:** `messages`
-- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим каталогом.
+- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим справочником.
 - **Описание (RU):** Вызывает `messages.searchStickerSets`, преобразует контекстные параметры и возвращает обработанное ядром тело ответа.
 - **Description (EN):** Calls `messages.searchStickerSets`, converts contextual parameters and returns the host-processed RPC response body.
 - **Capabilities:** контекстный маршрут не требует raw `mt`; дополнительные права/ограничения см. выше.
@@ -3461,7 +3461,7 @@ ctx.search_sticker_sets(*, exclude_featured=None, q, hash=0)
 
 - **MTProto RPC:** `messages.toggleStickerSets`
 - **Namespace:** `messages`
-- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим каталогом.
+- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим справочником.
 - **Описание (RU):** Вызывает `messages.toggleStickerSets`, преобразует контекстные параметры и возвращает обработанное ядром тело ответа.
 - **Description (EN):** Calls `messages.toggleStickerSets`, converts contextual parameters and returns the host-processed RPC response body.
 - **Capabilities:** контекстный маршрут не требует raw `mt`; дополнительные права/ограничения см. выше.
@@ -3486,7 +3486,7 @@ ctx.bulk_sticker_set_action(*, uninstall=None, archive=None, unarchive=None, sti
 
 - **MTProto RPC:** `messages.getOldFeaturedStickers`
 - **Namespace:** `messages`
-- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим каталогом.
+- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим справочником.
 - **Описание (RU):** Вызывает `messages.getOldFeaturedStickers`, преобразует контекстные параметры и возвращает обработанное ядром тело ответа.
 - **Description (EN):** Calls `messages.getOldFeaturedStickers`, converts contextual parameters and returns the host-processed RPC response body.
 - **Capabilities:** контекстный маршрут не требует raw `mt`; дополнительные права/ограничения см. выше.
@@ -3510,7 +3510,7 @@ ctx.older_featured_sticker_sets(*, offset=0, limit=50, hash=0)
 
 - **MTProto RPC:** `messages.getCustomEmojiDocuments`
 - **Namespace:** `messages`
-- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим каталогом.
+- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим справочником.
 - **Описание (RU):** Вызывает `messages.getCustomEmojiDocuments`, преобразует контекстные параметры и возвращает обработанное ядром тело ответа.
 - **Description (EN):** Calls `messages.getCustomEmojiDocuments`, converts contextual parameters and returns the host-processed RPC response body.
 - **Capabilities:** контекстный маршрут не требует raw `mt`; дополнительные права/ограничения см. выше.
@@ -3532,7 +3532,7 @@ ctx.custom_emoji_documents(*, document_id)
 
 - **MTProto RPC:** `messages.getEmojiStickers`
 - **Namespace:** `messages`
-- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим каталогом.
+- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим справочником.
 - **Описание (RU):** Вызывает `messages.getEmojiStickers`, преобразует контекстные параметры и возвращает обработанное ядром тело ответа.
 - **Description (EN):** Calls `messages.getEmojiStickers`, converts contextual parameters and returns the host-processed RPC response body.
 - **Capabilities:** контекстный маршрут не требует raw `mt`; дополнительные права/ограничения см. выше.
@@ -3554,7 +3554,7 @@ ctx.installed_emoji_sets(*, hash=0)
 
 - **MTProto RPC:** `messages.getFeaturedEmojiStickers`
 - **Namespace:** `messages`
-- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим каталогом.
+- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим справочником.
 - **Описание (RU):** Вызывает `messages.getFeaturedEmojiStickers`, преобразует контекстные параметры и возвращает обработанное ядром тело ответа.
 - **Description (EN):** Calls `messages.getFeaturedEmojiStickers`, converts contextual parameters and returns the host-processed RPC response body.
 - **Capabilities:** контекстный маршрут не требует raw `mt`; дополнительные права/ограничения см. выше.
@@ -3576,7 +3576,7 @@ ctx.featured_emoji_sets(*, hash=0)
 
 - **MTProto RPC:** `messages.searchCustomEmoji`
 - **Namespace:** `messages`
-- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим каталогом.
+- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим справочником.
 - **Описание (RU):** Вызывает `messages.searchCustomEmoji`, преобразует контекстные параметры и возвращает обработанное ядром тело ответа.
 - **Description (EN):** Calls `messages.searchCustomEmoji`, converts contextual parameters and returns the host-processed RPC response body.
 - **Capabilities:** контекстный маршрут не требует raw `mt`; дополнительные права/ограничения см. выше.
@@ -3599,7 +3599,7 @@ ctx.search_custom_emoji(*, emoticon, hash=0)
 
 - **MTProto RPC:** `messages.searchEmojiStickerSets`
 - **Namespace:** `messages`
-- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим каталогом.
+- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим справочником.
 - **Описание (RU):** Вызывает `messages.searchEmojiStickerSets`, преобразует контекстные параметры и возвращает обработанное ядром тело ответа.
 - **Description (EN):** Calls `messages.searchEmojiStickerSets`, converts contextual parameters and returns the host-processed RPC response body.
 - **Capabilities:** контекстный маршрут не требует raw `mt`; дополнительные права/ограничения см. выше.
@@ -3623,7 +3623,7 @@ ctx.search_emoji_sets(*, exclude_featured=None, q, hash=0)
 
 - **MTProto RPC:** `messages.getMyStickers`
 - **Namespace:** `messages`
-- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим каталогом.
+- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим справочником.
 - **Описание (RU):** Вызывает `messages.getMyStickers`, преобразует контекстные параметры и возвращает обработанное ядром тело ответа.
 - **Description (EN):** Calls `messages.getMyStickers`, converts contextual parameters and returns the host-processed RPC response body.
 - **Capabilities:** контекстный маршрут не требует raw `mt`; дополнительные права/ограничения см. выше.
@@ -3646,7 +3646,7 @@ ctx.owned_sticker_sets(*, offset_id=0, limit=50)
 
 - **MTProto RPC:** `messages.searchStickers`
 - **Namespace:** `messages`
-- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим каталогом.
+- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим справочником.
 - **Описание (RU):** Вызывает `messages.searchStickers`, преобразует контекстные параметры и возвращает обработанное ядром тело ответа.
 - **Description (EN):** Calls `messages.searchStickers`, converts contextual parameters and returns the host-processed RPC response body.
 - **Capabilities:** контекстный маршрут не требует raw `mt`; дополнительные права/ограничения см. выше.
@@ -3674,7 +3674,7 @@ ctx.search_stickers(*, emojis=None, q, emoticon, lang_code, offset=0, limit=50, 
 
 - **MTProto RPC:** `stickers.createStickerSet`
 - **Namespace:** `stickers`
-- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим каталогом.
+- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим справочником.
 - **Описание (RU):** Вызывает `stickers.createStickerSet`, преобразует контекстные параметры и возвращает обработанное ядром тело ответа.
 - **Description (EN):** Calls `stickers.createStickerSet`, converts contextual parameters and returns the host-processed RPC response body.
 - **Capabilities:** контекстный маршрут не требует raw `mt`; дополнительные права/ограничения см. выше.
@@ -3704,7 +3704,7 @@ ctx.create_sticker_set(*, masks=None, emojis=None, text_color=None, user_id, tit
 
 - **MTProto RPC:** `stickers.removeStickerFromSet`
 - **Namespace:** `stickers`
-- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим каталогом.
+- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим справочником.
 - **Описание (RU):** Вызывает `stickers.removeStickerFromSet`, преобразует контекстные параметры и возвращает обработанное ядром тело ответа.
 - **Description (EN):** Calls `stickers.removeStickerFromSet`, converts contextual parameters and returns the host-processed RPC response body.
 - **Capabilities:** контекстный маршрут не требует raw `mt`; дополнительные права/ограничения см. выше.
@@ -3726,7 +3726,7 @@ ctx.remove_sticker(*, sticker)
 
 - **MTProto RPC:** `stickers.changeStickerPosition`
 - **Namespace:** `stickers`
-- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим каталогом.
+- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим справочником.
 - **Описание (RU):** Вызывает `stickers.changeStickerPosition`, преобразует контекстные параметры и возвращает обработанное ядром тело ответа.
 - **Description (EN):** Calls `stickers.changeStickerPosition`, converts contextual parameters and returns the host-processed RPC response body.
 - **Capabilities:** контекстный маршрут не требует raw `mt`; дополнительные права/ограничения см. выше.
@@ -3749,7 +3749,7 @@ ctx.move_sticker(*, sticker, position)
 
 - **MTProto RPC:** `stickers.addStickerToSet`
 - **Namespace:** `stickers`
-- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим каталогом.
+- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим справочником.
 - **Описание (RU):** Вызывает `stickers.addStickerToSet`, преобразует контекстные параметры и возвращает обработанное ядром тело ответа.
 - **Description (EN):** Calls `stickers.addStickerToSet`, converts contextual parameters and returns the host-processed RPC response body.
 - **Capabilities:** контекстный маршрут не требует raw `mt`; дополнительные права/ограничения см. выше.
@@ -3772,7 +3772,7 @@ ctx.add_sticker(*, stickerset, sticker)
 
 - **MTProto RPC:** `stickers.setStickerSetThumb`
 - **Namespace:** `stickers`
-- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим каталогом.
+- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим справочником.
 - **Описание (RU):** Вызывает `stickers.setStickerSetThumb`, преобразует контекстные параметры и возвращает обработанное ядром тело ответа.
 - **Description (EN):** Calls `stickers.setStickerSetThumb`, converts contextual parameters and returns the host-processed RPC response body.
 - **Capabilities:** контекстный маршрут не требует raw `mt`; дополнительные права/ограничения см. выше.
@@ -3796,7 +3796,7 @@ ctx.set_sticker_set_thumbnail(*, stickerset, thumb=None, thumb_document_id=None)
 
 - **MTProto RPC:** `stickers.checkShortName`
 - **Namespace:** `stickers`
-- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим каталогом.
+- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим справочником.
 - **Описание (RU):** Вызывает `stickers.checkShortName`, преобразует контекстные параметры и возвращает обработанное ядром тело ответа.
 - **Description (EN):** Calls `stickers.checkShortName`, converts contextual parameters and returns the host-processed RPC response body.
 - **Capabilities:** контекстный маршрут не требует raw `mt`; дополнительные права/ограничения см. выше.
@@ -3818,7 +3818,7 @@ ctx.check_sticker_set_name(*, short_name)
 
 - **MTProto RPC:** `stickers.suggestShortName`
 - **Namespace:** `stickers`
-- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим каталогом.
+- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим справочником.
 - **Описание (RU):** Вызывает `stickers.suggestShortName`, преобразует контекстные параметры и возвращает обработанное ядром тело ответа.
 - **Description (EN):** Calls `stickers.suggestShortName`, converts contextual parameters and returns the host-processed RPC response body.
 - **Capabilities:** контекстный маршрут не требует raw `mt`; дополнительные права/ограничения см. выше.
@@ -3840,7 +3840,7 @@ ctx.suggest_sticker_set_name(*, title)
 
 - **MTProto RPC:** `stickers.changeSticker`
 - **Namespace:** `stickers`
-- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим каталогом.
+- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим справочником.
 - **Описание (RU):** Вызывает `stickers.changeSticker`, преобразует контекстные параметры и возвращает обработанное ядром тело ответа.
 - **Description (EN):** Calls `stickers.changeSticker`, converts contextual parameters and returns the host-processed RPC response body.
 - **Capabilities:** контекстный маршрут не требует raw `mt`; дополнительные права/ограничения см. выше.
@@ -3865,7 +3865,7 @@ ctx.edit_sticker_metadata(*, sticker, emoji=None, mask_coords=None, keywords=Non
 
 - **MTProto RPC:** `stickers.renameStickerSet`
 - **Namespace:** `stickers`
-- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим каталогом.
+- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим справочником.
 - **Описание (RU):** Вызывает `stickers.renameStickerSet`, преобразует контекстные параметры и возвращает обработанное ядром тело ответа.
 - **Description (EN):** Calls `stickers.renameStickerSet`, converts contextual parameters and returns the host-processed RPC response body.
 - **Capabilities:** контекстный маршрут не требует raw `mt`; дополнительные права/ограничения см. выше.
@@ -3888,7 +3888,7 @@ ctx.rename_sticker_set(*, stickerset, title)
 
 - **MTProto RPC:** `stickers.deleteStickerSet`
 - **Namespace:** `stickers`
-- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим каталогом.
+- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим справочником.
 - **Описание (RU):** Вызывает `stickers.deleteStickerSet`, преобразует контекстные параметры и возвращает обработанное ядром тело ответа.
 - **Description (EN):** Calls `stickers.deleteStickerSet`, converts contextual parameters and returns the host-processed RPC response body.
 - **Capabilities:** контекстный маршрут не требует raw `mt`; дополнительные права/ограничения см. выше.
@@ -3910,7 +3910,7 @@ ctx.remove_sticker_set(*, stickerset)
 
 - **MTProto RPC:** `stickers.replaceSticker`
 - **Namespace:** `stickers`
-- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим каталогом.
+- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим справочником.
 - **Описание (RU):** Вызывает `stickers.replaceSticker`, преобразует контекстные параметры и возвращает обработанное ядром тело ответа.
 - **Description (EN):** Calls `stickers.replaceSticker`, converts contextual parameters and returns the host-processed RPC response body.
 - **Capabilities:** контекстный маршрут не требует raw `mt`; дополнительные права/ограничения см. выше.
@@ -3933,7 +3933,7 @@ ctx.replace_sticker(*, sticker, new_sticker)
 
 - **MTProto RPC:** `contacts.getContactIDs`
 - **Namespace:** `contacts`
-- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим каталогом.
+- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим справочником.
 - **Описание (RU):** Вызывает `contacts.getContactIDs`, преобразует контекстные параметры и возвращает обработанное ядром тело ответа.
 - **Description (EN):** Calls `contacts.getContactIDs`, converts contextual parameters and returns the host-processed RPC response body.
 - **Capabilities:** контекстный маршрут не требует raw `mt`; дополнительные права/ограничения см. выше.
@@ -3955,7 +3955,7 @@ ctx.contact_ids(*, hash=0)
 
 - **MTProto RPC:** `contacts.getStatuses`
 - **Namespace:** `contacts`
-- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим каталогом.
+- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим справочником.
 - **Описание (RU):** Вызывает `contacts.getStatuses`, преобразует контекстные параметры и возвращает обработанное ядром тело ответа.
 - **Description (EN):** Calls `contacts.getStatuses`, converts contextual parameters and returns the host-processed RPC response body.
 - **Capabilities:** контекстный маршрут не требует raw `mt`; дополнительные права/ограничения см. выше.
@@ -3977,7 +3977,7 @@ ctx.contact_statuses()
 
 - **MTProto RPC:** `contacts.getContacts`
 - **Namespace:** `contacts`
-- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим каталогом.
+- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим справочником.
 - **Описание (RU):** Вызывает `contacts.getContacts`, преобразует контекстные параметры и возвращает обработанное ядром тело ответа.
 - **Description (EN):** Calls `contacts.getContacts`, converts contextual parameters and returns the host-processed RPC response body.
 - **Capabilities:** контекстный маршрут не требует raw `mt`; дополнительные права/ограничения см. выше.
@@ -3999,7 +3999,7 @@ ctx.contacts_list(*, hash=0)
 
 - **MTProto RPC:** `contacts.importContacts`
 - **Namespace:** `contacts`
-- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим каталогом.
+- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим справочником.
 - **Описание (RU):** Вызывает `contacts.importContacts`, преобразует контекстные параметры и возвращает обработанное ядром тело ответа.
 - **Description (EN):** Calls `contacts.importContacts`, converts contextual parameters and returns the host-processed RPC response body.
 - **Capabilities:** контекстный маршрут не требует raw `mt`; дополнительные права/ограничения см. выше.
@@ -4021,7 +4021,7 @@ ctx.import_contacts(*, contacts)
 
 - **MTProto RPC:** `contacts.deleteContacts`
 - **Namespace:** `contacts`
-- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим каталогом.
+- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим справочником.
 - **Описание (RU):** Вызывает `contacts.deleteContacts`, преобразует контекстные параметры и возвращает обработанное ядром тело ответа.
 - **Description (EN):** Calls `contacts.deleteContacts`, converts contextual parameters and returns the host-processed RPC response body.
 - **Capabilities:** контекстный маршрут не требует raw `mt`; дополнительные права/ограничения см. выше.
@@ -4043,7 +4043,7 @@ ctx.remove_contacts(*, id)
 
 - **MTProto RPC:** `contacts.deleteByPhones`
 - **Namespace:** `contacts`
-- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим каталогом.
+- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим справочником.
 - **Описание (RU):** Вызывает `contacts.deleteByPhones`, преобразует контекстные параметры и возвращает обработанное ядром тело ответа.
 - **Description (EN):** Calls `contacts.deleteByPhones`, converts contextual parameters and returns the host-processed RPC response body.
 - **Capabilities:** контекстный маршрут не требует raw `mt`; дополнительные права/ограничения см. выше.
@@ -4065,7 +4065,7 @@ ctx.remove_contacts_by_phone(*, phones)
 
 - **MTProto RPC:** `contacts.block`
 - **Namespace:** `contacts`
-- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим каталогом.
+- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим справочником.
 - **Описание (RU):** Вызывает `contacts.block`, преобразует контекстные параметры и возвращает обработанное ядром тело ответа.
 - **Description (EN):** Calls `contacts.block`, converts contextual parameters and returns the host-processed RPC response body.
 - **Capabilities:** контекстный маршрут не требует raw `mt`; дополнительные права/ограничения см. выше.
@@ -4088,7 +4088,7 @@ ctx.block_peer(*, my_stories_from=None, id)
 
 - **MTProto RPC:** `contacts.unblock`
 - **Namespace:** `contacts`
-- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим каталогом.
+- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим справочником.
 - **Описание (RU):** Вызывает `contacts.unblock`, преобразует контекстные параметры и возвращает обработанное ядром тело ответа.
 - **Description (EN):** Calls `contacts.unblock`, converts contextual parameters and returns the host-processed RPC response body.
 - **Capabilities:** контекстный маршрут не требует raw `mt`; дополнительные права/ограничения см. выше.
@@ -4111,7 +4111,7 @@ ctx.unblock_peer(*, my_stories_from=None, id)
 
 - **MTProto RPC:** `contacts.getBlocked`
 - **Namespace:** `contacts`
-- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим каталогом.
+- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим справочником.
 - **Описание (RU):** Вызывает `contacts.getBlocked`, преобразует контекстные параметры и возвращает обработанное ядром тело ответа.
 - **Description (EN):** Calls `contacts.getBlocked`, converts contextual parameters and returns the host-processed RPC response body.
 - **Capabilities:** контекстный маршрут не требует raw `mt`; дополнительные права/ограничения см. выше.
@@ -4135,7 +4135,7 @@ ctx.blocked_peers(*, my_stories_from=None, offset=0, limit=50)
 
 - **MTProto RPC:** `contacts.search`
 - **Namespace:** `contacts`
-- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим каталогом.
+- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим справочником.
 - **Описание (RU):** Вызывает `contacts.search`, преобразует контекстные параметры и возвращает обработанное ядром тело ответа.
 - **Description (EN):** Calls `contacts.search`, converts contextual parameters and returns the host-processed RPC response body.
 - **Capabilities:** контекстный маршрут не требует raw `mt`; дополнительные права/ограничения см. выше.
@@ -4160,7 +4160,7 @@ ctx.search_public_peers(*, broadcasts=None, bots=None, q, limit=50)
 
 - **MTProto RPC:** `contacts.getTopPeers`
 - **Namespace:** `contacts`
-- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим каталогом.
+- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим справочником.
 - **Описание (RU):** Вызывает `contacts.getTopPeers`, преобразует контекстные параметры и возвращает обработанное ядром тело ответа.
 - **Description (EN):** Calls `contacts.getTopPeers`, converts contextual parameters and returns the host-processed RPC response body.
 - **Capabilities:** контекстный маршрут не требует raw `mt`; дополнительные права/ограничения см. выше.
@@ -4194,7 +4194,7 @@ ctx.frequent_peers(*, correspondents=None, bots_pm=None, bots_inline=None, phone
 
 - **MTProto RPC:** `contacts.resetTopPeerRating`
 - **Namespace:** `contacts`
-- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим каталогом.
+- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим справочником.
 - **Описание (RU):** Вызывает `contacts.resetTopPeerRating`, преобразует контекстные параметры и возвращает обработанное ядром тело ответа.
 - **Description (EN):** Calls `contacts.resetTopPeerRating`, converts contextual parameters and returns the host-processed RPC response body.
 - **Capabilities:** контекстный маршрут не требует raw `mt`; дополнительные права/ограничения см. выше.
@@ -4217,7 +4217,7 @@ ctx.reset_peer_rating(*, category, peer)
 
 - **MTProto RPC:** `contacts.resetSaved`
 - **Namespace:** `contacts`
-- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим каталогом.
+- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим справочником.
 - **Описание (RU):** Вызывает `contacts.resetSaved`, преобразует контекстные параметры и возвращает обработанное ядром тело ответа.
 - **Description (EN):** Calls `contacts.resetSaved`, converts contextual parameters and returns the host-processed RPC response body.
 - **Capabilities:** контекстный маршрут не требует raw `mt`; дополнительные права/ограничения см. выше.
@@ -4239,7 +4239,7 @@ ctx.clear_imported_contacts()
 
 - **MTProto RPC:** `contacts.getSaved`
 - **Namespace:** `contacts`
-- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим каталогом.
+- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим справочником.
 - **Описание (RU):** Вызывает `contacts.getSaved`, преобразует контекстные параметры и возвращает обработанное ядром тело ответа.
 - **Description (EN):** Calls `contacts.getSaved`, converts contextual parameters and returns the host-processed RPC response body.
 - **Capabilities:** контекстный маршрут не требует raw `mt`; дополнительные права/ограничения см. выше.
@@ -4261,7 +4261,7 @@ ctx.imported_contacts()
 
 - **MTProto RPC:** `contacts.toggleTopPeers`
 - **Namespace:** `contacts`
-- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим каталогом.
+- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим справочником.
 - **Описание (RU):** Вызывает `contacts.toggleTopPeers`, преобразует контекстные параметры и возвращает обработанное ядром тело ответа.
 - **Description (EN):** Calls `contacts.toggleTopPeers`, converts contextual parameters and returns the host-processed RPC response body.
 - **Capabilities:** контекстный маршрут не требует raw `mt`; дополнительные права/ограничения см. выше.
@@ -4283,7 +4283,7 @@ ctx.set_frequent_peers_enabled(*, enabled)
 
 - **MTProto RPC:** `contacts.addContact`
 - **Namespace:** `contacts`
-- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим каталогом.
+- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим справочником.
 - **Описание (RU):** Вызывает `contacts.addContact`, преобразует контекстные параметры и возвращает обработанное ядром тело ответа.
 - **Description (EN):** Calls `contacts.addContact`, converts contextual parameters and returns the host-processed RPC response body.
 - **Capabilities:** контекстный маршрут не требует raw `mt`; дополнительные права/ограничения см. выше.
@@ -4310,7 +4310,7 @@ ctx.add_contact(*, add_phone_privacy_exception=None, id, first_name, last_name, 
 
 - **MTProto RPC:** `contacts.acceptContact`
 - **Namespace:** `contacts`
-- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим каталогом.
+- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим справочником.
 - **Описание (RU):** Вызывает `contacts.acceptContact`, преобразует контекстные параметры и возвращает обработанное ядром тело ответа.
 - **Description (EN):** Calls `contacts.acceptContact`, converts contextual parameters and returns the host-processed RPC response body.
 - **Capabilities:** контекстный маршрут не требует raw `mt`; дополнительные права/ограничения см. выше.
@@ -4332,7 +4332,7 @@ ctx.accept_contact(*, id)
 
 - **MTProto RPC:** `contacts.editCloseFriends`
 - **Namespace:** `contacts`
-- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим каталогом.
+- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим справочником.
 - **Описание (RU):** Вызывает `contacts.editCloseFriends`, преобразует контекстные параметры и возвращает обработанное ядром тело ответа.
 - **Description (EN):** Calls `contacts.editCloseFriends`, converts contextual parameters and returns the host-processed RPC response body.
 - **Capabilities:** контекстный маршрут не требует raw `mt`; дополнительные права/ограничения см. выше.
@@ -4354,7 +4354,7 @@ ctx.set_close_friends(*, id)
 
 - **MTProto RPC:** `contacts.setBlocked`
 - **Namespace:** `contacts`
-- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим каталогом.
+- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим справочником.
 - **Описание (RU):** Вызывает `contacts.setBlocked`, преобразует контекстные параметры и возвращает обработанное ядром тело ответа.
 - **Description (EN):** Calls `contacts.setBlocked`, converts contextual parameters and returns the host-processed RPC response body.
 - **Capabilities:** контекстный маршрут не требует raw `mt`; дополнительные права/ограничения см. выше.
@@ -4378,7 +4378,7 @@ ctx.replace_blocklist(*, my_stories_from=None, id, limit=50)
 
 - **MTProto RPC:** `contacts.getBirthdays`
 - **Namespace:** `contacts`
-- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим каталогом.
+- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим справочником.
 - **Описание (RU):** Вызывает `contacts.getBirthdays`, преобразует контекстные параметры и возвращает обработанное ядром тело ответа.
 - **Description (EN):** Calls `contacts.getBirthdays`, converts contextual parameters and returns the host-processed RPC response body.
 - **Capabilities:** контекстный маршрут не требует raw `mt`; дополнительные права/ограничения см. выше.
@@ -4400,7 +4400,7 @@ ctx.contact_birthdays()
 
 - **MTProto RPC:** `contacts.updateContactNote`
 - **Namespace:** `contacts`
-- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим каталогом.
+- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим справочником.
 - **Описание (RU):** Вызывает `contacts.updateContactNote`, преобразует контекстные параметры и возвращает обработанное ядром тело ответа.
 - **Description (EN):** Calls `contacts.updateContactNote`, converts contextual parameters and returns the host-processed RPC response body.
 - **Capabilities:** контекстный маршрут не требует raw `mt`; дополнительные права/ограничения см. выше.
@@ -4423,7 +4423,7 @@ ctx.edit_contact_note(*, id, note)
 
 - **MTProto RPC:** `messages.getDialogs`
 - **Namespace:** `messages`
-- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим каталогом.
+- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим справочником.
 - **Описание (RU):** Вызывает `messages.getDialogs`, преобразует контекстные параметры и возвращает обработанное ядром тело ответа.
 - **Description (EN):** Calls `messages.getDialogs`, converts contextual parameters and returns the host-processed RPC response body.
 - **Capabilities:** контекстный маршрут не требует raw `mt`; дополнительные права/ограничения см. выше.
@@ -4451,7 +4451,7 @@ ctx.dialogs(*, exclude_pinned=None, folder_id=None, offset_date=0, offset_id=0, 
 
 - **MTProto RPC:** `messages.getHistory`
 - **Namespace:** `messages`
-- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим каталогом.
+- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим справочником.
 - **Описание (RU):** Вызывает `messages.getHistory`, преобразует контекстные параметры и возвращает обработанное ядром тело ответа.
 - **Description (EN):** Calls `messages.getHistory`, converts contextual parameters and returns the host-processed RPC response body.
 - **Capabilities:** контекстный маршрут не требует raw `mt`; дополнительные права/ограничения см. выше.
@@ -4480,7 +4480,7 @@ ctx.chat_history(*, peer=CURRENT_PEER, offset_id=0, offset_date=0, add_offset=0,
 
 - **MTProto RPC:** `messages.search`
 - **Namespace:** `messages`
-- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим каталогом.
+- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим справочником.
 - **Описание (RU):** Вызывает `messages.search`, преобразует контекстные параметры и возвращает обработанное ядром тело ответа.
 - **Description (EN):** Calls `messages.search`, converts contextual parameters and returns the host-processed RPC response body.
 - **Capabilities:** контекстный маршрут не требует raw `mt`; дополнительные права/ограничения см. выше.
@@ -4516,7 +4516,7 @@ ctx.search_chat_messages(*, peer=CURRENT_PEER, q, from_id=None, saved_peer_id=No
 
 - **MTProto RPC:** `messages.readHistory`
 - **Namespace:** `messages`
-- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим каталогом.
+- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим справочником.
 - **Описание (RU):** Вызывает `messages.readHistory`, преобразует контекстные параметры и возвращает обработанное ядром тело ответа.
 - **Description (EN):** Calls `messages.readHistory`, converts contextual parameters and returns the host-processed RPC response body.
 - **Capabilities:** контекстный маршрут не требует raw `mt`; дополнительные права/ограничения см. выше.
@@ -4539,7 +4539,7 @@ ctx.mark_chat_read(*, peer=CURRENT_PEER, max_id)
 
 - **MTProto RPC:** `messages.deleteHistory`
 - **Namespace:** `messages`
-- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим каталогом.
+- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим справочником.
 - **Описание (RU):** Вызывает `messages.deleteHistory`, преобразует контекстные параметры и возвращает обработанное ядром тело ответа.
 - **Description (EN):** Calls `messages.deleteHistory`, converts contextual parameters and returns the host-processed RPC response body.
 - **Capabilities:** контекстный маршрут не требует raw `mt`; дополнительные права/ограничения см. выше.
@@ -4566,7 +4566,7 @@ ctx.clear_chat_history(*, just_clear=None, revoke=None, peer=CURRENT_PEER, max_i
 
 - **MTProto RPC:** `messages.getPeerSettings`
 - **Namespace:** `messages`
-- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим каталогом.
+- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим справочником.
 - **Описание (RU):** Вызывает `messages.getPeerSettings`, преобразует контекстные параметры и возвращает обработанное ядром тело ответа.
 - **Description (EN):** Calls `messages.getPeerSettings`, converts contextual parameters and returns the host-processed RPC response body.
 - **Capabilities:** контекстный маршрут не требует raw `mt`; дополнительные права/ограничения см. выше.
@@ -4588,7 +4588,7 @@ ctx.peer_settings(*, peer=CURRENT_PEER)
 
 - **MTProto RPC:** `messages.getChats`
 - **Namespace:** `messages`
-- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим каталогом.
+- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим справочником.
 - **Описание (RU):** Вызывает `messages.getChats`, преобразует контекстные параметры и возвращает обработанное ядром тело ответа.
 - **Description (EN):** Calls `messages.getChats`, converts contextual parameters and returns the host-processed RPC response body.
 - **Capabilities:** контекстный маршрут не требует raw `mt`; дополнительные права/ограничения см. выше.
@@ -4610,7 +4610,7 @@ ctx.basic_groups(*, id)
 
 - **MTProto RPC:** `messages.getFullChat`
 - **Namespace:** `messages`
-- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим каталогом.
+- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим справочником.
 - **Описание (RU):** Вызывает `messages.getFullChat`, преобразует контекстные параметры и возвращает обработанное ядром тело ответа.
 - **Description (EN):** Calls `messages.getFullChat`, converts contextual parameters and returns the host-processed RPC response body.
 - **Capabilities:** контекстный маршрут не требует raw `mt`; дополнительные права/ограничения см. выше.
@@ -4632,10 +4632,10 @@ ctx.basic_group_details(*, chat_id)
 
 - **MTProto RPC:** `messages.searchGlobal`
 - **Namespace:** `messages`
-- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим каталогом.
+- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим справочником.
 - **Описание (RU):** Вызывает `messages.searchGlobal`, преобразует контекстные параметры и возвращает обработанное ядром тело ответа.
 - **Description (EN):** Calls `messages.searchGlobal`, converts contextual parameters and returns the host-processed RPC response body.
-- **Политика:** **BLOCKED** в проверенном CapabilityHost. Присутствует в каталоге, но не разрешён; raw `mt` запрет не снимает.
+- **Политика:** **BLOCKED** в проверенном CapabilityHost. Присутствует в справочнике, но не разрешён; raw `mt` запрет не снимает.
 
 **Справочная сигнатура (keywords):**
 
@@ -4666,7 +4666,7 @@ ctx.search_all_messages(*, broadcasts_only=None, groups_only=None, users_only=No
 
 - **MTProto RPC:** `messages.getMessageEditData`
 - **Namespace:** `messages`
-- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим каталогом.
+- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим справочником.
 - **Описание (RU):** Вызывает `messages.getMessageEditData`, преобразует контекстные параметры и возвращает обработанное ядром тело ответа.
 - **Description (EN):** Calls `messages.getMessageEditData`, converts contextual parameters and returns the host-processed RPC response body.
 - **Capabilities:** контекстный маршрут не требует raw `mt`; дополнительные права/ограничения см. выше.
@@ -4689,7 +4689,7 @@ ctx.message_editability(*, peer=CURRENT_PEER, id=CURRENT_MESSAGE)
 
 - **MTProto RPC:** `messages.getPeerDialogs`
 - **Namespace:** `messages`
-- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим каталогом.
+- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим справочником.
 - **Описание (RU):** Вызывает `messages.getPeerDialogs`, преобразует контекстные параметры и возвращает обработанное ядром тело ответа.
 - **Description (EN):** Calls `messages.getPeerDialogs`, converts contextual parameters and returns the host-processed RPC response body.
 - **Capabilities:** контекстный маршрут не требует raw `mt`; дополнительные права/ограничения см. выше.
@@ -4711,7 +4711,7 @@ ctx.peer_dialogs(*, peers)
 
 - **MTProto RPC:** `messages.getAllDrafts`
 - **Namespace:** `messages`
-- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим каталогом.
+- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим справочником.
 - **Описание (RU):** Вызывает `messages.getAllDrafts`, преобразует контекстные параметры и возвращает обработанное ядром тело ответа.
 - **Description (EN):** Calls `messages.getAllDrafts`, converts contextual parameters and returns the host-processed RPC response body.
 - **Capabilities:** контекстный маршрут не требует raw `mt`; дополнительные права/ограничения см. выше.
@@ -4733,7 +4733,7 @@ ctx.all_drafts()
 
 - **MTProto RPC:** `messages.getCommonChats`
 - **Namespace:** `messages`
-- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим каталогом.
+- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим справочником.
 - **Описание (RU):** Вызывает `messages.getCommonChats`, преобразует контекстные параметры и возвращает обработанное ядром тело ответа.
 - **Description (EN):** Calls `messages.getCommonChats`, converts contextual parameters and returns the host-processed RPC response body.
 - **Capabilities:** контекстный маршрут не требует raw `mt`; дополнительные права/ограничения см. выше.
@@ -4757,7 +4757,7 @@ ctx.mutual_groups(*, user_id, max_id=0, limit=50)
 
 - **MTProto RPC:** `messages.toggleDialogPin`
 - **Namespace:** `messages`
-- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим каталогом.
+- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим справочником.
 - **Описание (RU):** Вызывает `messages.toggleDialogPin`, преобразует контекстные параметры и возвращает обработанное ядром тело ответа.
 - **Description (EN):** Calls `messages.toggleDialogPin`, converts contextual parameters and returns the host-processed RPC response body.
 - **Capabilities:** контекстный маршрут не требует raw `mt`; дополнительные права/ограничения см. выше.
@@ -4780,7 +4780,7 @@ ctx.set_dialog_pinned(*, pinned=None, peer)
 
 - **MTProto RPC:** `messages.reorderPinnedDialogs`
 - **Namespace:** `messages`
-- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим каталогом.
+- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим справочником.
 - **Описание (RU):** Вызывает `messages.reorderPinnedDialogs`, преобразует контекстные параметры и возвращает обработанное ядром тело ответа.
 - **Description (EN):** Calls `messages.reorderPinnedDialogs`, converts contextual parameters and returns the host-processed RPC response body.
 - **Capabilities:** контекстный маршрут не требует raw `mt`; дополнительные права/ограничения см. выше.
@@ -4804,7 +4804,7 @@ ctx.reorder_dialog_pins(*, force=None, folder_id, order)
 
 - **MTProto RPC:** `messages.getPinnedDialogs`
 - **Namespace:** `messages`
-- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим каталогом.
+- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим справочником.
 - **Описание (RU):** Вызывает `messages.getPinnedDialogs`, преобразует контекстные параметры и возвращает обработанное ядром тело ответа.
 - **Description (EN):** Calls `messages.getPinnedDialogs`, converts contextual parameters and returns the host-processed RPC response body.
 - **Capabilities:** контекстный маршрут не требует raw `mt`; дополнительные права/ограничения см. выше.
@@ -4826,7 +4826,7 @@ ctx.pinned_dialogs(*, folder_id)
 
 - **MTProto RPC:** `messages.getUnreadMentions`
 - **Namespace:** `messages`
-- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим каталогом.
+- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим справочником.
 - **Описание (RU):** Вызывает `messages.getUnreadMentions`, преобразует контекстные параметры и возвращает обработанное ядром тело ответа.
 - **Description (EN):** Calls `messages.getUnreadMentions`, converts contextual parameters and returns the host-processed RPC response body.
 - **Capabilities:** контекстный маршрут не требует raw `mt`; дополнительные права/ограничения см. выше.
@@ -4854,7 +4854,7 @@ ctx.unread_mentions(*, peer=CURRENT_PEER, top_msg_id=None, offset_id=0, add_offs
 
 - **MTProto RPC:** `messages.readMentions`
 - **Namespace:** `messages`
-- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим каталогом.
+- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим справочником.
 - **Описание (RU):** Вызывает `messages.readMentions`, преобразует контекстные параметры и возвращает обработанное ядром тело ответа.
 - **Description (EN):** Calls `messages.readMentions`, converts contextual parameters and returns the host-processed RPC response body.
 - **Capabilities:** контекстный маршрут не требует raw `mt`; дополнительные права/ограничения см. выше.
@@ -4877,7 +4877,7 @@ ctx.mark_mentions_read(*, peer=CURRENT_PEER, top_msg_id=None)
 
 - **MTProto RPC:** `messages.getRecentLocations`
 - **Namespace:** `messages`
-- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим каталогом.
+- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим справочником.
 - **Описание (RU):** Вызывает `messages.getRecentLocations`, преобразует контекстные параметры и возвращает обработанное ядром тело ответа.
 - **Description (EN):** Calls `messages.getRecentLocations`, converts contextual parameters and returns the host-processed RPC response body.
 - **Capabilities:** контекстный маршрут не требует raw `mt`; дополнительные права/ограничения см. выше.
@@ -4901,7 +4901,7 @@ ctx.recent_live_locations(*, peer=CURRENT_PEER, limit=50, hash=0)
 
 - **MTProto RPC:** `messages.markDialogUnread`
 - **Namespace:** `messages`
-- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим каталогом.
+- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим справочником.
 - **Описание (RU):** Вызывает `messages.markDialogUnread`, преобразует контекстные параметры и возвращает обработанное ядром тело ответа.
 - **Description (EN):** Calls `messages.markDialogUnread`, converts contextual parameters and returns the host-processed RPC response body.
 - **Capabilities:** контекстный маршрут не требует raw `mt`; дополнительные права/ограничения см. выше.
@@ -4925,7 +4925,7 @@ ctx.set_dialog_unread(*, unread=None, parent_peer=None, peer)
 
 - **MTProto RPC:** `messages.getDialogUnreadMarks`
 - **Namespace:** `messages`
-- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим каталогом.
+- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим справочником.
 - **Описание (RU):** Вызывает `messages.getDialogUnreadMarks`, преобразует контекстные параметры и возвращает обработанное ядром тело ответа.
 - **Description (EN):** Calls `messages.getDialogUnreadMarks`, converts contextual parameters and returns the host-processed RPC response body.
 - **Capabilities:** контекстный маршрут не требует raw `mt`; дополнительные права/ограничения см. выше.
@@ -4947,7 +4947,7 @@ ctx.unread_dialog_marks(*, parent_peer=None)
 
 - **MTProto RPC:** `messages.clearAllDrafts`
 - **Namespace:** `messages`
-- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим каталогом.
+- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим справочником.
 - **Описание (RU):** Вызывает `messages.clearAllDrafts`, преобразует контекстные параметры и возвращает обработанное ядром тело ответа.
 - **Description (EN):** Calls `messages.clearAllDrafts`, converts contextual parameters and returns the host-processed RPC response body.
 - **Capabilities:** контекстный маршрут не требует raw `mt`; дополнительные права/ограничения см. выше.
@@ -4969,7 +4969,7 @@ ctx.clear_all_drafts()
 
 - **MTProto RPC:** `messages.getOnlines`
 - **Namespace:** `messages`
-- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим каталогом.
+- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим справочником.
 - **Описание (RU):** Вызывает `messages.getOnlines`, преобразует контекстные параметры и возвращает обработанное ядром тело ответа.
 - **Description (EN):** Calls `messages.getOnlines`, converts contextual parameters and returns the host-processed RPC response body.
 - **Capabilities:** контекстный маршрут не требует raw `mt`; дополнительные права/ограничения см. выше.
@@ -4991,7 +4991,7 @@ ctx.chat_online_count(*, peer=CURRENT_PEER)
 
 - **MTProto RPC:** `messages.getSearchCounters`
 - **Namespace:** `messages`
-- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим каталогом.
+- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим справочником.
 - **Описание (RU):** Вызывает `messages.getSearchCounters`, преобразует контекстные параметры и возвращает обработанное ядром тело ответа.
 - **Description (EN):** Calls `messages.getSearchCounters`, converts contextual parameters and returns the host-processed RPC response body.
 - **Capabilities:** контекстный маршрут не требует raw `mt`; дополнительные права/ограничения см. выше.
@@ -5016,7 +5016,7 @@ ctx.message_type_counts(*, peer=CURRENT_PEER, saved_peer_id=None, top_msg_id=Non
 
 - **MTProto RPC:** `messages.hidePeerSettingsBar`
 - **Namespace:** `messages`
-- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим каталогом.
+- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим справочником.
 - **Описание (RU):** Вызывает `messages.hidePeerSettingsBar`, преобразует контекстные параметры и возвращает обработанное ядром тело ответа.
 - **Description (EN):** Calls `messages.hidePeerSettingsBar`, converts contextual parameters and returns the host-processed RPC response body.
 - **Capabilities:** контекстный маршрут не требует raw `mt`; дополнительные права/ограничения см. выше.
@@ -5038,7 +5038,7 @@ ctx.dismiss_peer_settings_bar(*, peer=CURRENT_PEER)
 
 - **MTProto RPC:** `messages.readDiscussion`
 - **Namespace:** `messages`
-- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим каталогом.
+- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим справочником.
 - **Описание (RU):** Вызывает `messages.readDiscussion`, преобразует контекстные параметры и возвращает обработанное ядром тело ответа.
 - **Description (EN):** Calls `messages.readDiscussion`, converts contextual parameters and returns the host-processed RPC response body.
 - **Capabilities:** контекстный маршрут не требует raw `mt`; дополнительные права/ограничения см. выше.
@@ -5062,7 +5062,7 @@ ctx.mark_discussion_read(*, peer=CURRENT_PEER, msg_id=CURRENT_MESSAGE, read_max_
 
 - **MTProto RPC:** `messages.unpinAllMessages`
 - **Namespace:** `messages`
-- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим каталогом.
+- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим справочником.
 - **Описание (RU):** Вызывает `messages.unpinAllMessages`, преобразует контекстные параметры и возвращает обработанное ядром тело ответа.
 - **Description (EN):** Calls `messages.unpinAllMessages`, converts contextual parameters and returns the host-processed RPC response body.
 - **Capabilities:** контекстный маршрут не требует raw `mt`; дополнительные права/ограничения см. выше.
@@ -5086,7 +5086,7 @@ ctx.unpin_all_chat_messages(*, peer=CURRENT_PEER, top_msg_id=None, saved_peer_id
 
 - **MTProto RPC:** `messages.getMessageReadParticipants`
 - **Namespace:** `messages`
-- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим каталогом.
+- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим справочником.
 - **Описание (RU):** Вызывает `messages.getMessageReadParticipants`, преобразует контекстные параметры и возвращает обработанное ядром тело ответа.
 - **Description (EN):** Calls `messages.getMessageReadParticipants`, converts contextual parameters and returns the host-processed RPC response body.
 - **Capabilities:** контекстный маршрут не требует raw `mt`; дополнительные права/ограничения см. выше.
@@ -5109,7 +5109,7 @@ ctx.message_readers(*, peer=CURRENT_PEER, msg_id=CURRENT_MESSAGE)
 
 - **MTProto RPC:** `messages.getSearchResultsCalendar`
 - **Namespace:** `messages`
-- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим каталогом.
+- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим справочником.
 - **Описание (RU):** Вызывает `messages.getSearchResultsCalendar`, преобразует контекстные параметры и возвращает обработанное ядром тело ответа.
 - **Description (EN):** Calls `messages.getSearchResultsCalendar`, converts contextual parameters and returns the host-processed RPC response body.
 - **Capabilities:** контекстный маршрут не требует raw `mt`; дополнительные права/ограничения см. выше.
@@ -5135,7 +5135,7 @@ ctx.message_search_calendar(*, peer=CURRENT_PEER, saved_peer_id=None, filter={'_
 
 - **MTProto RPC:** `messages.getSearchResultsPositions`
 - **Namespace:** `messages`
-- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим каталогом.
+- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим справочником.
 - **Описание (RU):** Вызывает `messages.getSearchResultsPositions`, преобразует контекстные параметры и возвращает обработанное ядром тело ответа.
 - **Description (EN):** Calls `messages.getSearchResultsPositions`, converts contextual parameters and returns the host-processed RPC response body.
 - **Capabilities:** контекстный маршрут не требует raw `mt`; дополнительные права/ограничения см. выше.
@@ -5161,7 +5161,7 @@ ctx.message_search_positions(*, peer=CURRENT_PEER, saved_peer_id=None, filter={'
 
 - **MTProto RPC:** `messages.saveDefaultSendAs`
 - **Namespace:** `messages`
-- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим каталогом.
+- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим справочником.
 - **Описание (RU):** Вызывает `messages.saveDefaultSendAs`, преобразует контекстные параметры и возвращает обработанное ядром тело ответа.
 - **Description (EN):** Calls `messages.saveDefaultSendAs`, converts contextual parameters and returns the host-processed RPC response body.
 - **Capabilities:** контекстный маршрут не требует raw `mt`; дополнительные права/ограничения см. выше.
@@ -5184,7 +5184,7 @@ ctx.set_default_send_as(*, peer=CURRENT_PEER, send_as)
 
 - **MTProto RPC:** `messages.searchSentMedia`
 - **Namespace:** `messages`
-- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим каталогом.
+- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим справочником.
 - **Описание (RU):** Вызывает `messages.searchSentMedia`, преобразует контекстные параметры и возвращает обработанное ядром тело ответа.
 - **Description (EN):** Calls `messages.searchSentMedia`, converts contextual parameters and returns the host-processed RPC response body.
 - **Capabilities:** контекстный маршрут не требует raw `mt`; дополнительные права/ограничения см. выше.
@@ -5208,7 +5208,7 @@ ctx.sent_media_search(*, q, filter={'_': 'inputMessagesFilterEmpty'}, limit=50)
 
 - **MTProto RPC:** `messages.getOutboxReadDate`
 - **Namespace:** `messages`
-- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим каталогом.
+- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим справочником.
 - **Описание (RU):** Вызывает `messages.getOutboxReadDate`, преобразует контекстные параметры и возвращает обработанное ядром тело ответа.
 - **Description (EN):** Calls `messages.getOutboxReadDate`, converts contextual parameters and returns the host-processed RPC response body.
 - **Capabilities:** контекстный маршрут не требует raw `mt`; дополнительные права/ограничения см. выше.
@@ -5231,7 +5231,7 @@ ctx.outgoing_read_date(*, peer=CURRENT_PEER, msg_id=CURRENT_MESSAGE)
 
 - **MTProto RPC:** `channels.getMessageAuthor`
 - **Namespace:** `channels`
-- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим каталогом.
+- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим справочником.
 - **Описание (RU):** Вызывает `channels.getMessageAuthor`, преобразует контекстные параметры и возвращает обработанное ядром тело ответа.
 - **Description (EN):** Calls `channels.getMessageAuthor`, converts contextual parameters and returns the host-processed RPC response body.
 - **Capabilities:** контекстный маршрут не требует raw `mt`; дополнительные права/ограничения см. выше.
@@ -5254,7 +5254,7 @@ ctx.channel_message_author(*, channel=CURRENT_PEER, id)
 
 - **MTProto RPC:** `folders.editPeerFolders`
 - **Namespace:** `folders`
-- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим каталогом.
+- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим справочником.
 - **Описание (RU):** Вызывает `folders.editPeerFolders`, преобразует контекстные параметры и возвращает обработанное ядром тело ответа.
 - **Description (EN):** Calls `folders.editPeerFolders`, converts contextual parameters and returns the host-processed RPC response body.
 - **Capabilities:** контекстный маршрут не требует raw `mt`; дополнительные права/ограничения см. выше.
@@ -5276,7 +5276,7 @@ ctx.move_dialogs_to_archive(*, folder_peers)
 
 - **MTProto RPC:** `messages.getDialogFilters`
 - **Namespace:** `messages`
-- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим каталогом.
+- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим справочником.
 - **Описание (RU):** Вызывает `messages.getDialogFilters`, преобразует контекстные параметры и возвращает обработанное ядром тело ответа.
 - **Description (EN):** Calls `messages.getDialogFilters`, converts contextual parameters and returns the host-processed RPC response body.
 - **Capabilities:** контекстный маршрут не требует raw `mt`; дополнительные права/ограничения см. выше.
@@ -5298,7 +5298,7 @@ ctx.chat_folders()
 
 - **MTProto RPC:** `messages.getSuggestedDialogFilters`
 - **Namespace:** `messages`
-- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим каталогом.
+- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим справочником.
 - **Описание (RU):** Вызывает `messages.getSuggestedDialogFilters`, преобразует контекстные параметры и возвращает обработанное ядром тело ответа.
 - **Description (EN):** Calls `messages.getSuggestedDialogFilters`, converts contextual parameters and returns the host-processed RPC response body.
 - **Capabilities:** контекстный маршрут не требует raw `mt`; дополнительные права/ограничения см. выше.
@@ -5320,7 +5320,7 @@ ctx.suggested_chat_folders()
 
 - **MTProto RPC:** `messages.updateDialogFilter`
 - **Namespace:** `messages`
-- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим каталогом.
+- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим справочником.
 - **Описание (RU):** Вызывает `messages.updateDialogFilter`, преобразует контекстные параметры и возвращает обработанное ядром тело ответа.
 - **Description (EN):** Calls `messages.updateDialogFilter`, converts contextual parameters and returns the host-processed RPC response body.
 - **Capabilities:** контекстный маршрут не требует raw `mt`; дополнительные права/ограничения см. выше.
@@ -5343,7 +5343,7 @@ ctx.save_chat_folder(*, id, filter=None)
 
 - **MTProto RPC:** `messages.updateDialogFiltersOrder`
 - **Namespace:** `messages`
-- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим каталогом.
+- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим справочником.
 - **Описание (RU):** Вызывает `messages.updateDialogFiltersOrder`, преобразует контекстные параметры и возвращает обработанное ядром тело ответа.
 - **Description (EN):** Calls `messages.updateDialogFiltersOrder`, converts contextual parameters and returns the host-processed RPC response body.
 - **Capabilities:** контекстный маршрут не требует raw `mt`; дополнительные права/ограничения см. выше.
@@ -5365,7 +5365,7 @@ ctx.reorder_chat_folders(*, order)
 
 - **MTProto RPC:** `messages.toggleDialogFilterTags`
 - **Namespace:** `messages`
-- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим каталогом.
+- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим справочником.
 - **Описание (RU):** Вызывает `messages.toggleDialogFilterTags`, преобразует контекстные параметры и возвращает обработанное ядром тело ответа.
 - **Description (EN):** Calls `messages.toggleDialogFilterTags`, converts contextual parameters and returns the host-processed RPC response body.
 - **Capabilities:** контекстный маршрут не требует raw `mt`; дополнительные права/ограничения см. выше.
@@ -5387,7 +5387,7 @@ ctx.set_folder_tags_visible(*, enabled)
 
 - **MTProto RPC:** `chatlists.exportChatlistInvite`
 - **Namespace:** `chatlists`
-- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим каталогом.
+- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим справочником.
 - **Описание (RU):** Вызывает `chatlists.exportChatlistInvite`, преобразует контекстные параметры и возвращает обработанное ядром тело ответа.
 - **Description (EN):** Calls `chatlists.exportChatlistInvite`, converts contextual parameters and returns the host-processed RPC response body.
 - **Capabilities:** контекстный маршрут не требует raw `mt`; дополнительные права/ограничения см. выше.
@@ -5411,7 +5411,7 @@ ctx.share_chat_folder(*, chatlist, title, peers)
 
 - **MTProto RPC:** `chatlists.deleteExportedInvite`
 - **Namespace:** `chatlists`
-- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим каталогом.
+- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим справочником.
 - **Описание (RU):** Вызывает `chatlists.deleteExportedInvite`, преобразует контекстные параметры и возвращает обработанное ядром тело ответа.
 - **Description (EN):** Calls `chatlists.deleteExportedInvite`, converts contextual parameters and returns the host-processed RPC response body.
 - **Capabilities:** контекстный маршрут не требует raw `mt`; дополнительные права/ограничения см. выше.
@@ -5434,7 +5434,7 @@ ctx.remove_folder_invite(*, chatlist, slug)
 
 - **MTProto RPC:** `chatlists.editExportedInvite`
 - **Namespace:** `chatlists`
-- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим каталогом.
+- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим справочником.
 - **Описание (RU):** Вызывает `chatlists.editExportedInvite`, преобразует контекстные параметры и возвращает обработанное ядром тело ответа.
 - **Description (EN):** Calls `chatlists.editExportedInvite`, converts contextual parameters and returns the host-processed RPC response body.
 - **Capabilities:** контекстный маршрут не требует raw `mt`; дополнительные права/ограничения см. выше.
@@ -5459,7 +5459,7 @@ ctx.edit_folder_invite(*, chatlist, slug, title=None, peers=None)
 
 - **MTProto RPC:** `chatlists.getExportedInvites`
 - **Namespace:** `chatlists`
-- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим каталогом.
+- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим справочником.
 - **Описание (RU):** Вызывает `chatlists.getExportedInvites`, преобразует контекстные параметры и возвращает обработанное ядром тело ответа.
 - **Description (EN):** Calls `chatlists.getExportedInvites`, converts contextual parameters and returns the host-processed RPC response body.
 - **Capabilities:** контекстный маршрут не требует raw `mt`; дополнительные права/ограничения см. выше.
@@ -5481,7 +5481,7 @@ ctx.folder_invites(*, chatlist)
 
 - **MTProto RPC:** `chatlists.checkChatlistInvite`
 - **Namespace:** `chatlists`
-- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим каталогом.
+- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим справочником.
 - **Описание (RU):** Вызывает `chatlists.checkChatlistInvite`, преобразует контекстные параметры и возвращает обработанное ядром тело ответа.
 - **Description (EN):** Calls `chatlists.checkChatlistInvite`, converts contextual parameters and returns the host-processed RPC response body.
 - **Capabilities:** контекстный маршрут не требует raw `mt`; дополнительные права/ограничения см. выше.
@@ -5503,7 +5503,7 @@ ctx.inspect_folder_invite(*, slug)
 
 - **MTProto RPC:** `chatlists.joinChatlistInvite`
 - **Namespace:** `chatlists`
-- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим каталогом.
+- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим справочником.
 - **Описание (RU):** Вызывает `chatlists.joinChatlistInvite`, преобразует контекстные параметры и возвращает обработанное ядром тело ответа.
 - **Description (EN):** Calls `chatlists.joinChatlistInvite`, converts contextual parameters and returns the host-processed RPC response body.
 - **Capabilities:** контекстный маршрут не требует raw `mt`; дополнительные права/ограничения см. выше.
@@ -5526,7 +5526,7 @@ ctx.join_folder_invite(*, slug, peers)
 
 - **MTProto RPC:** `chatlists.getChatlistUpdates`
 - **Namespace:** `chatlists`
-- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим каталогом.
+- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим справочником.
 - **Описание (RU):** Вызывает `chatlists.getChatlistUpdates`, преобразует контекстные параметры и возвращает обработанное ядром тело ответа.
 - **Description (EN):** Calls `chatlists.getChatlistUpdates`, converts contextual parameters and returns the host-processed RPC response body.
 - **Capabilities:** контекстный маршрут не требует raw `mt`; дополнительные права/ограничения см. выше.
@@ -5548,7 +5548,7 @@ ctx.folder_updates(*, chatlist)
 
 - **MTProto RPC:** `chatlists.joinChatlistUpdates`
 - **Namespace:** `chatlists`
-- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим каталогом.
+- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим справочником.
 - **Описание (RU):** Вызывает `chatlists.joinChatlistUpdates`, преобразует контекстные параметры и возвращает обработанное ядром тело ответа.
 - **Description (EN):** Calls `chatlists.joinChatlistUpdates`, converts contextual parameters and returns the host-processed RPC response body.
 - **Capabilities:** контекстный маршрут не требует raw `mt`; дополнительные права/ограничения см. выше.
@@ -5571,7 +5571,7 @@ ctx.accept_folder_updates(*, chatlist, peers)
 
 - **MTProto RPC:** `chatlists.hideChatlistUpdates`
 - **Namespace:** `chatlists`
-- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим каталогом.
+- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим справочником.
 - **Описание (RU):** Вызывает `chatlists.hideChatlistUpdates`, преобразует контекстные параметры и возвращает обработанное ядром тело ответа.
 - **Description (EN):** Calls `chatlists.hideChatlistUpdates`, converts contextual parameters and returns the host-processed RPC response body.
 - **Capabilities:** контекстный маршрут не требует raw `mt`; дополнительные права/ограничения см. выше.
@@ -5593,7 +5593,7 @@ ctx.dismiss_folder_updates(*, chatlist)
 
 - **MTProto RPC:** `chatlists.getLeaveChatlistSuggestions`
 - **Namespace:** `chatlists`
-- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим каталогом.
+- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим справочником.
 - **Описание (RU):** Вызывает `chatlists.getLeaveChatlistSuggestions`, преобразует контекстные параметры и возвращает обработанное ядром тело ответа.
 - **Description (EN):** Calls `chatlists.getLeaveChatlistSuggestions`, converts contextual parameters and returns the host-processed RPC response body.
 - **Capabilities:** контекстный маршрут не требует raw `mt`; дополнительные права/ограничения см. выше.
@@ -5615,7 +5615,7 @@ ctx.folder_leave_suggestions(*, chatlist)
 
 - **MTProto RPC:** `chatlists.leaveChatlist`
 - **Namespace:** `chatlists`
-- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим каталогом.
+- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим справочником.
 - **Описание (RU):** Вызывает `chatlists.leaveChatlist`, преобразует контекстные параметры и возвращает обработанное ядром тело ответа.
 - **Description (EN):** Calls `chatlists.leaveChatlist`, converts contextual parameters and returns the host-processed RPC response body.
 - **Capabilities:** контекстный маршрут не требует raw `mt`; дополнительные права/ограничения см. выше.
@@ -5638,7 +5638,7 @@ ctx.leave_shared_folder(*, chatlist, peers)
 
 - **MTProto RPC:** `account.updateProfile`
 - **Namespace:** `account`
-- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим каталогом.
+- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим справочником.
 - **Описание (RU):** Вызывает `account.updateProfile`, преобразует контекстные параметры и возвращает обработанное ядром тело ответа.
 - **Description (EN):** Calls `account.updateProfile`, converts contextual parameters and returns the host-processed RPC response body.
 - **Capabilities:** контекстный маршрут не требует raw `mt`; дополнительные права/ограничения см. выше.
@@ -5662,7 +5662,7 @@ ctx.edit_profile(*, first_name=None, last_name=None, about=None)
 
 - **MTProto RPC:** `account.updateStatus`
 - **Namespace:** `account`
-- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим каталогом.
+- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим справочником.
 - **Описание (RU):** Вызывает `account.updateStatus`, преобразует контекстные параметры и возвращает обработанное ядром тело ответа.
 - **Description (EN):** Calls `account.updateStatus`, converts contextual parameters and returns the host-processed RPC response body.
 - **Capabilities:** контекстный маршрут не требует raw `mt`; дополнительные права/ограничения см. выше.
@@ -5684,7 +5684,7 @@ ctx.set_online_status(*, offline)
 
 - **MTProto RPC:** `account.checkUsername`
 - **Namespace:** `account`
-- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим каталогом.
+- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим справочником.
 - **Описание (RU):** Вызывает `account.checkUsername`, преобразует контекстные параметры и возвращает обработанное ядром тело ответа.
 - **Description (EN):** Calls `account.checkUsername`, converts contextual parameters and returns the host-processed RPC response body.
 - **Capabilities:** контекстный маршрут не требует raw `mt`; дополнительные права/ограничения см. выше.
@@ -5706,10 +5706,10 @@ ctx.check_profile_username(*, username)
 
 - **MTProto RPC:** `account.updateUsername`
 - **Namespace:** `account`
-- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим каталогом.
+- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим справочником.
 - **Описание (RU):** Вызывает `account.updateUsername`, преобразует контекстные параметры и возвращает обработанное ядром тело ответа.
 - **Description (EN):** Calls `account.updateUsername`, converts contextual parameters and returns the host-processed RPC response body.
-- **Политика:** **BLOCKED** в проверенном CapabilityHost. Присутствует в каталоге, но не разрешён; raw `mt` запрет не снимает.
+- **Политика:** **BLOCKED** в проверенном CapabilityHost. Присутствует в справочнике, но не разрешён; raw `mt` запрет не снимает.
 
 **Справочная сигнатура (keywords):**
 
@@ -5728,7 +5728,7 @@ ctx.set_profile_username(*, username)
 
 - **MTProto RPC:** `account.getPrivacy`
 - **Namespace:** `account`
-- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим каталогом.
+- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим справочником.
 - **Описание (RU):** Вызывает `account.getPrivacy`, преобразует контекстные параметры и возвращает обработанное ядром тело ответа.
 - **Description (EN):** Calls `account.getPrivacy`, converts contextual parameters and returns the host-processed RPC response body.
 - **Capabilities:** контекстный маршрут не требует raw `mt`; дополнительные права/ограничения см. выше.
@@ -5750,7 +5750,7 @@ ctx.privacy_rules(*, key)
 
 - **MTProto RPC:** `account.getAccountTTL`
 - **Namespace:** `account`
-- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим каталогом.
+- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим справочником.
 - **Описание (RU):** Вызывает `account.getAccountTTL`, преобразует контекстные параметры и возвращает обработанное ядром тело ответа.
 - **Description (EN):** Calls `account.getAccountTTL`, converts contextual parameters and returns the host-processed RPC response body.
 - **Capabilities:** контекстный маршрут не требует raw `mt`; дополнительные права/ограничения см. выше.
@@ -5772,7 +5772,7 @@ ctx.account_inactivity_ttl()
 
 - **MTProto RPC:** `account.updateEmojiStatus`
 - **Namespace:** `account`
-- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим каталогом.
+- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим справочником.
 - **Описание (RU):** Вызывает `account.updateEmojiStatus`, преобразует контекстные параметры и возвращает обработанное ядром тело ответа.
 - **Description (EN):** Calls `account.updateEmojiStatus`, converts contextual parameters and returns the host-processed RPC response body.
 - **Capabilities:** контекстный маршрут не требует raw `mt`; дополнительные права/ограничения см. выше.
@@ -5794,7 +5794,7 @@ ctx.set_emoji_status(*, emoji_status)
 
 - **MTProto RPC:** `account.getDefaultEmojiStatuses`
 - **Namespace:** `account`
-- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим каталогом.
+- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим справочником.
 - **Описание (RU):** Вызывает `account.getDefaultEmojiStatuses`, преобразует контекстные параметры и возвращает обработанное ядром тело ответа.
 - **Description (EN):** Calls `account.getDefaultEmojiStatuses`, converts contextual parameters and returns the host-processed RPC response body.
 - **Capabilities:** контекстный маршрут не требует raw `mt`; дополнительные права/ограничения см. выше.
@@ -5816,7 +5816,7 @@ ctx.suggested_emoji_statuses(*, hash=0)
 
 - **MTProto RPC:** `account.getRecentEmojiStatuses`
 - **Namespace:** `account`
-- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим каталогом.
+- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим справочником.
 - **Описание (RU):** Вызывает `account.getRecentEmojiStatuses`, преобразует контекстные параметры и возвращает обработанное ядром тело ответа.
 - **Description (EN):** Calls `account.getRecentEmojiStatuses`, converts contextual parameters and returns the host-processed RPC response body.
 - **Capabilities:** контекстный маршрут не требует raw `mt`; дополнительные права/ограничения см. выше.
@@ -5838,7 +5838,7 @@ ctx.recent_emoji_statuses(*, hash=0)
 
 - **MTProto RPC:** `account.clearRecentEmojiStatuses`
 - **Namespace:** `account`
-- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим каталогом.
+- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим справочником.
 - **Описание (RU):** Вызывает `account.clearRecentEmojiStatuses`, преобразует контекстные параметры и возвращает обработанное ядром тело ответа.
 - **Description (EN):** Calls `account.clearRecentEmojiStatuses`, converts contextual parameters and returns the host-processed RPC response body.
 - **Capabilities:** контекстный маршрут не требует raw `mt`; дополнительные права/ограничения см. выше.
@@ -5860,7 +5860,7 @@ ctx.clear_recent_emoji_statuses()
 
 - **MTProto RPC:** `account.reorderUsernames`
 - **Namespace:** `account`
-- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим каталогом.
+- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим справочником.
 - **Описание (RU):** Вызывает `account.reorderUsernames`, преобразует контекстные параметры и возвращает обработанное ядром тело ответа.
 - **Description (EN):** Calls `account.reorderUsernames`, converts contextual parameters and returns the host-processed RPC response body.
 - **Capabilities:** контекстный маршрут не требует raw `mt`; дополнительные права/ограничения см. выше.
@@ -5882,7 +5882,7 @@ ctx.reorder_profile_usernames(*, order)
 
 - **MTProto RPC:** `account.toggleUsername`
 - **Namespace:** `account`
-- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим каталогом.
+- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим справочником.
 - **Описание (RU):** Вызывает `account.toggleUsername`, преобразует контекстные параметры и возвращает обработанное ядром тело ответа.
 - **Description (EN):** Calls `account.toggleUsername`, converts contextual parameters and returns the host-processed RPC response body.
 - **Capabilities:** контекстный маршрут не требует raw `mt`; дополнительные права/ограничения см. выше.
@@ -5905,7 +5905,7 @@ ctx.set_profile_username_active(*, username, active)
 
 - **MTProto RPC:** `account.getDefaultProfilePhotoEmojis`
 - **Namespace:** `account`
-- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим каталогом.
+- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим справочником.
 - **Описание (RU):** Вызывает `account.getDefaultProfilePhotoEmojis`, преобразует контекстные параметры и возвращает обработанное ядром тело ответа.
 - **Description (EN):** Calls `account.getDefaultProfilePhotoEmojis`, converts contextual parameters and returns the host-processed RPC response body.
 - **Capabilities:** контекстный маршрут не требует raw `mt`; дополнительные права/ограничения см. выше.
@@ -5927,7 +5927,7 @@ ctx.profile_photo_emojis(*, hash=0)
 
 - **MTProto RPC:** `account.updateColor`
 - **Namespace:** `account`
-- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим каталогом.
+- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим справочником.
 - **Описание (RU):** Вызывает `account.updateColor`, преобразует контекстные параметры и возвращает обработанное ядром тело ответа.
 - **Description (EN):** Calls `account.updateColor`, converts contextual parameters and returns the host-processed RPC response body.
 - **Capabilities:** контекстный маршрут не требует raw `mt`; дополнительные права/ограничения см. выше.
@@ -5950,7 +5950,7 @@ ctx.set_profile_color(*, for_profile=None, color=None)
 
 - **MTProto RPC:** `account.updateBirthday`
 - **Namespace:** `account`
-- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим каталогом.
+- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим справочником.
 - **Описание (RU):** Вызывает `account.updateBirthday`, преобразует контекстные параметры и возвращает обработанное ядром тело ответа.
 - **Description (EN):** Calls `account.updateBirthday`, converts contextual parameters and returns the host-processed RPC response body.
 - **Capabilities:** контекстный маршрут не требует raw `mt`; дополнительные права/ограничения см. выше.
@@ -5972,7 +5972,7 @@ ctx.set_birthday(*, birthday=None)
 
 - **MTProto RPC:** `account.updatePersonalChannel`
 - **Namespace:** `account`
-- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим каталогом.
+- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим справочником.
 - **Описание (RU):** Вызывает `account.updatePersonalChannel`, преобразует контекстные параметры и возвращает обработанное ядром тело ответа.
 - **Description (EN):** Calls `account.updatePersonalChannel`, converts contextual parameters and returns the host-processed RPC response body.
 - **Capabilities:** контекстный маршрут не требует raw `mt`; дополнительные права/ограничения см. выше.
@@ -5994,7 +5994,7 @@ ctx.set_personal_channel(*, channel)
 
 - **MTProto RPC:** `account.setMainProfileTab`
 - **Namespace:** `account`
-- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим каталогом.
+- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим справочником.
 - **Описание (RU):** Вызывает `account.setMainProfileTab`, преобразует контекстные параметры и возвращает обработанное ядром тело ответа.
 - **Description (EN):** Calls `account.setMainProfileTab`, converts contextual parameters and returns the host-processed RPC response body.
 - **Capabilities:** контекстный маршрут не требует raw `mt`; дополнительные права/ограничения см. выше.
@@ -6016,7 +6016,7 @@ ctx.set_profile_tab(*, tab)
 
 - **MTProto RPC:** `account.saveMusic`
 - **Namespace:** `account`
-- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим каталогом.
+- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим справочником.
 - **Описание (RU):** Вызывает `account.saveMusic`, преобразует контекстные параметры и возвращает обработанное ядром тело ответа.
 - **Description (EN):** Calls `account.saveMusic`, converts contextual parameters and returns the host-processed RPC response body.
 - **Capabilities:** контекстный маршрут не требует raw `mt`; дополнительные права/ограничения см. выше.
@@ -6040,7 +6040,7 @@ ctx.set_music_saved(*, unsave=None, id, after_id=None)
 
 - **MTProto RPC:** `account.getSavedMusicIds`
 - **Namespace:** `account`
-- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим каталогом.
+- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим справочником.
 - **Описание (RU):** Вызывает `account.getSavedMusicIds`, преобразует контекстные параметры и возвращает обработанное ядром тело ответа.
 - **Description (EN):** Calls `account.getSavedMusicIds`, converts contextual parameters and returns the host-processed RPC response body.
 - **Capabilities:** контекстный маршрут не требует raw `mt`; дополнительные права/ограничения см. выше.
@@ -6062,7 +6062,7 @@ ctx.saved_music_ids(*, hash=0)
 
 - **MTProto RPC:** `users.getFullUser`
 - **Namespace:** `users`
-- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим каталогом.
+- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим справочником.
 - **Описание (RU):** Вызывает `users.getFullUser`, преобразует контекстные параметры и возвращает обработанное ядром тело ответа.
 - **Description (EN):** Calls `users.getFullUser`, converts contextual parameters and returns the host-processed RPC response body.
 - **Capabilities:** контекстный маршрут не требует raw `mt`; дополнительные права/ограничения см. выше.
@@ -6084,7 +6084,7 @@ ctx.user_details(*, id)
 
 - **MTProto RPC:** `users.getRequirementsToContact`
 - **Namespace:** `users`
-- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим каталогом.
+- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим справочником.
 - **Описание (RU):** Вызывает `users.getRequirementsToContact`, преобразует контекстные параметры и возвращает обработанное ядром тело ответа.
 - **Description (EN):** Calls `users.getRequirementsToContact`, converts contextual parameters and returns the host-processed RPC response body.
 - **Capabilities:** контекстный маршрут не требует raw `mt`; дополнительные права/ограничения см. выше.
@@ -6106,7 +6106,7 @@ ctx.contact_requirements(*, id)
 
 - **MTProto RPC:** `users.getSavedMusic`
 - **Namespace:** `users`
-- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим каталогом.
+- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим справочником.
 - **Описание (RU):** Вызывает `users.getSavedMusic`, преобразует контекстные параметры и возвращает обработанное ядром тело ответа.
 - **Description (EN):** Calls `users.getSavedMusic`, converts contextual parameters and returns the host-processed RPC response body.
 - **Capabilities:** контекстный маршрут не требует raw `mt`; дополнительные права/ограничения см. выше.
@@ -6131,7 +6131,7 @@ ctx.user_music(*, id, offset=0, limit=50, hash=0)
 
 - **MTProto RPC:** `users.getSavedMusicByID`
 - **Namespace:** `users`
-- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим каталогом.
+- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим справочником.
 - **Описание (RU):** Вызывает `users.getSavedMusicByID`, преобразует контекстные параметры и возвращает обработанное ядром тело ответа.
 - **Description (EN):** Calls `users.getSavedMusicByID`, converts contextual parameters and returns the host-processed RPC response body.
 - **Capabilities:** контекстный маршрут не требует raw `mt`; дополнительные права/ограничения см. выше.
@@ -6154,7 +6154,7 @@ ctx.user_music_by_documents(*, id, documents)
 
 - **MTProto RPC:** `users.suggestBirthday`
 - **Namespace:** `users`
-- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим каталогом.
+- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим справочником.
 - **Описание (RU):** Вызывает `users.suggestBirthday`, преобразует контекстные параметры и возвращает обработанное ядром тело ответа.
 - **Description (EN):** Calls `users.suggestBirthday`, converts contextual parameters and returns the host-processed RPC response body.
 - **Capabilities:** контекстный маршрут не требует raw `mt`; дополнительные права/ограничения см. выше.
@@ -6177,7 +6177,7 @@ ctx.suggest_contact_birthday(*, id, birthday)
 
 - **MTProto RPC:** `photos.updateProfilePhoto`
 - **Namespace:** `photos`
-- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим каталогом.
+- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим справочником.
 - **Описание (RU):** Вызывает `photos.updateProfilePhoto`, преобразует контекстные параметры и возвращает обработанное ядром тело ответа.
 - **Description (EN):** Calls `photos.updateProfilePhoto`, converts contextual parameters and returns the host-processed RPC response body.
 - **Capabilities:** контекстный маршрут не требует raw `mt`; дополнительные права/ограничения см. выше.
@@ -6201,7 +6201,7 @@ ctx.select_profile_photo(*, fallback=None, bot=None, id)
 
 - **MTProto RPC:** `photos.uploadProfilePhoto`
 - **Namespace:** `photos`
-- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим каталогом.
+- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим справочником.
 - **Описание (RU):** Вызывает `photos.uploadProfilePhoto`, преобразует контекстные параметры и возвращает обработанное ядром тело ответа.
 - **Description (EN):** Calls `photos.uploadProfilePhoto`, converts contextual parameters and returns the host-processed RPC response body.
 - **Capabilities:** контекстный маршрут не требует raw `mt`; дополнительные права/ограничения см. выше.
@@ -6228,7 +6228,7 @@ ctx.upload_profile_photo(*, fallback=None, bot=None, file=None, video=None, vide
 
 - **MTProto RPC:** `photos.deletePhotos`
 - **Namespace:** `photos`
-- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим каталогом.
+- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим справочником.
 - **Описание (RU):** Вызывает `photos.deletePhotos`, преобразует контекстные параметры и возвращает обработанное ядром тело ответа.
 - **Description (EN):** Calls `photos.deletePhotos`, converts contextual parameters and returns the host-processed RPC response body.
 - **Capabilities:** контекстный маршрут не требует raw `mt`; дополнительные права/ограничения см. выше.
@@ -6250,7 +6250,7 @@ ctx.remove_profile_photos(*, id)
 
 - **MTProto RPC:** `photos.getUserPhotos`
 - **Namespace:** `photos`
-- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим каталогом.
+- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим справочником.
 - **Описание (RU):** Вызывает `photos.getUserPhotos`, преобразует контекстные параметры и возвращает обработанное ядром тело ответа.
 - **Description (EN):** Calls `photos.getUserPhotos`, converts contextual parameters and returns the host-processed RPC response body.
 - **Capabilities:** контекстный маршрут не требует raw `mt`; дополнительные права/ограничения см. выше.
@@ -6275,7 +6275,7 @@ ctx.profile_photos(*, user_id, offset=0, max_id=0, limit=50)
 
 - **MTProto RPC:** `photos.uploadContactProfilePhoto`
 - **Namespace:** `photos`
-- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим каталогом.
+- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим справочником.
 - **Описание (RU):** Вызывает `photos.uploadContactProfilePhoto`, преобразует контекстные параметры и возвращает обработанное ядром тело ответа.
 - **Description (EN):** Calls `photos.uploadContactProfilePhoto`, converts contextual parameters and returns the host-processed RPC response body.
 - **Capabilities:** контекстный маршрут не требует raw `mt`; дополнительные права/ограничения см. выше.
@@ -6303,7 +6303,7 @@ ctx.set_contact_photo(*, suggest=None, save=None, user_id, file=None, video=None
 
 - **MTProto RPC:** `account.getNotifySettings`
 - **Namespace:** `account`
-- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим каталогом.
+- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим справочником.
 - **Описание (RU):** Вызывает `account.getNotifySettings`, преобразует контекстные параметры и возвращает обработанное ядром тело ответа.
 - **Description (EN):** Calls `account.getNotifySettings`, converts contextual parameters and returns the host-processed RPC response body.
 - **Capabilities:** контекстный маршрут не требует raw `mt`; дополнительные права/ограничения см. выше.
@@ -6325,7 +6325,7 @@ ctx.notification_settings(*, peer)
 
 - **MTProto RPC:** `account.updateNotifySettings`
 - **Namespace:** `account`
-- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим каталогом.
+- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим справочником.
 - **Описание (RU):** Вызывает `account.updateNotifySettings`, преобразует контекстные параметры и возвращает обработанное ядром тело ответа.
 - **Description (EN):** Calls `account.updateNotifySettings`, converts contextual parameters and returns the host-processed RPC response body.
 - **Capabilities:** контекстный маршрут не требует raw `mt`; дополнительные права/ограничения см. выше.
@@ -6348,7 +6348,7 @@ ctx.set_notification_settings(*, peer, settings)
 
 - **MTProto RPC:** `account.resetNotifySettings`
 - **Namespace:** `account`
-- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим каталогом.
+- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим справочником.
 - **Описание (RU):** Вызывает `account.resetNotifySettings`, преобразует контекстные параметры и возвращает обработанное ядром тело ответа.
 - **Description (EN):** Calls `account.resetNotifySettings`, converts contextual parameters and returns the host-processed RPC response body.
 - **Capabilities:** контекстный маршрут не требует raw `mt`; дополнительные права/ограничения см. выше.
@@ -6370,7 +6370,7 @@ ctx.reset_notification_settings()
 
 - **MTProto RPC:** `account.getContactSignUpNotification`
 - **Namespace:** `account`
-- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим каталогом.
+- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим справочником.
 - **Описание (RU):** Вызывает `account.getContactSignUpNotification`, преобразует контекстные параметры и возвращает обработанное ядром тело ответа.
 - **Description (EN):** Calls `account.getContactSignUpNotification`, converts contextual parameters and returns the host-processed RPC response body.
 - **Capabilities:** контекстный маршрут не требует raw `mt`; дополнительные права/ограничения см. выше.
@@ -6392,7 +6392,7 @@ ctx.contact_signup_notifications()
 
 - **MTProto RPC:** `account.setContactSignUpNotification`
 - **Namespace:** `account`
-- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим каталогом.
+- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим справочником.
 - **Описание (RU):** Вызывает `account.setContactSignUpNotification`, преобразует контекстные параметры и возвращает обработанное ядром тело ответа.
 - **Description (EN):** Calls `account.setContactSignUpNotification`, converts contextual parameters and returns the host-processed RPC response body.
 - **Capabilities:** контекстный маршрут не требует raw `mt`; дополнительные права/ограничения см. выше.
@@ -6414,7 +6414,7 @@ ctx.set_contact_signup_notifications(*, silent)
 
 - **MTProto RPC:** `account.getNotifyExceptions`
 - **Namespace:** `account`
-- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим каталогом.
+- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим справочником.
 - **Описание (RU):** Вызывает `account.getNotifyExceptions`, преобразует контекстные параметры и возвращает обработанное ядром тело ответа.
 - **Description (EN):** Calls `account.getNotifyExceptions`, converts contextual parameters and returns the host-processed RPC response body.
 - **Capabilities:** контекстный маршрут не требует raw `mt`; дополнительные права/ограничения см. выше.
@@ -6438,7 +6438,7 @@ ctx.notification_exceptions(*, compare_sound=None, compare_stories=None, peer=No
 
 - **MTProto RPC:** `account.getReactionsNotifySettings`
 - **Namespace:** `account`
-- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим каталогом.
+- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим справочником.
 - **Описание (RU):** Вызывает `account.getReactionsNotifySettings`, преобразует контекстные параметры и возвращает обработанное ядром тело ответа.
 - **Description (EN):** Calls `account.getReactionsNotifySettings`, converts contextual parameters and returns the host-processed RPC response body.
 - **Capabilities:** контекстный маршрут не требует raw `mt`; дополнительные права/ограничения см. выше.
@@ -6460,7 +6460,7 @@ ctx.reaction_notification_settings()
 
 - **MTProto RPC:** `account.setReactionsNotifySettings`
 - **Namespace:** `account`
-- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим каталогом.
+- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим справочником.
 - **Описание (RU):** Вызывает `account.setReactionsNotifySettings`, преобразует контекстные параметры и возвращает обработанное ядром тело ответа.
 - **Description (EN):** Calls `account.setReactionsNotifySettings`, converts contextual parameters and returns the host-processed RPC response body.
 - **Capabilities:** контекстный маршрут не требует raw `mt`; дополнительные права/ограничения см. выше.
@@ -6482,7 +6482,7 @@ ctx.set_reaction_notification_settings(*, settings)
 
 - **MTProto RPC:** `account.getSavedRingtones`
 - **Namespace:** `account`
-- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим каталогом.
+- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим справочником.
 - **Описание (RU):** Вызывает `account.getSavedRingtones`, преобразует контекстные параметры и возвращает обработанное ядром тело ответа.
 - **Description (EN):** Calls `account.getSavedRingtones`, converts contextual parameters and returns the host-processed RPC response body.
 - **Capabilities:** контекстный маршрут не требует raw `mt`; дополнительные права/ограничения см. выше.
@@ -6504,7 +6504,7 @@ ctx.saved_notification_sounds(*, hash=0)
 
 - **MTProto RPC:** `account.saveRingtone`
 - **Namespace:** `account`
-- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим каталогом.
+- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим справочником.
 - **Описание (RU):** Вызывает `account.saveRingtone`, преобразует контекстные параметры и возвращает обработанное ядром тело ответа.
 - **Description (EN):** Calls `account.saveRingtone`, converts contextual parameters and returns the host-processed RPC response body.
 - **Capabilities:** контекстный маршрут не требует raw `mt`; дополнительные права/ограничения см. выше.
@@ -6527,7 +6527,7 @@ ctx.set_notification_sound_saved(*, id, unsave)
 
 - **MTProto RPC:** `account.uploadRingtone`
 - **Namespace:** `account`
-- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим каталогом.
+- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим справочником.
 - **Описание (RU):** Вызывает `account.uploadRingtone`, преобразует контекстные параметры и возвращает обработанное ядром тело ответа.
 - **Description (EN):** Calls `account.uploadRingtone`, converts contextual parameters and returns the host-processed RPC response body.
 - **Capabilities:** контекстный маршрут не требует raw `mt`; дополнительные права/ограничения см. выше.
@@ -6551,7 +6551,7 @@ ctx.upload_notification_sound(*, file, file_name, mime_type)
 
 - **MTProto RPC:** `messages.editChatTitle`
 - **Namespace:** `messages`
-- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим каталогом.
+- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим справочником.
 - **Описание (RU):** Вызывает `messages.editChatTitle`, преобразует контекстные параметры и возвращает обработанное ядром тело ответа.
 - **Description (EN):** Calls `messages.editChatTitle`, converts contextual parameters and returns the host-processed RPC response body.
 - **Capabilities:** контекстный маршрут не требует raw `mt`; дополнительные права/ограничения см. выше.
@@ -6574,7 +6574,7 @@ ctx.rename_basic_group(*, chat_id, title)
 
 - **MTProto RPC:** `messages.editChatPhoto`
 - **Namespace:** `messages`
-- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим каталогом.
+- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим справочником.
 - **Описание (RU):** Вызывает `messages.editChatPhoto`, преобразует контекстные параметры и возвращает обработанное ядром тело ответа.
 - **Description (EN):** Calls `messages.editChatPhoto`, converts contextual parameters and returns the host-processed RPC response body.
 - **Capabilities:** контекстный маршрут не требует raw `mt`; дополнительные права/ограничения см. выше.
@@ -6597,7 +6597,7 @@ ctx.set_basic_group_photo(*, chat_id, photo)
 
 - **MTProto RPC:** `messages.addChatUser`
 - **Namespace:** `messages`
-- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим каталогом.
+- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим справочником.
 - **Описание (RU):** Вызывает `messages.addChatUser`, преобразует контекстные параметры и возвращает обработанное ядром тело ответа.
 - **Description (EN):** Calls `messages.addChatUser`, converts contextual parameters and returns the host-processed RPC response body.
 - **Capabilities:** контекстный маршрут не требует raw `mt`; дополнительные права/ограничения см. выше.
@@ -6621,7 +6621,7 @@ ctx.add_basic_group_member(*, chat_id, user_id, fwd_limit=0)
 
 - **MTProto RPC:** `messages.deleteChatUser`
 - **Namespace:** `messages`
-- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим каталогом.
+- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим справочником.
 - **Описание (RU):** Вызывает `messages.deleteChatUser`, преобразует контекстные параметры и возвращает обработанное ядром тело ответа.
 - **Description (EN):** Calls `messages.deleteChatUser`, converts contextual parameters and returns the host-processed RPC response body.
 - **Capabilities:** контекстный маршрут не требует raw `mt`; дополнительные права/ограничения см. выше.
@@ -6645,7 +6645,7 @@ ctx.remove_basic_group_member(*, revoke_history=None, chat_id, user_id)
 
 - **MTProto RPC:** `messages.createChat`
 - **Namespace:** `messages`
-- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим каталогом.
+- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим справочником.
 - **Описание (RU):** Вызывает `messages.createChat`, преобразует контекстные параметры и возвращает обработанное ядром тело ответа.
 - **Description (EN):** Calls `messages.createChat`, converts contextual parameters and returns the host-processed RPC response body.
 - **Capabilities:** контекстный маршрут не требует raw `mt`; дополнительные права/ограничения см. выше.
@@ -6669,7 +6669,7 @@ ctx.create_basic_group(*, users, title, ttl_period=None)
 
 - **MTProto RPC:** `messages.editChatAdmin`
 - **Namespace:** `messages`
-- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим каталогом.
+- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим справочником.
 - **Описание (RU):** Вызывает `messages.editChatAdmin`, преобразует контекстные параметры и возвращает обработанное ядром тело ответа.
 - **Description (EN):** Calls `messages.editChatAdmin`, converts contextual parameters and returns the host-processed RPC response body.
 - **Capabilities:** контекстный маршрут не требует raw `mt`; дополнительные права/ограничения см. выше.
@@ -6693,7 +6693,7 @@ ctx.set_basic_group_admin(*, chat_id, user_id, is_admin)
 
 - **MTProto RPC:** `messages.migrateChat`
 - **Namespace:** `messages`
-- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим каталогом.
+- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим справочником.
 - **Описание (RU):** Вызывает `messages.migrateChat`, преобразует контекстные параметры и возвращает обработанное ядром тело ответа.
 - **Description (EN):** Calls `messages.migrateChat`, converts contextual parameters and returns the host-processed RPC response body.
 - **Capabilities:** контекстный маршрут не требует raw `mt`; дополнительные права/ограничения см. выше.
@@ -6715,7 +6715,7 @@ ctx.upgrade_basic_group(*, chat_id)
 
 - **MTProto RPC:** `messages.editChatAbout`
 - **Namespace:** `messages`
-- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим каталогом.
+- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим справочником.
 - **Описание (RU):** Вызывает `messages.editChatAbout`, преобразует контекстные параметры и возвращает обработанное ядром тело ответа.
 - **Description (EN):** Calls `messages.editChatAbout`, converts contextual parameters and returns the host-processed RPC response body.
 - **Capabilities:** контекстный маршрут не требует raw `mt`; дополнительные права/ограничения см. выше.
@@ -6738,7 +6738,7 @@ ctx.edit_chat_description(*, peer=CURRENT_PEER, about)
 
 - **MTProto RPC:** `messages.editChatDefaultBannedRights`
 - **Namespace:** `messages`
-- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим каталогом.
+- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим справочником.
 - **Описание (RU):** Вызывает `messages.editChatDefaultBannedRights`, преобразует контекстные параметры и возвращает обработанное ядром тело ответа.
 - **Description (EN):** Calls `messages.editChatDefaultBannedRights`, converts contextual parameters and returns the host-processed RPC response body.
 - **Capabilities:** контекстный маршрут не требует raw `mt`; дополнительные права/ограничения см. выше.
@@ -6761,7 +6761,7 @@ ctx.set_default_member_restrictions(*, peer=CURRENT_PEER, banned_rights)
 
 - **MTProto RPC:** `messages.deleteChat`
 - **Namespace:** `messages`
-- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим каталогом.
+- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим справочником.
 - **Описание (RU):** Вызывает `messages.deleteChat`, преобразует контекстные параметры и возвращает обработанное ядром тело ответа.
 - **Description (EN):** Calls `messages.deleteChat`, converts contextual parameters and returns the host-processed RPC response body.
 - **Capabilities:** контекстный маршрут не требует raw `mt`; дополнительные права/ограничения см. выше.
@@ -6783,7 +6783,7 @@ ctx.remove_basic_group(*, chat_id)
 
 - **MTProto RPC:** `messages.setHistoryTTL`
 - **Namespace:** `messages`
-- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим каталогом.
+- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим справочником.
 - **Описание (RU):** Вызывает `messages.setHistoryTTL`, преобразует контекстные параметры и возвращает обработанное ядром тело ответа.
 - **Description (EN):** Calls `messages.setHistoryTTL`, converts contextual parameters and returns the host-processed RPC response body.
 - **Capabilities:** контекстный маршрут не требует raw `mt`; дополнительные права/ограничения см. выше.
@@ -6806,7 +6806,7 @@ ctx.set_chat_auto_delete(*, peer=CURRENT_PEER, period)
 
 - **MTProto RPC:** `messages.toggleNoForwards`
 - **Namespace:** `messages`
-- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим каталогом.
+- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим справочником.
 - **Описание (RU):** Вызывает `messages.toggleNoForwards`, преобразует контекстные параметры и возвращает обработанное ядром тело ответа.
 - **Description (EN):** Calls `messages.toggleNoForwards`, converts contextual parameters and returns the host-processed RPC response body.
 - **Capabilities:** контекстный маршрут не требует raw `mt`; дополнительные права/ограничения см. выше.
@@ -6830,7 +6830,7 @@ ctx.set_content_protection(*, peer=CURRENT_PEER, enabled, request_msg_id=None)
 
 - **MTProto RPC:** `channels.readHistory`
 - **Namespace:** `channels`
-- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим каталогом.
+- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим справочником.
 - **Описание (RU):** Вызывает `channels.readHistory`, преобразует контекстные параметры и возвращает обработанное ядром тело ответа.
 - **Description (EN):** Calls `channels.readHistory`, converts contextual parameters and returns the host-processed RPC response body.
 - **Capabilities:** контекстный маршрут не требует raw `mt`; дополнительные права/ограничения см. выше.
@@ -6853,7 +6853,7 @@ ctx.mark_channel_read(*, channel=CURRENT_PEER, max_id)
 
 - **MTProto RPC:** `channels.getParticipants`
 - **Namespace:** `channels`
-- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим каталогом.
+- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим справочником.
 - **Описание (RU):** Вызывает `channels.getParticipants`, преобразует контекстные параметры и возвращает обработанное ядром тело ответа.
 - **Description (EN):** Calls `channels.getParticipants`, converts contextual parameters and returns the host-processed RPC response body.
 - **Capabilities:** контекстный маршрут не требует raw `mt`; дополнительные права/ограничения см. выше.
@@ -6879,7 +6879,7 @@ ctx.channel_members(*, channel=CURRENT_PEER, filter={'_': 'channelParticipantsRe
 
 - **MTProto RPC:** `channels.getParticipant`
 - **Namespace:** `channels`
-- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим каталогом.
+- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим справочником.
 - **Описание (RU):** Вызывает `channels.getParticipant`, преобразует контекстные параметры и возвращает обработанное ядром тело ответа.
 - **Description (EN):** Calls `channels.getParticipant`, converts contextual parameters and returns the host-processed RPC response body.
 - **Capabilities:** контекстный маршрут не требует raw `mt`; дополнительные права/ограничения см. выше.
@@ -6902,7 +6902,7 @@ ctx.channel_member(*, channel=CURRENT_PEER, participant)
 
 - **MTProto RPC:** `channels.getFullChannel`
 - **Namespace:** `channels`
-- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим каталогом.
+- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим справочником.
 - **Описание (RU):** Вызывает `channels.getFullChannel`, преобразует контекстные параметры и возвращает обработанное ядром тело ответа.
 - **Description (EN):** Calls `channels.getFullChannel`, converts contextual parameters and returns the host-processed RPC response body.
 - **Capabilities:** контекстный маршрут не требует raw `mt`; дополнительные права/ограничения см. выше.
@@ -6924,7 +6924,7 @@ ctx.channel_details(*, channel=CURRENT_PEER)
 
 - **MTProto RPC:** `channels.createChannel`
 - **Namespace:** `channels`
-- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим каталогом.
+- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим справочником.
 - **Описание (RU):** Вызывает `channels.createChannel`, преобразует контекстные параметры и возвращает обработанное ядром тело ответа.
 - **Description (EN):** Calls `channels.createChannel`, converts contextual parameters and returns the host-processed RPC response body.
 - **Capabilities:** контекстный маршрут не требует raw `mt`; дополнительные права/ограничения см. выше.
@@ -6954,7 +6954,7 @@ ctx.create_channel(*, broadcast=None, megagroup=None, for_import=None, forum=Non
 
 - **MTProto RPC:** `channels.editAdmin`
 - **Namespace:** `channels`
-- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим каталогом.
+- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим справочником.
 - **Описание (RU):** Вызывает `channels.editAdmin`, преобразует контекстные параметры и возвращает обработанное ядром тело ответа.
 - **Description (EN):** Calls `channels.editAdmin`, converts contextual parameters and returns the host-processed RPC response body.
 - **Capabilities:** контекстный маршрут не требует raw `mt`; дополнительные права/ограничения см. выше.
@@ -6979,7 +6979,7 @@ ctx.set_channel_admin(*, channel=CURRENT_PEER, user_id, admin_rights, rank=None)
 
 - **MTProto RPC:** `channels.editTitle`
 - **Namespace:** `channels`
-- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим каталогом.
+- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим справочником.
 - **Описание (RU):** Вызывает `channels.editTitle`, преобразует контекстные параметры и возвращает обработанное ядром тело ответа.
 - **Description (EN):** Calls `channels.editTitle`, converts contextual parameters and returns the host-processed RPC response body.
 - **Capabilities:** контекстный маршрут не требует raw `mt`; дополнительные права/ограничения см. выше.
@@ -7002,7 +7002,7 @@ ctx.rename_channel(*, channel=CURRENT_PEER, title)
 
 - **MTProto RPC:** `channels.editPhoto`
 - **Namespace:** `channels`
-- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим каталогом.
+- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим справочником.
 - **Описание (RU):** Вызывает `channels.editPhoto`, преобразует контекстные параметры и возвращает обработанное ядром тело ответа.
 - **Description (EN):** Calls `channels.editPhoto`, converts contextual parameters and returns the host-processed RPC response body.
 - **Capabilities:** контекстный маршрут не требует raw `mt`; дополнительные права/ограничения см. выше.
@@ -7025,7 +7025,7 @@ ctx.set_channel_photo(*, channel=CURRENT_PEER, photo)
 
 - **MTProto RPC:** `channels.checkUsername`
 - **Namespace:** `channels`
-- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим каталогом.
+- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим справочником.
 - **Описание (RU):** Вызывает `channels.checkUsername`, преобразует контекстные параметры и возвращает обработанное ядром тело ответа.
 - **Description (EN):** Calls `channels.checkUsername`, converts contextual parameters and returns the host-processed RPC response body.
 - **Capabilities:** контекстный маршрут не требует raw `mt`; дополнительные права/ограничения см. выше.
@@ -7048,7 +7048,7 @@ ctx.check_channel_username(*, channel=CURRENT_PEER, username)
 
 - **MTProto RPC:** `channels.updateUsername`
 - **Namespace:** `channels`
-- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим каталогом.
+- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим справочником.
 - **Описание (RU):** Вызывает `channels.updateUsername`, преобразует контекстные параметры и возвращает обработанное ядром тело ответа.
 - **Description (EN):** Calls `channels.updateUsername`, converts contextual parameters and returns the host-processed RPC response body.
 - **Capabilities:** контекстный маршрут не требует raw `mt`; дополнительные права/ограничения см. выше.
@@ -7071,7 +7071,7 @@ ctx.set_channel_username(*, channel=CURRENT_PEER, username)
 
 - **MTProto RPC:** `channels.joinChannel`
 - **Namespace:** `channels`
-- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим каталогом.
+- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим справочником.
 - **Описание (RU):** Вызывает `channels.joinChannel`, преобразует контекстные параметры и возвращает обработанное ядром тело ответа.
 - **Description (EN):** Calls `channels.joinChannel`, converts contextual parameters and returns the host-processed RPC response body.
 - **Capabilities:** контекстный маршрут не требует raw `mt`; дополнительные права/ограничения см. выше.
@@ -7093,7 +7093,7 @@ ctx.join_channel(*, channel=CURRENT_PEER)
 
 - **MTProto RPC:** `channels.leaveChannel`
 - **Namespace:** `channels`
-- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим каталогом.
+- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим справочником.
 - **Описание (RU):** Вызывает `channels.leaveChannel`, преобразует контекстные параметры и возвращает обработанное ядром тело ответа.
 - **Description (EN):** Calls `channels.leaveChannel`, converts contextual parameters and returns the host-processed RPC response body.
 - **Capabilities:** контекстный маршрут не требует raw `mt`; дополнительные права/ограничения см. выше.
@@ -7115,7 +7115,7 @@ ctx.leave_channel(*, channel=CURRENT_PEER)
 
 - **MTProto RPC:** `channels.inviteToChannel`
 - **Namespace:** `channels`
-- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим каталогом.
+- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим справочником.
 - **Описание (RU):** Вызывает `channels.inviteToChannel`, преобразует контекстные параметры и возвращает обработанное ядром тело ответа.
 - **Description (EN):** Calls `channels.inviteToChannel`, converts contextual parameters and returns the host-processed RPC response body.
 - **Capabilities:** контекстный маршрут не требует raw `mt`; дополнительные права/ограничения см. выше.
@@ -7138,7 +7138,7 @@ ctx.invite_channel_members(*, channel=CURRENT_PEER, users)
 
 - **MTProto RPC:** `channels.deleteChannel`
 - **Namespace:** `channels`
-- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим каталогом.
+- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим справочником.
 - **Описание (RU):** Вызывает `channels.deleteChannel`, преобразует контекстные параметры и возвращает обработанное ядром тело ответа.
 - **Description (EN):** Calls `channels.deleteChannel`, converts contextual parameters and returns the host-processed RPC response body.
 - **Capabilities:** контекстный маршрут не требует raw `mt`; дополнительные права/ограничения см. выше.
@@ -7160,7 +7160,7 @@ ctx.remove_channel(*, channel=CURRENT_PEER)
 
 - **MTProto RPC:** `channels.toggleSignatures`
 - **Namespace:** `channels`
-- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим каталогом.
+- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим справочником.
 - **Описание (RU):** Вызывает `channels.toggleSignatures`, преобразует контекстные параметры и возвращает обработанное ядром тело ответа.
 - **Description (EN):** Calls `channels.toggleSignatures`, converts contextual parameters and returns the host-processed RPC response body.
 - **Capabilities:** контекстный маршрут не требует raw `mt`; дополнительные права/ограничения см. выше.
@@ -7184,7 +7184,7 @@ ctx.set_channel_signatures(*, signatures_enabled=None, profiles_enabled=None, ch
 
 - **MTProto RPC:** `channels.getAdminedPublicChannels`
 - **Namespace:** `channels`
-- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим каталогом.
+- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим справочником.
 - **Описание (RU):** Вызывает `channels.getAdminedPublicChannels`, преобразует контекстные параметры и возвращает обработанное ядром тело ответа.
 - **Description (EN):** Calls `channels.getAdminedPublicChannels`, converts contextual parameters and returns the host-processed RPC response body.
 - **Capabilities:** контекстный маршрут не требует raw `mt`; дополнительные права/ограничения см. выше.
@@ -7209,7 +7209,7 @@ ctx.owned_public_channels(*, by_location=None, check_limit=None, for_personal=No
 
 - **MTProto RPC:** `channels.editBanned`
 - **Namespace:** `channels`
-- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим каталогом.
+- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим справочником.
 - **Описание (RU):** Вызывает `channels.editBanned`, преобразует контекстные параметры и возвращает обработанное ядром тело ответа.
 - **Description (EN):** Calls `channels.editBanned`, converts contextual parameters and returns the host-processed RPC response body.
 - **Capabilities:** контекстный маршрут не требует raw `mt`; дополнительные права/ограничения см. выше.
@@ -7233,7 +7233,7 @@ ctx.restrict_channel_member(*, channel=CURRENT_PEER, participant, banned_rights)
 
 - **MTProto RPC:** `channels.getAdminLog`
 - **Namespace:** `channels`
-- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим каталогом.
+- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим справочником.
 - **Описание (RU):** Вызывает `channels.getAdminLog`, преобразует контекстные параметры и возвращает обработанное ядром тело ответа.
 - **Description (EN):** Calls `channels.getAdminLog`, converts contextual parameters and returns the host-processed RPC response body.
 - **Capabilities:** контекстный маршрут не требует raw `mt`; дополнительные права/ограничения см. выше.
@@ -7261,7 +7261,7 @@ ctx.channel_admin_log(*, channel=CURRENT_PEER, q='', events_filter=None, admins=
 
 - **MTProto RPC:** `channels.setStickers`
 - **Namespace:** `channels`
-- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим каталогом.
+- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим справочником.
 - **Описание (RU):** Вызывает `channels.setStickers`, преобразует контекстные параметры и возвращает обработанное ядром тело ответа.
 - **Description (EN):** Calls `channels.setStickers`, converts contextual parameters and returns the host-processed RPC response body.
 - **Capabilities:** контекстный маршрут не требует raw `mt`; дополнительные права/ограничения см. выше.
@@ -7284,7 +7284,7 @@ ctx.set_group_sticker_set(*, channel=CURRENT_PEER, stickerset)
 
 - **MTProto RPC:** `channels.readMessageContents`
 - **Namespace:** `channels`
-- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим каталогом.
+- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим справочником.
 - **Описание (RU):** Вызывает `channels.readMessageContents`, преобразует контекстные параметры и возвращает обработанное ядром тело ответа.
 - **Description (EN):** Calls `channels.readMessageContents`, converts contextual parameters and returns the host-processed RPC response body.
 - **Capabilities:** контекстный маршрут не требует raw `mt`; дополнительные права/ограничения см. выше.
@@ -7307,7 +7307,7 @@ ctx.mark_channel_media_read(*, channel=CURRENT_PEER, id)
 
 - **MTProto RPC:** `channels.deleteHistory`
 - **Namespace:** `channels`
-- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим каталогом.
+- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим справочником.
 - **Описание (RU):** Вызывает `channels.deleteHistory`, преобразует контекстные параметры и возвращает обработанное ядром тело ответа.
 - **Description (EN):** Calls `channels.deleteHistory`, converts contextual parameters and returns the host-processed RPC response body.
 - **Capabilities:** контекстный маршрут не требует raw `mt`; дополнительные права/ограничения см. выше.
@@ -7331,7 +7331,7 @@ ctx.clear_channel_history(*, for_everyone=None, channel=CURRENT_PEER, max_id)
 
 - **MTProto RPC:** `channels.togglePreHistoryHidden`
 - **Namespace:** `channels`
-- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим каталогом.
+- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим справочником.
 - **Описание (RU):** Вызывает `channels.togglePreHistoryHidden`, преобразует контекстные параметры и возвращает обработанное ядром тело ответа.
 - **Description (EN):** Calls `channels.togglePreHistoryHidden`, converts contextual parameters and returns the host-processed RPC response body.
 - **Capabilities:** контекстный маршрут не требует raw `mt`; дополнительные права/ограничения см. выше.
@@ -7354,7 +7354,7 @@ ctx.set_prehistory_hidden(*, channel=CURRENT_PEER, enabled)
 
 - **MTProto RPC:** `channels.getLeftChannels`
 - **Namespace:** `channels`
-- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим каталогом.
+- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим справочником.
 - **Описание (RU):** Вызывает `channels.getLeftChannels`, преобразует контекстные параметры и возвращает обработанное ядром тело ответа.
 - **Description (EN):** Calls `channels.getLeftChannels`, converts contextual parameters and returns the host-processed RPC response body.
 - **Capabilities:** контекстный маршрут не требует raw `mt`; дополнительные права/ограничения см. выше.
@@ -7376,7 +7376,7 @@ ctx.left_channels(*, offset=0)
 
 - **MTProto RPC:** `channels.getGroupsForDiscussion`
 - **Namespace:** `channels`
-- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим каталогом.
+- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим справочником.
 - **Описание (RU):** Вызывает `channels.getGroupsForDiscussion`, преобразует контекстные параметры и возвращает обработанное ядром тело ответа.
 - **Description (EN):** Calls `channels.getGroupsForDiscussion`, converts contextual parameters and returns the host-processed RPC response body.
 - **Capabilities:** контекстный маршрут не требует raw `mt`; дополнительные права/ограничения см. выше.
@@ -7398,7 +7398,7 @@ ctx.eligible_discussion_groups()
 
 - **MTProto RPC:** `channels.setDiscussionGroup`
 - **Namespace:** `channels`
-- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим каталогом.
+- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим справочником.
 - **Описание (RU):** Вызывает `channels.setDiscussionGroup`, преобразует контекстные параметры и возвращает обработанное ядром тело ответа.
 - **Description (EN):** Calls `channels.setDiscussionGroup`, converts contextual parameters and returns the host-processed RPC response body.
 - **Capabilities:** контекстный маршрут не требует raw `mt`; дополнительные права/ограничения см. выше.
@@ -7421,7 +7421,7 @@ ctx.set_discussion_group(*, broadcast, group)
 
 - **MTProto RPC:** `channels.editLocation`
 - **Namespace:** `channels`
-- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим каталогом.
+- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим справочником.
 - **Описание (RU):** Вызывает `channels.editLocation`, преобразует контекстные параметры и возвращает обработанное ядром тело ответа.
 - **Description (EN):** Calls `channels.editLocation`, converts contextual parameters and returns the host-processed RPC response body.
 - **Capabilities:** контекстный маршрут не требует raw `mt`; дополнительные права/ограничения см. выше.
@@ -7445,7 +7445,7 @@ ctx.set_group_location(*, channel=CURRENT_PEER, geo_point, address)
 
 - **MTProto RPC:** `channels.toggleSlowMode`
 - **Namespace:** `channels`
-- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим каталогом.
+- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим справочником.
 - **Описание (RU):** Вызывает `channels.toggleSlowMode`, преобразует контекстные параметры и возвращает обработанное ядром тело ответа.
 - **Description (EN):** Calls `channels.toggleSlowMode`, converts contextual parameters and returns the host-processed RPC response body.
 - **Capabilities:** контекстный маршрут не требует raw `mt`; дополнительные права/ограничения см. выше.
@@ -7468,7 +7468,7 @@ ctx.set_slow_mode(*, channel=CURRENT_PEER, seconds)
 
 - **MTProto RPC:** `channels.getInactiveChannels`
 - **Namespace:** `channels`
-- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим каталогом.
+- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим справочником.
 - **Описание (RU):** Вызывает `channels.getInactiveChannels`, преобразует контекстные параметры и возвращает обработанное ядром тело ответа.
 - **Description (EN):** Calls `channels.getInactiveChannels`, converts contextual parameters and returns the host-processed RPC response body.
 - **Capabilities:** контекстный маршрут не требует raw `mt`; дополнительные права/ограничения см. выше.
@@ -7490,7 +7490,7 @@ ctx.inactive_channels()
 
 - **MTProto RPC:** `channels.getSendAs`
 - **Namespace:** `channels`
-- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим каталогом.
+- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим справочником.
 - **Описание (RU):** Вызывает `channels.getSendAs`, преобразует контекстные параметры и возвращает обработанное ядром тело ответа.
 - **Description (EN):** Calls `channels.getSendAs`, converts contextual parameters and returns the host-processed RPC response body.
 - **Capabilities:** контекстный маршрут не требует raw `mt`; дополнительные права/ограничения см. выше.
@@ -7514,7 +7514,7 @@ ctx.send_as_identities(*, for_paid_reactions=None, for_live_stories=None, peer=C
 
 - **MTProto RPC:** `channels.deleteParticipantHistory`
 - **Namespace:** `channels`
-- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим каталогом.
+- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим справочником.
 - **Описание (RU):** Вызывает `channels.deleteParticipantHistory`, преобразует контекстные параметры и возвращает обработанное ядром тело ответа.
 - **Description (EN):** Calls `channels.deleteParticipantHistory`, converts contextual parameters and returns the host-processed RPC response body.
 - **Capabilities:** контекстный маршрут не требует raw `mt`; дополнительные права/ограничения см. выше.
@@ -7537,7 +7537,7 @@ ctx.remove_member_history(*, channel=CURRENT_PEER, participant)
 
 - **MTProto RPC:** `channels.toggleJoinToSend`
 - **Namespace:** `channels`
-- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим каталогом.
+- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим справочником.
 - **Описание (RU):** Вызывает `channels.toggleJoinToSend`, преобразует контекстные параметры и возвращает обработанное ядром тело ответа.
 - **Description (EN):** Calls `channels.toggleJoinToSend`, converts contextual parameters and returns the host-processed RPC response body.
 - **Capabilities:** контекстный маршрут не требует raw `mt`; дополнительные права/ограничения см. выше.
@@ -7560,7 +7560,7 @@ ctx.set_join_to_send(*, channel=CURRENT_PEER, enabled)
 
 - **MTProto RPC:** `channels.toggleJoinRequest`
 - **Namespace:** `channels`
-- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим каталогом.
+- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим справочником.
 - **Описание (RU):** Вызывает `channels.toggleJoinRequest`, преобразует контекстные параметры и возвращает обработанное ядром тело ответа.
 - **Description (EN):** Calls `channels.toggleJoinRequest`, converts contextual parameters and returns the host-processed RPC response body.
 - **Capabilities:** контекстный маршрут не требует raw `mt`; дополнительные права/ограничения см. выше.
@@ -7585,7 +7585,7 @@ ctx.set_join_requests(*, apply_to_invites=None, channel=CURRENT_PEER, enabled, g
 
 - **MTProto RPC:** `channels.reorderUsernames`
 - **Namespace:** `channels`
-- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим каталогом.
+- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим справочником.
 - **Описание (RU):** Вызывает `channels.reorderUsernames`, преобразует контекстные параметры и возвращает обработанное ядром тело ответа.
 - **Description (EN):** Calls `channels.reorderUsernames`, converts contextual parameters and returns the host-processed RPC response body.
 - **Capabilities:** контекстный маршрут не требует raw `mt`; дополнительные права/ограничения см. выше.
@@ -7608,7 +7608,7 @@ ctx.reorder_channel_usernames(*, channel=CURRENT_PEER, order)
 
 - **MTProto RPC:** `channels.toggleUsername`
 - **Namespace:** `channels`
-- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим каталогом.
+- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим справочником.
 - **Описание (RU):** Вызывает `channels.toggleUsername`, преобразует контекстные параметры и возвращает обработанное ядром тело ответа.
 - **Description (EN):** Calls `channels.toggleUsername`, converts contextual parameters and returns the host-processed RPC response body.
 - **Capabilities:** контекстный маршрут не требует raw `mt`; дополнительные права/ограничения см. выше.
@@ -7632,7 +7632,7 @@ ctx.set_channel_username_active(*, channel=CURRENT_PEER, username, active)
 
 - **MTProto RPC:** `channels.deactivateAllUsernames`
 - **Namespace:** `channels`
-- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим каталогом.
+- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим справочником.
 - **Описание (RU):** Вызывает `channels.deactivateAllUsernames`, преобразует контекстные параметры и возвращает обработанное ядром тело ответа.
 - **Description (EN):** Calls `channels.deactivateAllUsernames`, converts contextual parameters and returns the host-processed RPC response body.
 - **Capabilities:** контекстный маршрут не требует raw `mt`; дополнительные права/ограничения см. выше.
@@ -7654,7 +7654,7 @@ ctx.deactivate_channel_usernames(*, channel=CURRENT_PEER)
 
 - **MTProto RPC:** `channels.toggleAntiSpam`
 - **Namespace:** `channels`
-- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим каталогом.
+- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим справочником.
 - **Описание (RU):** Вызывает `channels.toggleAntiSpam`, преобразует контекстные параметры и возвращает обработанное ядром тело ответа.
 - **Description (EN):** Calls `channels.toggleAntiSpam`, converts contextual parameters and returns the host-processed RPC response body.
 - **Capabilities:** контекстный маршрут не требует raw `mt`; дополнительные права/ограничения см. выше.
@@ -7677,7 +7677,7 @@ ctx.set_antispam(*, channel=CURRENT_PEER, enabled)
 
 - **MTProto RPC:** `channels.toggleParticipantsHidden`
 - **Namespace:** `channels`
-- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим каталогом.
+- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим справочником.
 - **Описание (RU):** Вызывает `channels.toggleParticipantsHidden`, преобразует контекстные параметры и возвращает обработанное ядром тело ответа.
 - **Description (EN):** Calls `channels.toggleParticipantsHidden`, converts contextual parameters and returns the host-processed RPC response body.
 - **Capabilities:** контекстный маршрут не требует raw `mt`; дополнительные права/ограничения см. выше.
@@ -7700,7 +7700,7 @@ ctx.set_members_hidden(*, channel=CURRENT_PEER, enabled)
 
 - **MTProto RPC:** `channels.updateColor`
 - **Namespace:** `channels`
-- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим каталогом.
+- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим справочником.
 - **Описание (RU):** Вызывает `channels.updateColor`, преобразует контекстные параметры и возвращает обработанное ядром тело ответа.
 - **Description (EN):** Calls `channels.updateColor`, converts contextual parameters and returns the host-processed RPC response body.
 - **Capabilities:** контекстный маршрут не требует raw `mt`; дополнительные права/ограничения см. выше.
@@ -7725,7 +7725,7 @@ ctx.set_channel_color(*, for_profile=None, channel=CURRENT_PEER, color=None, bac
 
 - **MTProto RPC:** `channels.getChannelRecommendations`
 - **Namespace:** `channels`
-- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим каталогом.
+- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим справочником.
 - **Описание (RU):** Вызывает `channels.getChannelRecommendations`, преобразует контекстные параметры и возвращает обработанное ядром тело ответа.
 - **Description (EN):** Calls `channels.getChannelRecommendations`, converts contextual parameters and returns the host-processed RPC response body.
 - **Capabilities:** контекстный маршрут не требует raw `mt`; дополнительные права/ограничения см. выше.
@@ -7747,7 +7747,7 @@ ctx.related_channels(*, channel=None)
 
 - **MTProto RPC:** `channels.updateEmojiStatus`
 - **Namespace:** `channels`
-- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим каталогом.
+- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим справочником.
 - **Описание (RU):** Вызывает `channels.updateEmojiStatus`, преобразует контекстные параметры и возвращает обработанное ядром тело ответа.
 - **Description (EN):** Calls `channels.updateEmojiStatus`, converts contextual parameters and returns the host-processed RPC response body.
 - **Capabilities:** контекстный маршрут не требует raw `mt`; дополнительные права/ограничения см. выше.
@@ -7770,7 +7770,7 @@ ctx.set_channel_emoji_status(*, channel=CURRENT_PEER, emoji_status)
 
 - **MTProto RPC:** `channels.setEmojiStickers`
 - **Namespace:** `channels`
-- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим каталогом.
+- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим справочником.
 - **Описание (RU):** Вызывает `channels.setEmojiStickers`, преобразует контекстные параметры и возвращает обработанное ядром тело ответа.
 - **Description (EN):** Calls `channels.setEmojiStickers`, converts contextual parameters and returns the host-processed RPC response body.
 - **Capabilities:** контекстный маршрут не требует raw `mt`; дополнительные права/ограничения см. выше.
@@ -7793,7 +7793,7 @@ ctx.set_group_emoji_set(*, channel=CURRENT_PEER, stickerset)
 
 - **MTProto RPC:** `channels.toggleAutotranslation`
 - **Namespace:** `channels`
-- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим каталогом.
+- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим справочником.
 - **Описание (RU):** Вызывает `channels.toggleAutotranslation`, преобразует контекстные параметры и возвращает обработанное ядром тело ответа.
 - **Description (EN):** Calls `channels.toggleAutotranslation`, converts contextual parameters and returns the host-processed RPC response body.
 - **Capabilities:** контекстный маршрут не требует raw `mt`; дополнительные права/ограничения см. выше.
@@ -7816,7 +7816,7 @@ ctx.set_channel_auto_translation(*, channel=CURRENT_PEER, enabled)
 
 - **MTProto RPC:** `channels.setMainProfileTab`
 - **Namespace:** `channels`
-- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим каталогом.
+- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим справочником.
 - **Описание (RU):** Вызывает `channels.setMainProfileTab`, преобразует контекстные параметры и возвращает обработанное ядром тело ответа.
 - **Description (EN):** Calls `channels.setMainProfileTab`, converts contextual parameters and returns the host-processed RPC response body.
 - **Capabilities:** контекстный маршрут не требует raw `mt`; дополнительные права/ограничения см. выше.
@@ -7839,7 +7839,7 @@ ctx.set_channel_profile_tab(*, channel=CURRENT_PEER, tab)
 
 - **MTProto RPC:** `messages.editChatParticipantRank`
 - **Namespace:** `messages`
-- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим каталогом.
+- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим справочником.
 - **Описание (RU):** Вызывает `messages.editChatParticipantRank`, преобразует контекстные параметры и возвращает обработанное ядром тело ответа.
 - **Description (EN):** Calls `messages.editChatParticipantRank`, converts contextual parameters and returns the host-processed RPC response body.
 - **Capabilities:** контекстный маршрут не требует raw `mt`; дополнительные права/ограничения см. выше.
@@ -7863,7 +7863,7 @@ ctx.edit_member_rank(*, peer=CURRENT_PEER, participant, rank)
 
 - **MTProto RPC:** `messages.exportChatInvite`
 - **Namespace:** `messages`
-- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим каталогом.
+- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим справочником.
 - **Описание (RU):** Вызывает `messages.exportChatInvite`, преобразует контекстные параметры и возвращает обработанное ядром тело ответа.
 - **Description (EN):** Calls `messages.exportChatInvite`, converts contextual parameters and returns the host-processed RPC response body.
 - **Capabilities:** контекстный маршрут не требует raw `mt`; дополнительные права/ограничения см. выше.
@@ -7891,7 +7891,7 @@ ctx.create_chat_invite(*, legacy_revoke_permanent=None, request_needed=None, pee
 
 - **MTProto RPC:** `messages.getExportedChatInvites`
 - **Namespace:** `messages`
-- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим каталогом.
+- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим справочником.
 - **Описание (RU):** Вызывает `messages.getExportedChatInvites`, преобразует контекстные параметры и возвращает обработанное ядром тело ответа.
 - **Description (EN):** Calls `messages.getExportedChatInvites`, converts contextual parameters and returns the host-processed RPC response body.
 - **Capabilities:** контекстный маршрут не требует raw `mt`; дополнительные права/ограничения см. выше.
@@ -7918,7 +7918,7 @@ ctx.chat_invites(*, revoked=None, peer=CURRENT_PEER, admin_id, offset_date=None,
 
 - **MTProto RPC:** `messages.getExportedChatInvite`
 - **Namespace:** `messages`
-- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим каталогом.
+- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим справочником.
 - **Описание (RU):** Вызывает `messages.getExportedChatInvite`, преобразует контекстные параметры и возвращает обработанное ядром тело ответа.
 - **Description (EN):** Calls `messages.getExportedChatInvite`, converts contextual parameters and returns the host-processed RPC response body.
 - **Capabilities:** контекстный маршрут не требует raw `mt`; дополнительные права/ограничения см. выше.
@@ -7941,7 +7941,7 @@ ctx.chat_invite_details(*, peer=CURRENT_PEER, link)
 
 - **MTProto RPC:** `messages.editExportedChatInvite`
 - **Namespace:** `messages`
-- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим каталогом.
+- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим справочником.
 - **Описание (RU):** Вызывает `messages.editExportedChatInvite`, преобразует контекстные параметры и возвращает обработанное ядром тело ответа.
 - **Description (EN):** Calls `messages.editExportedChatInvite`, converts contextual parameters and returns the host-processed RPC response body.
 - **Capabilities:** контекстный маршрут не требует raw `mt`; дополнительные права/ограничения см. выше.
@@ -7969,7 +7969,7 @@ ctx.edit_chat_invite(*, revoked=None, peer=CURRENT_PEER, link, expire_date=None,
 
 - **MTProto RPC:** `messages.deleteRevokedExportedChatInvites`
 - **Namespace:** `messages`
-- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим каталогом.
+- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим справочником.
 - **Описание (RU):** Вызывает `messages.deleteRevokedExportedChatInvites`, преобразует контекстные параметры и возвращает обработанное ядром тело ответа.
 - **Description (EN):** Calls `messages.deleteRevokedExportedChatInvites`, converts contextual parameters and returns the host-processed RPC response body.
 - **Capabilities:** контекстный маршрут не требует raw `mt`; дополнительные права/ограничения см. выше.
@@ -7992,7 +7992,7 @@ ctx.purge_revoked_chat_invites(*, peer=CURRENT_PEER, admin_id)
 
 - **MTProto RPC:** `messages.deleteExportedChatInvite`
 - **Namespace:** `messages`
-- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим каталогом.
+- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим справочником.
 - **Описание (RU):** Вызывает `messages.deleteExportedChatInvite`, преобразует контекстные параметры и возвращает обработанное ядром тело ответа.
 - **Description (EN):** Calls `messages.deleteExportedChatInvite`, converts contextual parameters and returns the host-processed RPC response body.
 - **Capabilities:** контекстный маршрут не требует raw `mt`; дополнительные права/ограничения см. выше.
@@ -8015,7 +8015,7 @@ ctx.remove_chat_invite(*, peer=CURRENT_PEER, link)
 
 - **MTProto RPC:** `messages.getAdminsWithInvites`
 - **Namespace:** `messages`
-- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим каталогом.
+- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим справочником.
 - **Описание (RU):** Вызывает `messages.getAdminsWithInvites`, преобразует контекстные параметры и возвращает обработанное ядром тело ответа.
 - **Description (EN):** Calls `messages.getAdminsWithInvites`, converts contextual parameters and returns the host-processed RPC response body.
 - **Capabilities:** контекстный маршрут не требует raw `mt`; дополнительные права/ограничения см. выше.
@@ -8037,7 +8037,7 @@ ctx.invite_admins(*, peer=CURRENT_PEER)
 
 - **MTProto RPC:** `messages.getChatInviteImporters`
 - **Namespace:** `messages`
-- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим каталогом.
+- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим справочником.
 - **Описание (RU):** Вызывает `messages.getChatInviteImporters`, преобразует контекстные параметры и возвращает обработанное ядром тело ответа.
 - **Description (EN):** Calls `messages.getChatInviteImporters`, converts contextual parameters and returns the host-processed RPC response body.
 - **Capabilities:** контекстный маршрут не требует raw `mt`; дополнительные права/ограничения см. выше.
@@ -8066,7 +8066,7 @@ ctx.invite_joiners(*, requested=None, subscription_expired=None, peer=CURRENT_PE
 
 - **MTProto RPC:** `messages.hideChatJoinRequest`
 - **Namespace:** `messages`
-- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим каталогом.
+- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим справочником.
 - **Описание (RU):** Вызывает `messages.hideChatJoinRequest`, преобразует контекстные параметры и возвращает обработанное ядром тело ответа.
 - **Description (EN):** Calls `messages.hideChatJoinRequest`, converts contextual parameters and returns the host-processed RPC response body.
 - **Capabilities:** контекстный маршрут не требует raw `mt`; дополнительные права/ограничения см. выше.
@@ -8090,7 +8090,7 @@ ctx.resolve_join_request(*, approved=None, peer=CURRENT_PEER, user_id)
 
 - **MTProto RPC:** `messages.hideAllChatJoinRequests`
 - **Namespace:** `messages`
-- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим каталогом.
+- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим справочником.
 - **Описание (RU):** Вызывает `messages.hideAllChatJoinRequests`, преобразует контекстные параметры и возвращает обработанное ядром тело ответа.
 - **Description (EN):** Calls `messages.hideAllChatJoinRequests`, converts contextual parameters and returns the host-processed RPC response body.
 - **Capabilities:** контекстный маршрут не требует raw `mt`; дополнительные права/ограничения см. выше.
@@ -8114,7 +8114,7 @@ ctx.resolve_all_join_requests(*, approved=None, peer=CURRENT_PEER, link=None)
 
 - **MTProto RPC:** `stats.getBroadcastStats`
 - **Namespace:** `stats`
-- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим каталогом.
+- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим справочником.
 - **Описание (RU):** Вызывает `stats.getBroadcastStats`, преобразует контекстные параметры и возвращает обработанное ядром тело ответа.
 - **Description (EN):** Calls `stats.getBroadcastStats`, converts contextual parameters and returns the host-processed RPC response body.
 - **Capabilities:** контекстный маршрут не требует raw `mt`; дополнительные права/ограничения см. выше.
@@ -8137,7 +8137,7 @@ ctx.channel_statistics(*, dark=None, channel=CURRENT_PEER)
 
 - **MTProto RPC:** `stats.getMegagroupStats`
 - **Namespace:** `stats`
-- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим каталогом.
+- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим справочником.
 - **Описание (RU):** Вызывает `stats.getMegagroupStats`, преобразует контекстные параметры и возвращает обработанное ядром тело ответа.
 - **Description (EN):** Calls `stats.getMegagroupStats`, converts contextual parameters and returns the host-processed RPC response body.
 - **Capabilities:** контекстный маршрут не требует raw `mt`; дополнительные права/ограничения см. выше.
@@ -8160,7 +8160,7 @@ ctx.supergroup_statistics(*, dark=None, channel=CURRENT_PEER)
 
 - **MTProto RPC:** `stats.getMessageStats`
 - **Namespace:** `stats`
-- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим каталогом.
+- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим справочником.
 - **Описание (RU):** Вызывает `stats.getMessageStats`, преобразует контекстные параметры и возвращает обработанное ядром тело ответа.
 - **Description (EN):** Calls `stats.getMessageStats`, converts contextual parameters and returns the host-processed RPC response body.
 - **Capabilities:** контекстный маршрут не требует raw `mt`; дополнительные права/ограничения см. выше.
@@ -8184,7 +8184,7 @@ ctx.message_statistics(*, dark=None, channel=CURRENT_PEER, msg_id)
 
 - **MTProto RPC:** `stats.getMessagePublicForwards`
 - **Namespace:** `stats`
-- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим каталогом.
+- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим справочником.
 - **Описание (RU):** Вызывает `stats.getMessagePublicForwards`, преобразует контекстные параметры и возвращает обработанное ядром тело ответа.
 - **Description (EN):** Calls `stats.getMessagePublicForwards`, converts contextual parameters and returns the host-processed RPC response body.
 - **Capabilities:** контекстный маршрут не требует raw `mt`; дополнительные права/ограничения см. выше.
@@ -8209,7 +8209,7 @@ ctx.message_public_forwards(*, channel=CURRENT_PEER, msg_id, offset='', limit=50
 
 - **MTProto RPC:** `stats.getStoryStats`
 - **Namespace:** `stats`
-- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим каталогом.
+- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим справочником.
 - **Описание (RU):** Вызывает `stats.getStoryStats`, преобразует контекстные параметры и возвращает обработанное ядром тело ответа.
 - **Description (EN):** Calls `stats.getStoryStats`, converts contextual parameters and returns the host-processed RPC response body.
 - **Capabilities:** контекстный маршрут не требует raw `mt`; дополнительные права/ограничения см. выше.
@@ -8233,7 +8233,7 @@ ctx.story_statistics(*, dark=None, peer=CURRENT_PEER, id=CURRENT_MESSAGE)
 
 - **MTProto RPC:** `stats.getStoryPublicForwards`
 - **Namespace:** `stats`
-- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим каталогом.
+- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим справочником.
 - **Описание (RU):** Вызывает `stats.getStoryPublicForwards`, преобразует контекстные параметры и возвращает обработанное ядром тело ответа.
 - **Description (EN):** Calls `stats.getStoryPublicForwards`, converts contextual parameters and returns the host-processed RPC response body.
 - **Capabilities:** контекстный маршрут не требует raw `mt`; дополнительные права/ограничения см. выше.
@@ -8360,12 +8360,12 @@ def render_catalog(inventory: dict[str, Any]) -> str:
             "",
             f"- **MTProto RPC:** `{rpc}`",
             f"- **Namespace:** `{namespace}`",
-            "- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим каталогом.",
+            "- **Результат:** `Any` — форма зависит от RPC и распаковки host; точный тип не подтверждён этим справочником.",
             "- **Описание (RU):** Вызывает `" + rpc + "`, преобразует контекстные параметры и возвращает обработанное ядром тело ответа.",
             "- **Description (EN):** Calls `" + rpc + "`, converts contextual parameters and returns the host-processed RPC response body.",
         ]
         if record["policy_blocked"]:
-            lines.append("- **Политика:** **BLOCKED** в проверенном CapabilityHost. Присутствует в каталоге, но не разрешён; raw `mt` запрет не снимает.")
+            lines.append("- **Политика:** **BLOCKED** в проверенном CapabilityHost. Присутствует в справочнике, но не разрешён; raw `mt` запрет не снимает.")
         else:
             lines.append("- **Capabilities:** контекстный маршрут не требует raw `mt`; дополнительные права/ограничения см. выше.")
         positional = ", ".join(record["positional_order"])
