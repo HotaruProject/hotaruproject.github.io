@@ -729,3 +729,16 @@
 .doc-copy-action { display: inline-flex; gap: .4rem; align-items: center; min-height: 32px; font-size: var(--text-xs); color: var(--color-ink-2); cursor: pointer; }
 .doc-copy-action:hover { color: var(--color-ink); }
 .doc-copy-action .doc-state:empty { display: none; }
+.orbit-links { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; }
+.orbit-links a { display: inline-flex; align-items: center; gap: .5rem; min-height: 42px; padding: .6rem .9rem; border: 1px solid var(--color-rule-2); border-radius: var(--radius-control); color: var(--color-ink); font-size: var(--text-sm); line-height: 1.3; }
+.orbit-links a:hover { background: var(--color-wash-2); }
+.orbit-links .orbit-primary { color: var(--color-paper); background: var(--color-ink); font-weight: 550; }
+.orbit-links .orbit-primary:hover { background: var(--color-ink-2); }
+.orbit-browser { display: grid; grid-template-columns: minmax(0, 1fr); gap: .8rem; }
+.orbit-browser label { margin-top: .65rem; color: var(--color-ink-2); font-size: var(--text-sm); }
+.orbit-browser select { display: block; width: 100%; min-width: 0; min-height: 46px; padding: .6rem .75rem; color-scheme: dark; background-color: var(--color-paper-2); border: 1px solid var(--color-rule-2); border-radius: var(--radius-control); color: var(--color-ink); font: .85rem var(--font-code); cursor: pointer; }
+@media (max-width: 35rem) {
+  .orbit-links a { justify-content: center; flex: 1 1 auto; }
+  .orbit-links .orbit-primary { flex-basis: 100%; }
+  .orbit-browser select { font-size: .78rem; padding-inline: .5rem; }
+}

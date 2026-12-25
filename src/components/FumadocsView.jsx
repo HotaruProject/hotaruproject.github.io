@@ -74,6 +74,51 @@ function CodeBlock({ code, lang = 'python', copyLabel, copiedLabel, failedLabel 
   );
 }
 
+const orbitFiles = import.meta.glob([
+  '/orbit/src/orbit/**/*.py',
+  '/orbit/locales/*.json',
+  '/orbit/migrations/*.py',
+  '/orbit/hotaru.toml',
+  '/orbit/hotaru.lock',
+], { query: '?raw', import: 'default', eager: true });
+
+const orbitPaths = Object.keys(orbitFiles).map(path => path.slice('/orbit/'.length)).sort();
+
+function OrbitLinks({ language, source = false }) {
+  const ru = language === 'ru';
+  return (
+    <div className="orbit-links">
+      {!source && <a className="orbit-primary" href="#docs/sdk-orbit">{ru ? 'Открыть исходники Orbit' : 'Browse Orbit source'}</a>}
+      <a href="./orbit.hmod" download="orbit.tar.zst"><Download size={15} aria-hidden="true" />{ru ? 'Исходники' : 'Source'} · .tar.zst</a>
+      <a href="./orbit.hmod" download="orbit.hmod"><Download size={15} aria-hidden="true" />orbit.hmod</a>
+      {source && <a href="https://github.com/HotaruProject/hotaruproject.github.io/tree/main/orbit">{ru ? 'Файлы на GitHub' : 'View on GitHub'}</a>}
+    </div>
+  );
+}
+
+function OrbitSource({ language, copyLabel, copiedLabel, failedLabel }) {
+  const ru = language === 'ru';
+  const [path, setPath] = useState('src/orbit/main.py');
+  const code = orbitFiles['/orbit/' + path];
+  const type = path.endsWith('.py') ? 'python' : path.endsWith('.toml') ? 'toml' : 'json';
+  const id = useId();
+
+  return (
+    <section className="orbit-browser" aria-label={ru ? 'Исходники Orbit' : 'Orbit source'}>
+      <OrbitLinks language={language} source />
+      <label htmlFor={id}>{ru ? 'Файл проекта' : 'Project file'}</label>
+      <select id={id} value={path} onChange={event => setPath(event.target.value)}>
+        {orbitPaths.map(item => <option key={item} value={item}>{item}</option>)}
+      </select>
+      {code ? (
+        <CodeBlock key={path} lang={type} code={code} copyLabel={copyLabel} copiedLabel={copiedLabel} failedLabel={failedLabel} />
+      ) : (
+        <p className="doc-p">{ru ? 'Пустой __init__.py обозначает каталог как пакет Python. Здесь не требуется код.' : 'This empty __init__.py marks a Python package. No initialization code is needed here.'}</p>
+      )}
+    </section>
+  );
+}
+
 function MethodCard({ method, lang }) {
   const description = lang === 'ru' ? method.desc_ru : method.desc_en;
 
@@ -231,12 +276,9 @@ function FormattedContent({ rawContent, language, copyLabel, copiedLabel, failed
             {blocks.map((raw, bIdx) => {
               const trimmed = raw.trim();
               if (!trimmed) return null;
-              if (trimmed === '[[sdk-download]]') {
-                return (
-                  <a key={bIdx} className="doc-crosslink" href="https://github.com/HotaruProject/Hotaru/actions/workflows/sdk-publish.yml?query=branch%3Adevelop">
-                    {language === 'ru' ? 'Открыть сборки SDK на GitHub' : 'View SDK builds on GitHub'}
-                  </a>
-                );
+              if (trimmed === '[[orbit-links]]') return <OrbitLinks key={bIdx} language={language} />;
+              if (trimmed === '[[orbit-source]]') {
+                return <OrbitSource key={bIdx} language={language} copyLabel={copyLabel} copiedLabel={copiedLabel} failedLabel={failedLabel} />;
               }
               if (trimmed === '[[sdk-builder]]') return <SdkLab key={bIdx} lang={language} />;
               if (trimmed === '[[kernel-builder]]') return <KernelLab key={bIdx} lang={language} />;
