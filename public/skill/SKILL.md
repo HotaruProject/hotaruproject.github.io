@@ -20,7 +20,7 @@ description: >-
 
 ### Многофайловый Hotaru SDK
 
-Для CLI после публикации на PyPI используй `uv tool install hotaru-sdk`. Пока выпуск ожидает публикации, устанавливай `uv tool install https://hotaruproject.github.io/hotaru_sdk-1.0.0-py3-none-any.whl`. Требуется Python 3.11+. Для Termux сначала `pkg install python uv zstd`. В уроках Orbit — пример модуля с семью командами. Полные исходники доступны на https://hotaruproject.github.io/?lang=ru#docs/sdk-orbit . Команда new создаёт только стартовое приветствие. Для run и dev нужна полная Hotaru на Linux с Python 3.13+. Не создавай тег релиза SDK при сборке пользовательского модуля.
+Установи CLI с PyPI через `uv tool install hotaru-sdk`. Требуется Python 3.11+. Для Termux сначала `pkg install python uv zstd`. В уроках Orbit — пример модуля с семью командами. Полные исходники доступны на [странице Orbit](https://hotaruproject.github.io/?lang=ru#docs/sdk-orbit). Команда new создаёт только стартовое приветствие. Для run и dev нужна полная Hotaru на Linux с Python 3.13+. Не создавай тег релиза SDK при сборке пользовательского модуля.
 
 1. Используй исходники hotaru_sdk в HotaruProject/Hotaru на develop, контракт hotaru_sdk/bundle.py и загрузчик hotaru/modules.py. Не предполагай совместимость пакета с ранними ветками. Для локального симулятора выполни `uv sync --locked` в корне Hotaru, активируй .venv и проверь `hotaru-sdk doctor`.
 2. Создавай проект через `hotaru-sdk new orbit`. В hotaru.toml укажи package.id, version и entrypoint вида orbit.main:App. Код размещай внутри src/orbit, ресурсы в assets, переводы в locales, миграции в migrations. Допустимы относительные импорты. Используй `hotaru-sdk cog tools` для добавления класса Tools и регистрации в стандартной точке входа.
